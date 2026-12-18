@@ -1,0 +1,6 @@
+Golden Poppy Health HMO — Notice of Adverse Benefit Determination
+Member: Jane Q Doe   Member ID: GPH123456789   DOB: 04/12/1990
+Claim/Authorization: CLM-2026-0042
+Service: MRI lumbar spine without contrast
+Decision: Denied. Reason code CO-50.
+Reason: The requested MRI is not medically necessary because clinical policy CP-101 criteria were not met.

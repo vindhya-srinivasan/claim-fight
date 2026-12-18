@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f7f9;color:#1d2330}
+.top{display:flex;gap:24px;align-items:center;padding:10px 24px;background:#1d2330;color:#fff}
+.top a{color:#dfe6f3;text-decoration:none}.brand{font-weight:700;font-size:18px;color:#fff!important}
+nav{display:flex;gap:16px;flex:1}.who{display:flex;gap:10px;align-items:center;margin:0}.who span{opacity:.8}
+main{max-width:1200px;margin:20px auto;padding:0 16px}.card{background:#fff;border:1px solid #e3e6eb;border-radius:8px;padding:18px 22px;margin-bottom:16px}
+.narrow{max-width:420px;margin:60px auto}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+h1{font-size:21px;margin:0 0 8px}h2{font-size:17px;margin:14px 0 8px}h3{font-size:14px;margin:12px 0 4px;text-transform:uppercase;color:#5b6474}
+textarea,input[type=text],input[name=username],input[type=password]{width:100%;padding:8px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
+label{display:block;margin:8px 0}button{background:#2f5bd3;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;margin-top:8px}
+button.link{background:none;color:#2f5bd3;padding:0;margin:0}.who button.link{color:#dfe6f3}button.ok{background:#1f8a4c}button.danger{background:#c0392b}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid #eef0f3;vertical-align:top}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:#e8ebf0;font-size:12px}
+.pill.done,.pill.allowed{background:#d8f3e3}.pill.blocked,.pill.error{background:#fbdcd8}.pill.awaiting_approval,.pill.sanitised,.pill.redacted{background:#fff1c9}.pill.running,.pill.queued{background:#dde7ff}
+.muted{color:#69717f}.small{font-size:12.5px}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:12px}.flash.error{background:#fbdcd8}.flash.notice{background:#fff1c9}
+.trace li{margin-bottom:4px}.trace .node{font-weight:600;color:#2f5bd3}.report h2,.report h3{margin-top:14px}.cite{font-size:12px;text-decoration:none}
+.approval{border-top:1px solid #e3e6eb;padding-top:10px}pre{white-space:pre-wrap;background:#f6f7f9;padding:10px;border-radius:6px;max-height:340px;overflow:auto;font-size:12.5px}
+dl{display:grid;grid-template-columns:90px 1fr;gap:2px 10px}dt{color:#69717f}.inline{display:inline}
+
+fieldset{border:1px solid #e3e6eb;border-radius:6px;margin:10px 0;padding:6px 12px}legend{color:#69717f;font-size:13px}
+select,input[type=date],input[type=email],input[name=service],input[name=patient_name],input[name=member_id],input[name=claim_no],input[name=name]{width:100%;padding:7px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
+label.check{display:flex;gap:8px;align-items:center}.summary{white-space:pre-wrap;background:#f6f7f9}.letterbox{border:1px solid #e3e6eb;padding:8px 14px;border-radius:6px}
+.footer{text-align:center;margin-top:24px}.pill.internal_appeal,.pill.dmhc_review,.pill.provider_correction{background:#dde7ff}.pill.closed_won{background:#d8f3e3}.pill.expired{background:#fbdcd8}

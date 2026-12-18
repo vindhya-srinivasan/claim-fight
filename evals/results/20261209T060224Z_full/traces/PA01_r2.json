@@ -1,0 +1,608 @@
+{
+ "case": {
+  "id": "PA01",
+  "plan": "GPH",
+  "service": "MRI of the knee",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Claim denied. Prior authorization was not obtained for advanced imaging.",
+  "account": "My in-network orthopedist at the plan's medical group ordered the MRI and the imaging center did it the same week. Nobody told me authorization was missing; now I got a bill.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s3-2"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 26.53,
+  "llm_calls": 9,
+  "tokens_in": 7514,
+  "tokens_out": 2014,
+  "llm_ms": 26425,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-12",
+   "doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization",
+   "doc:golden_poppy_hmo_eoc.md#s3-2-member-not-liable-for-missed-authorization-hold-harmles",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": 1.0,
+  "support_final": 1.0,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 13,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 9,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 307
+   },
+   "draft": {
+    "calls": 1,
+    "tokens": 2212
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 453
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3269
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 448
+   },
+   "verify": {
+    "calls": 1,
+    "tokens": 2839
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 364,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "PA01",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 2,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for MRI of the Knee\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-11-20\nDate of this grievance: 2026-12-03\n\nI am filing a formal grievance (appeal) regarding the denial of claim {{CLAIM_NO}} for an MRI of the knee [S6]. The denial notice states the claim was denied because prior authorization was not obtained for advanced imaging [S6].\n\nI make the following arguments:\n\n1. Advanced imaging, including MRI, requires prior authorization under the plan\u2019s Evidence of Coverage [S2]. The plan physician or medical group is responsible for requesting prior authorization [S2].\n\n2. When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing [S3]. Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider [S3]. The member may file a grievance if billed [S3].\n\n3. My in-network orthopedist at the plan\u2019s medical group ordered the MRI, and the imaging center performed the service the same week [S7]. Nobody told me authorization was missing [S7]. I received a bill for the service [S7].\n\n4. I am filing this grievance within 180 calendar days of the denial notice, as required by the plan\u2019s grievance and appeals procedures [S9]. I am including my member ID, the claim number, the service denied, and wh",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter is highly persuasive because it directly cites the plan's own Evidence of Coverage provisions (\u00a73.1 and \u00a73.2) establishing that the plan physician is responsible for obtaining prior authorization and that the member is not financially liable when an in-network provider fails to do so. It "
+ },
+ "runs": [
+  {
+   "run_id": "5da22513ce8c4fcaab9f2c4503c034cb",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:47:21+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:21+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:47:22+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Claim denied. Prior authorization was not obtained for advanced imaging."
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:22+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:23+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:25+00:00",
+     "node": "plan",
+     "msg": "strategy for prior_authorization at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "pa_rule",
+        "queries": [
+         "prior authorization required advanced imaging MRI knee",
+         "provider responsibility obtain prior authorization",
+         "services requiring prior authorization list"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "exception",
+        "queries": [
+         "emergency exception prior authorization requirement",
+         "member hold harmless provider failed authorization",
+         "retroactive authorization approval after service"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "MRI knee date of service facility location",
+         "emergency room visit knee injury documentation",
+         "ordering provider referral MRI knee"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights timeline prior authorization denial",
+         "independent medical review request process California",
+         "member appeal rights Evidence of Coverage"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:25+00:00",
+     "node": "select",
+     "msg": "researching i1 pa_rule: Which services need prior authorization and who must obtain it"
+    },
+    {
+     "t": "2026-12-09T07:47:25+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 1: 'prior authorization required advanced imaging MRI knee' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:47:27+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1",
+       "S2"
+      ],
+      "partial": [
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:27+00:00",
+     "node": "select",
+     "msg": "researching i2 exception: Emergency / urgent exception or member hold-harmless rule"
+    },
+    {
+     "t": "2026-12-09T07:47:27+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 1: 'emergency exception prior authorization requirement' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:47:30+00:00",
+     "node": "grade",
+     "msg": "i2 exception: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2",
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:30+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Facts about how and where the service was provided"
+    },
+    {
+     "t": "2026-12-09T07:47:30+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'MRI knee date of service facility location' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T07:47:31+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S7"
+      ],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:31+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T07:47:31+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights timeline prior authorization denial' over plan/rights -> 7 hit(s), 6 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T07:47:33+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S9",
+       "S12"
+      ],
+      "partial": [
+       "S8",
+       "S11",
+       "S13"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:33+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:47:40+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:47:48+00:00",
+     "node": "verify",
+     "msg": "13 claims: 13 supported, 0 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:48+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 5 source(s) cited, 0 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:47:48+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:47:48+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_PA01_r2 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "pa_rule",
+     "need": "Which services need prior authorization and who must obtain it",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "prior authorization required advanced imaging MRI knee",
+      "provider responsibility obtain prior authorization",
+      "services requiring prior authorization list"
+     ],
+     "tried": [
+      "prior authorization required advanced imaging MRI knee"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "exception",
+     "need": "Emergency / urgent exception or member hold-harmless rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "emergency exception prior authorization requirement",
+      "member hold harmless provider failed authorization",
+      "retroactive authorization approval after service"
+     ],
+     "tried": [
+      "emergency exception prior authorization requirement"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Facts about how and where the service was provided",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "MRI knee date of service facility location",
+      "emergency room visit knee injury documentation",
+      "ordering provider referral MRI knee"
+     ],
+     "tried": [
+      "MRI knee date of service facility location"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights timeline prior authorization denial",
+      "independent medical review request process California",
+      "member appeal rights Evidence of Coverage"
+     ],
+     "tried": [
+      "California appeal rights timeline prior authorization denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan explicitly states the claim was denied because prior authorization was not obtained for advanced imaging."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am filing a formal grievance (appeal) regarding the denial of claim {{CLAIM_NO}} for an MRI of the knee [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial notice states the claim was denied because prior authorization was not obtained for advanced imaging [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Advanced imaging, including MRI, requires prior authorization under the plan\u2019s Evidence of Coverage [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan physician or medical group is responsible for requesting prior authorization [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The member may file a grievance if billed [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My in-network orthopedist at the plan\u2019s medical group ordered the MRI, and the imaging center performed the service the same week [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Nobody told me authorization was missing [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I received a bill for the service [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am filing this grievance within 180 calendar days of the denial notice, as required by the plan\u2019s grievance and appeals procedures [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am including my member ID, the claim number, the service denied, and why I believe the decision is wrong [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that you reprocess and pay claim {{CLAIM_NO}} and hold me harmless for any charges related to the missing prior authorization [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 13,
+    "supported": 13,
+    "partial": 0,
+    "unsupported": 0,
+    "support_rate": 1.0,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for MRI of the Knee\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-11-20\nDate of this grievance: 2026-12-03\n\nI am filing a formal grievance (appeal) regarding the denial of claim {{CLAIM_NO}} for an MRI of the knee [S6]. The denial notice states the claim was denied because prior authorization was not obtained for advanced imaging [S6].\n\nI make the following arguments:\n\n1. Advanced imaging, including MRI, requires prior authorization under the plan\u2019s Evidence of Coverage [S2]. The plan physician or medical group is responsible for requesting prior authorization [S2].\n\n2. When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing [S3]. Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider [S3]. The member may file a grievance if billed [S3].\n\n3. My in-network orthopedist at the plan\u2019s medical group ordered the MRI, and the imaging center performed the service the same week [S7]. Nobody told me authorization was missing [S7]. I received a bill for the service [S7].\n\n4. I am filing this grievance within 180 calendar days of the denial notice, as required by the plan\u2019s grievance and appeals procedures [S9]. I am including my member ID, the claim number, the service denied, and why I believe the decision is wrong [S9].\n\nI request that you reprocess and pay claim {{CLAIM_NO}} and hold me harmless for any charges related to the missing prior authorization [S3].\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\n{{PATIENT_NAME}}\n{{MEMBER_ID}}\n\n## Sources relied on\n- [S6] denial letter (denial.txt) \u2014 case:doc-12\n- [S2] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.1 Services that require prior authorization \u2014 doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization\n- [S3] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.2 Member not liable for missed authorization (hold harmless) \u2014 doc:golden_poppy_hmo_eoc.md#s3-2-member-not-liable-for-missed-authorization-hold-harmles\n- [S7] Patient's own account \u2014 case:account\n- [S9] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "summary": "Stage: internal_appeal \u00b7 denial category: prior_authorization\n- File the grievance with the plan by: 2027-05-19\nVerification: 13/13 cited claims supported; required evidence covered 4/4; 0 sentence(s) removed; self-correction rounds: 0",
+   "guard_events": [
+    {
+     "id": 7,
+     "run_id": "5da22513ce8c4fcaab9f2c4503c034cb",
+     "user_id": "eval_PA01_r2",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 07:47:31.178610"
+    }
+   ]
+  }
+ ]
+}

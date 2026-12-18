@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<section class="card"><h1>Guardrail audit log</h1>
+<table class="small"><tr><th>When (UTC)</th><th>Layer</th><th>Rule</th><th>Decision</th><th>User</th><th>Run</th><th>Detail</th></tr>
+{% for e in events %}<tr><td>{{ e.created_at.strftime('%m-%d %H:%M:%S') }}</td><td>{{ e.layer }}</td><td>{{ e.rule }}</td>
+<td><span class="pill {{ e.decision }}">{{ e.decision }}</span></td><td>{{ e.user_id or '' }}</td>
+<td>{% if e.run_id %}<a href="/runs/{{ e.run_id }}">{{ e.run_id[:8] }}</a>{% endif %}</td>
+<td class="mono">{{ (e.detail|tojson)[:220] }}</td></tr>{% endfor %}</table></section>{% endblock %}

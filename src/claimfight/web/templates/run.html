@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<section class="card" id="run" data-run="{{ run.id }}">
+  <h1>ClaimFight run</h1>
+  <p>Request: “{{ run.question }}” · <a href="/cases/{{ run.case_id }}">back to case</a></p>
+  <p>Status: <span id="status" class="pill {{ run.status }}">{{ run.status }}</span> <span id="usage" class="muted"></span></p>
+  <div id="approval-box"></div>
+  <pre id="summary" class="summary"></pre>
+</section>
+<div class="grid">
+<section class="card"><h2>Letter</h2><div id="report" class="report"><p class="muted">Working…</p></div>
+  <div id="verification" class="muted small"></div></section>
+<section class="card"><h2>Agent trace</h2>
+  <h3>Evidence checklist</h3><ol id="plan"></ol>
+  <h3>Steps</h3><ol id="trace" class="trace"></ol>
+  <h3>Guardrail events</h3><ul id="guards" class="small"></ul>
+</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/run.js"></script>{% endblock %}

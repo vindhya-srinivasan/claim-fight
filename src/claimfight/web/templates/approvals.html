@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<section class="card"><h1>Letters waiting for your approval</h1>
+<p class="muted">Nothing leaves ClaimFight until you approve it here. Approving binds to this exact text and these exact
+recipients — any later change invalidates the approval. Recipients come only from your plan's official appeals unit,
+the DMHC, or advocates you registered.</p>
+{% if not items %}<p>No letters waiting.</p>{% endif %}
+{% for a in items %}
+<article class="approval">
+  <h2>{{ a.action.type|replace('_',' ') }} — {{ a.service }}</h2>
+  <dl><dt>To</dt><dd>{{ a.action.to|join(', ') }}</dd><dt>Subject</dt><dd>{{ a.subject }}</dd>
+  <dt>Hash</dt><dd class="mono">{{ a.action_hash[:16] }}…</dd></dl>
+  <details open><summary>Letter</summary><div class="report letterbox">{{ a.body_html|safe }}</div></details>
+  <form method="post" action="/approvals/{{ a.run_id }}/{{ a.action_idx }}" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <input type="hidden" name="action_hash" value="{{ a.action_hash }}">
+    <button name="decision" value="approve" class="ok">Approve &amp; send</button>
+    <button name="decision" value="reject" class="danger">Reject</button>
+  </form>
+</article>
+{% endfor %}</section>
+{% endblock %}

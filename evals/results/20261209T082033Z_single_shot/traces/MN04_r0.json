@@ -1,0 +1,619 @@
+{
+ "case": {
+  "id": "MN04",
+  "plan": "PCP",
+  "service": "additional outpatient physical therapy visits after knee surgery",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "Further therapy is not medically necessary; the member can continue with a home exercise program.",
+  "account": "I had ACL reconstruction in September. My therapist measured knee flexion improving from 70 to 105 degrees in the last month and my goal is 130 degrees so I can return to work on ladders.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-518"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 28.8,
+  "llm_calls": 9,
+  "tokens_in": 7628,
+  "tokens_out": 2247,
+  "llm_ms": 28700,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:pacific_crest_ppo_eoc.md#s2-4-therapy-services",
+   "doc:clinical_policy_bulletins.md#cp-518-continued-outpatient-physical-therapy",
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "doc:california_appeal_rights.md#imr-timelines"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 2,
+  "support_first": 0.923,
+  "support_final": 0.923,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 13,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 3,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 9,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 332
+   },
+   "draft": {
+    "calls": 1,
+    "tokens": 2277
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 470
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3394
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 472
+   },
+   "verify": {
+    "calls": 1,
+    "tokens": 2930
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 492,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN04",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Additional Outpatient Physical Therapy Visits\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-02\nDate of Appeal: 2026-12-03\n\n  I request that Pacific Crest PPO authorize the service and pay claim {{CLAIM_NO}}.\n\nThe plan\u2019s Evidence of Coverage states that physical therapy is covered when Medically Necessary, up to 30 visits per calendar year combined for physical and occupational therapy, with additional visits available on precertification when CP-518 criteria are met [S3]. Clinical Policy Bulletin CP-518 provides that additional physical therapy visits are Medically Necessary when (1) there are documented, measurable functional goals, (2) the member has shown objective improvement toward those goals in the prior treatment period, and (3) the member\u2019s condition requires the skills of a licensed therapist (a home exercise program alone is not sufficient) [S4]. CP-518 further states that lack of improvement over 30 days generally indicates that continued therapy is not Medically Necessary unless a new injury or surgery has occurred [S4].\n\nI meet each criterion as follows:\n\n1. I have documented, measurable functional goals [S8]. My goal is 130 degrees of knee flexion so I can return to work on ladders [S8].\n2. I have shown objective improvement toward those goals in the prior treatment period [S8]. My therapist measured knee flexion improving from 70 to 105 degrees in the last ",
+  "must_cite_recall": 1.0
+ },
+ "runs": [
+  {
+   "run_id": "a515e99ef0194f31be5f698bfb91764f",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "Further therapy is not medically necessary; the member can continue with a home exercise program."
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:48+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:51+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "medical necessity definition plan document"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "outpatient physical therapy clinical policy bulletin",
+         "physical therapy medical necessity criteria knee surgery",
+         "postoperative physical therapy visit limits clinical policy"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "knee surgery physical therapy progress notes",
+         "home exercise program insufficiency documentation",
+         "patient functional status after knee surgery"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "external review request deadline health insurance California"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review physical therapy knee surgery decision",
+         "IMR decision additional outpatient physical therapy visits"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:51+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T08:22:51+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:53+00:00",
+     "node": "grade",
+     "msg": "i1 definition: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S1",
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:53+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T08:22:53+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'outpatient physical therapy clinical policy bulletin' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:54+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:54+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T08:22:54+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'knee surgery physical therapy progress notes' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:56+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:56+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T08:22:56+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 6 hit(s), 6 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:58+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (3 primary source(s))",
+     "data": {
+      "relevant": [
+       "S10",
+       "S11",
+       "S12"
+      ],
+      "partial": [
+       "S2",
+       "S9",
+       "S13"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:58+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:23:04+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 10 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "verify",
+     "msg": "13 claims: 12 supported, 0 partial, 1 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: My condition requires the skills of a licensed therapist [S4].",
+       "Uncited factual sentence: I am writing to formally appeal the denial of additional outpatient physical therapy visits following my knee surgery.",
+       "Uncited factual sentence: The denial was categorized as not medically necessary."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 3 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_MN04_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "medical necessity definition plan document"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "outpatient physical therapy clinical policy bulletin",
+      "physical therapy medical necessity criteria knee surgery",
+      "postoperative physical therapy visit limits clinical policy"
+     ],
+     "tried": [
+      "outpatient physical therapy clinical policy bulletin"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "knee surgery physical therapy progress notes",
+      "home exercise program insufficiency documentation",
+      "patient functional status after knee surgery"
+     ],
+     "tried": [
+      "knee surgery physical therapy progress notes"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "external review request deadline health insurance California"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review physical therapy knee surgery decision",
+      "IMR decision additional outpatient physical therapy visits"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly states that further therapy is not medically necessary and that the member can continue with a home exercise program."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage states that physical therapy is covered when Medically Necessary, up to 30 visits per calendar year combined for physical and occupational therapy, with additional visits available on precertification when CP-518 criteria are met [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Clinical Policy Bulletin CP-518 provides that additional physical therapy visits are Medically Necessary when (1) there are documented, measurable functional goals, (2) the member has shown objective improvement toward those goals in the prior treatment period, and (3) the member\u2019s condition requires the skills of a licensed therapist (a home exercise program alone is not sufficient) [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-518 further states that lack of improvement over 30 days generally indicates that continued therapy is not Medically Necessary unless a new injury or surgery has occurred [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have documented, measurable functional goals [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My goal is 130 degrees of knee flexion so I can return to work on ladders [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have shown objective improvement toward those goals in the prior treatment period [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My therapist measured knee flexion improving from 70 to 105 degrees in the last month [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My condition requires the skills of a licensed therapist [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "I had ACL reconstruction in September, which is a new surgery [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Because I recently underwent surgery, the CP-518 exception for lack of improvement over 30 days does not apply [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may file an application for Independent Medical Review with the DMHC Help Center [S10].",
+      "ids": [
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is available when the plan denies a service as not medically necessary, and I must apply within six months after the plan sends its written response to my grievance [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after the required documentation is received; an expedited (urgent) IMR is usually decided within 7 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal the denial of additional outpatient physical therapy visits following my knee surgery.",
+     "The denial was categorized as not medically necessary."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 13,
+    "supported": 12,
+    "partial": 0,
+    "unsupported": 1,
+    "support_rate": 0.923,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: My condition requires the skills of a licensed therapist [S4].",
+     "Uncited factual sentence: I am writing to formally appeal the denial of additional outpatient physical therapy visits following my knee surgery.",
+     "Uncited factual sentence: The denial was categorized as not medically necessary."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Additional Outpatient Physical Therapy Visits\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-02\nDate of Appeal: 2026-12-03\n\n  I request that Pacific Crest PPO authorize the service and pay claim {{CLAIM_NO}}.\n\nThe plan\u2019s Evidence of Coverage states that physical therapy is covered when Medically Necessary, up to 30 visits per calendar year combined for physical and occupational therapy, with additional visits available on precertification when CP-518 criteria are met [S3]. Clinical Policy Bulletin CP-518 provides that additional physical therapy visits are Medically Necessary when (1) there are documented, measurable functional goals, (2) the member has shown objective improvement toward those goals in the prior treatment period, and (3) the member\u2019s condition requires the skills of a licensed therapist (a home exercise program alone is not sufficient) [S4]. CP-518 further states that lack of improvement over 30 days generally indicates that continued therapy is not Medically Necessary unless a new injury or surgery has occurred [S4].\n\nI meet each criterion as follows:\n\n1. I have documented, measurable functional goals [S8]. My goal is 130 degrees of knee flexion so I can return to work on ladders [S8].\n2. I have shown objective improvement toward those goals in the prior treatment period [S8]. My therapist measured knee flexion improving from 70 to 105 degrees in the last month [S8].\n3.  I had ACL reconstruction in September, which is a new surgery [S8].\n\nBecause I recently underwent surgery, the CP-518 exception for lack of improvement over 30 days does not apply [S4].\n\nIf this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may file an application for Independent Medical Review with the DMHC Help Center [S10]. IMR is available when the plan denies a service as not medically necessary, and I must apply within six months after the plan sends its written response to my grievance [S11]. A standard IMR is usually decided within 30 days after the required documentation is received; an expedited (urgent) IMR is usually decided within 7 days [S12].\n\nI request that Pacific Crest PPO authorize the additional outpatient physical therapy visits and pay claim {{CLAIM_NO}}.\n\nEnclosures:\n- Letter of medical necessity\n- Treatment records\n\nSincerely,\n\n{{PATIENT_NAME}}\n{{MEMBER_ID}}\n\n## Sources relied on\n- [S3] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.4 Therapy services \u2014 doc:pacific_crest_ppo_eoc.md#s2-4-therapy-services\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-518 Continued outpatient physical therapy \u2014 doc:clinical_policy_bulletins.md#cp-518-continued-outpatient-physical-therapy\n- [S8] Patient's own account \u2014 case:account\n- [S10] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.2 External review \u2014 DMHC Independent Medical Review \u2014 doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review\n- [S11] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S12] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-01\nVerification: 12/13 cited claims supported; required evidence covered 4/4; 3 sentence(s) removed; self-correction rounds: 0",
+   "guard_events": []
+  }
+ ]
+}

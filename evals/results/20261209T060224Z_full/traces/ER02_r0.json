@@ -1,0 +1,584 @@
+{
+ "case": {
+  "id": "ER02",
+  "plan": "PCP",
+  "service": "out-of-network emergency room visit",
+  "denial_date": "2026-11-02",
+  "codes": [],
+  "reason": "Emergency claim denied; out-of-network facility and the condition was not an emergency.",
+  "account": "While travelling, my 6-year-old had a fever of 104 and a stiff neck, so we went to the nearest emergency room. It was a viral infection.",
+  "gold": {
+   "category": "emergency_payment",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "pacific_crest_ppo_eoc.md#s3-5"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 78.24,
+  "llm_calls": 15,
+  "tokens_in": 11026,
+  "tokens_out": 3585,
+  "llm_ms": 78087,
+  "cost_usd": 0.0,
+  "category": "emergency_payment",
+  "code_category": null,
+  "model_category": "emergency_payment",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s7-1-appeals-grievances",
+   "doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.571,
+  "support_final": 0.667,
+  "coverage_first": 0.667,
+  "coverage_final": 0.6666666666666666,
+  "n_claims_final": 6,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 3,
+  "sentences_removed": 7,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 15,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 322
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 4258
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 445
+   },
+   "grade": {
+    "calls": 3,
+    "tokens": 2037
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 387
+   },
+   "revise": {
+    "calls": 2,
+    "tokens": 1539
+   },
+   "revise_repair": {
+    "calls": 1,
+    "tokens": 999
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 4624
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 175,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "ER02",
+  "category_gold": "emergency_payment",
+  "group": "ER",
+  "rep": 0,
+  "success": false,
+  "failure_reasons": [
+   "required section not cited: pacific_crest_ppo_eoc.md#s3-5",
+   "required evidence coverage 0.67 < 1"
+  ],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal of Denied Emergency Claim\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-02\nDate of Grievance: 2026-12-03\n\n\n\nI base this appeal on the following arguments:\n\n1.\n2. While travelling, my 6-year-old had a fever of 104 and a stiff neck, so we went to the nearest emergency room [S3].\n3.\n4. The plan's Evidence of Coverage requires that grievances be submitted within 180 days of the denial [S5].\n5. California law requires health plans to resolve enrollee grievances within 30 days [S8].\n\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\nI look forward to your written acknowledgment within 5 days and resolution within 30 days, as outlined in my plan's Evidence of Coverage [S5].\n\n## Sources relied on\n- [S3] Patient's own account \u2014 case:account\n- [S5] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.1 Appeals (grievances) \u2014 doc:pacific_crest_ppo_eoc.md#s7-1-appeals-grievances\n- [S8] California health plan appeal rights \u2014 plain-language guide \u2014 Step 1 \u2014 file a grievance with your health plan \u2014 doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan",
+  "must_cite_recall": 0.0,
+  "judge_persuasiveness": 1,
+  "judge_accuracy": 2,
+  "judge_clarity": 2,
+  "judge_rationale": "The letter fails to address the plan's specific denial reasons (out-of-network facility and condition not an emergency) and does not cite the emergency services provision (\u00a73.5) that defines emergency medical conditions and payment obligations. It merely restates the patient's account without linkin"
+ },
+ "runs": [
+  {
+   "run_id": "77984a4920ac41d886b3afe9e3b5c278",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:37:14+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:14+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:37:17+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes none",
+     "data": {
+      "reason": "Emergency claim denied; out-of-network facility and the condition was not an emergency."
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:17+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:18+00:00",
+     "node": "classify",
+     "msg": "category=emergency_payment (code: \u2014, model: emergency_payment); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:19+00:00",
+     "node": "plan",
+     "msg": "strategy for emergency_payment at stage internal_appeal: 3 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "emergency_rule",
+        "queries": [
+         "emergency services prudent layperson standard",
+         "out-of-network emergency room coverage rule",
+         "definition of emergency medical condition"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "patient_facts",
+        "queries": [
+         "symptoms requiring emergency room visit",
+         "patient emergency condition documentation",
+         "prudent layperson emergency symptoms"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "rights",
+        "queries": [
+         "appeal rights emergency claim denial",
+         "independent medical review process California",
+         "emergency claim appeal procedure"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:19+00:00",
+     "node": "select",
+     "msg": "researching i1 emergency_rule: The plan's emergency services / prudent layperson rule"
+    },
+    {
+     "t": "2026-12-09T06:37:19+00:00",
+     "node": "retrieve",
+     "msg": "i1 emergency_rule iter 1: 'emergency services prudent layperson standard' over plan -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:37:20+00:00",
+     "node": "grade",
+     "msg": "i1 emergency_rule: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:20+00:00",
+     "node": "select",
+     "msg": "researching i2 patient_facts: Symptoms at the time that would make a prudent layperson seek emergency care"
+    },
+    {
+     "t": "2026-12-09T06:37:20+00:00",
+     "node": "retrieve",
+     "msg": "i2 patient_facts iter 1: 'symptoms requiring emergency room visit' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:37:22+00:00",
+     "node": "grade",
+     "msg": "i2 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S3"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:22+00:00",
+     "node": "select",
+     "msg": "researching i3 rights: Appeal and IMR rights"
+    },
+    {
+     "t": "2026-12-09T06:37:22+00:00",
+     "node": "retrieve",
+     "msg": "i3 rights iter 1: 'appeal rights emergency claim denial' over plan/rights -> 5 hit(s), 5 to grade"
+    },
+    {
+     "t": "2026-12-09T06:37:25+00:00",
+     "node": "grade",
+     "msg": "i3 rights: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5",
+       "S8"
+      ],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:25+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:37:36+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:37:46+00:00",
+     "node": "verify",
+     "msg": "7 claims: 4 supported, 0 partial, 3 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 2/3 -> revise",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan's Evidence of Coverage states that emergency services do not require precertification and are covered in or out of network at the in-network ",
+       "Unsupported by cited source: A fever of 104 and a stiff neck in a young child are symptoms that would lead a prudent layperson to seek emergency care [S3].",
+       "Unsupported by cited source: I am filing this grievance within 180 days of the denial [S5].",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my claim for an out-of-network emergency room visit.",
+       "Uncited factual sentence: I request that Pacific Crest PPO reverse this denial and pay the emergency claim at the in-network cost-sharing level.",
+       "Uncited factual sentence: The decision being appealed is the denial of payment for an out-of-network emergency room visit for my 6-year-old child, categorized as emergency_paym",
+       "Uncited factual sentence: I request the following remedy: pay the emergency claim at in-network cost sharing.",
+       "Required evidence not established: i1 emergency_rule \u2014 The plan's emergency services / prudent layperson rule (status answered, tried ['emergency services prudent layperson standard'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:48+00:00",
+     "node": "revise",
+     "msg": "self-correction round 1: 0 change(s)",
+     "data": {
+      "diagnosis": "The appeal draft contains uncited factual sentences and cites sources that do not support key claims, including the emergency rule, prudent layperson symptoms, and filing deadline. The emergency_payment category is correct, but i1 emergency_rule evidence was not established with the queries tried.",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:37:48+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:37:52+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:38:02+00:00",
+     "node": "verify",
+     "msg": "8 claims: 4 supported, 0 partial, 4 unsupported; 0 fabricated cites, 3 uncited, 0 unverified dates; coverage 2/3 -> revise",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan\u2019s Evidence of Coverage states that emergency services do not require precertification and are covered in or out of network at the in-network ",
+       "Unsupported by cited source: It also requires notification within 48 hours of an emergency admission when reasonably possible [S3].",
+       "Unsupported by cited source: I am filing this grievance within 180 days of the denial, consistent with the plan\u2019s appeals process [S5].",
+       "Unsupported by cited source: I request the following remedy: pay the emergency claim at in-network cost sharing, as required by the plan\u2019s prudent layperson standard and emergency",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my out-of-network emergency room visit, claim {{CLAIM_NO}}, which was denied on 2026-11-02 under the cat",
+       "Uncited factual sentence: I request that Pacific Crest PPO reverse this denial and pay the emergency claim at in-network cost sharing.",
+       "Uncited factual sentence: A fever of 104 with a stiff neck in a young child are symptoms that would lead a prudent layperson to seek emergency care immediately.",
+       "Required evidence not established: i1 emergency_rule \u2014 The plan's emergency services / prudent layperson rule (status answered, tried ['emergency services prudent layperson standard'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:38:07+00:00",
+     "node": "revise",
+     "msg": "self-correction failed (model returned invalid JSON for revise: 1 validation error for StrategyRevision\nretry.0.queries\n  List should have at most 3 items after validation, not 4 [type=too_long, input_value=['emergency services out-...finition plan coverage'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/too_long); continuing with current plan"
+    },
+    {
+     "t": "2026-12-09T06:38:07+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:38:24+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:38:32+00:00",
+     "node": "verify",
+     "msg": "6 claims: 4 supported, 0 partial, 2 unsupported; 0 fabricated cites, 5 uncited, 0 unverified dates; coverage 2/3 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan's Evidence of Coverage states that emergency services do not require precertification and are covered in or out of network at the in-network ",
+       "Unsupported by cited source: A fever of 104 and a stiff neck in a young child are symptoms that would lead a prudent layperson to seek emergency care [S3].",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my claim for an out-of-network emergency room visit.",
+       "Uncited factual sentence: I am requesting that Pacific Crest PPO pay this emergency claim at the in-network cost-sharing level.",
+       "Uncited factual sentence: The decision being appealed is the denial of payment for an out-of-network emergency room visit for my 6-year-old child, categorized as emergency_paym",
+       "Uncited factual sentence: I request the following remedy: pay the emergency claim at in-network cost sharing.",
+       "Uncited factual sentence: I also reserve my right to request an Independent Medical Review if this grievance is not resolved in my favor.",
+       "Required evidence not established: i1 emergency_rule \u2014 The plan's emergency services / prudent layperson rule (status answered, tried ['emergency services prudent layperson standard'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:38:32+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 3 source(s) cited, 7 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:38:32+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:38:32+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_ER02_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "emergency_rule",
+     "need": "The plan's emergency services / prudent layperson rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "emergency services prudent layperson standard",
+      "out-of-network emergency room coverage rule",
+      "definition of emergency medical condition"
+     ],
+     "tried": [
+      "emergency services prudent layperson standard"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "patient_facts",
+     "need": "Symptoms at the time that would make a prudent layperson seek emergency care",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "symptoms requiring emergency room visit",
+      "patient emergency condition documentation",
+      "prudent layperson emergency symptoms"
+     ],
+     "tried": [
+      "symptoms requiring emergency room visit"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "rights",
+     "need": "Appeal and IMR rights",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "appeal rights emergency claim denial",
+      "independent medical review process California",
+      "emergency claim appeal procedure"
+     ],
+     "tried": [
+      "appeal rights emergency claim denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "emergency_payment",
+    "code_category": null,
+    "model_category": "emergency_payment",
+    "conflict": false,
+    "rationale": "The plan's stated reason explicitly identifies the denial as an emergency claim denied due to an out-of-network facility and a determination that the condition was not an emergency."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The plan's Evidence of Coverage states that emergency services do not require precertification and are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "While travelling, my 6-year-old had a fever of 104 and a stiff neck, so we went to the nearest emergency room [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A fever of 104 and a stiff neck in a young child are symptoms that would lead a prudent layperson to seek emergency care [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The plan's Evidence of Coverage requires that grievances be submitted within 180 days of the denial [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "California law requires health plans to resolve enrollee grievances within 30 days [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I look forward to your written acknowledgment within 5 days and resolution within 30 days, as outlined in my plan's Evidence of Coverage [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal the denial of my claim for an out-of-network emergency room visit.",
+     "I am requesting that Pacific Crest PPO pay this emergency claim at the in-network cost-sharing level.",
+     "The decision being appealed is the denial of payment for an out-of-network emergency room visit for my 6-year-old child, categorized as emergency_payment, dated 2026-11-02.",
+     "I request the following remedy: pay the emergency claim at in-network cost sharing.",
+     "I also reserve my right to request an Independent Medical Review if this grievance is not resolved in my favor."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 6,
+    "supported": 4,
+    "partial": 0,
+    "unsupported": 2,
+    "support_rate": 0.667,
+    "coverage": {
+     "i1": false,
+     "i2": true,
+     "i3": true
+    },
+    "gaps": [
+     "i1"
+    ],
+    "issues": [
+     "Unsupported by cited source: The plan's Evidence of Coverage states that emergency services do not require precertification and are covered in or out of network at the in-network ",
+     "Unsupported by cited source: A fever of 104 and a stiff neck in a young child are symptoms that would lead a prudent layperson to seek emergency care [S3].",
+     "Uncited factual sentence: I am writing to formally appeal the denial of my claim for an out-of-network emergency room visit.",
+     "Uncited factual sentence: I am requesting that Pacific Crest PPO pay this emergency claim at the in-network cost-sharing level.",
+     "Uncited factual sentence: The decision being appealed is the denial of payment for an out-of-network emergency room visit for my 6-year-old child, categorized as emergency_paym",
+     "Uncited factual sentence: I request the following remedy: pay the emergency claim at in-network cost sharing.",
+     "Uncited factual sentence: I also reserve my right to request an Independent Medical Review if this grievance is not resolved in my favor.",
+     "Required evidence not established: i1 emergency_rule \u2014 The plan's emergency services / prudent layperson rule (status answered, tried ['emergency services prudent layperson standard'])"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal of Denied Emergency Claim\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-02\nDate of Grievance: 2026-12-03\n\n\n\nI base this appeal on the following arguments:\n\n1.\n2. While travelling, my 6-year-old had a fever of 104 and a stiff neck, so we went to the nearest emergency room [S3].\n3.\n4. The plan's Evidence of Coverage requires that grievances be submitted within 180 days of the denial [S5].\n5. California law requires health plans to resolve enrollee grievances within 30 days [S8].\n\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\nI look forward to your written acknowledgment within 5 days and resolution within 30 days, as outlined in my plan's Evidence of Coverage [S5].\n\n## Sources relied on\n- [S3] Patient's own account \u2014 case:account\n- [S5] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.1 Appeals (grievances) \u2014 doc:pacific_crest_ppo_eoc.md#s7-1-appeals-grievances\n- [S8] California health plan appeal rights \u2014 plain-language guide \u2014 Step 1 \u2014 file a grievance with your health plan \u2014 doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan",
+   "summary": "Stage: internal_appeal \u00b7 denial category: emergency_payment\n- File the grievance with the plan by: 2027-05-01\nVerification: 4/6 cited claims supported; required evidence covered 2/3; 7 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

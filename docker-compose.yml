@@ -1,0 +1,72 @@
+# ClaimFight deployment topology (local-first, Docker Compose).
+#   app       FastAPI + LangGraph agent (stateless container, non-root, read-only root FS)
+#   postgres  system of record: cases, ENCRYPTED patient documents, LangGraph checkpoints,
+#             approvals, audit log, token usage
+#   mailpit   SMTP sink + web inbox so letters are real SMTP sends that can be shown on video
+#             (stands in for the plan's appeals unit / the DMHC / users' notification inboxes)
+# Durable state = named volume `pgdata` + ./state (users file). Health data never leaves this host
+# except the approved letter; the LLM only ever sees pseudonymised text.
+# `docker compose down && docker compose up` (without -v) preserves everything.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]          # not published to the host
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"    # inbox UI for the demo (localhost only)
+    networks: [backend]
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    env_file: .env
+    environment:
+      CLAIMFIGHT_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      CLAIMFIGHT_SMTP_HOST: mailpit
+      CLAIMFIGHT_SMTP_PORT: "1025"
+      CLAIMFIGHT_EMAIL_BACKEND: smtp
+      CLAIMFIGHT_USERS_PATH: /app/state/users.yaml
+      CLAIMFIGHT_IMR_DIR: /app/data/imr
+      CLAIMFIGHT_GUARDRAIL_PROFILE: "on"
+      HOME: /tmp                       # read-only root FS: any library cache goes to tmpfs
+      XDG_CACHE_HOME: /tmp/.cache
+      TIKTOKEN_CACHE_DIR: /tmp/tiktoken
+    ports:
+      - "127.0.0.1:8000:8000"    # bound to localhost only
+    volumes:
+      - ./data/imr:/app/data/imr:ro
+      - ./state:/app/state
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    networks: [backend]
+
+volumes:
+  pgdata:
+
+networks:
+  backend:

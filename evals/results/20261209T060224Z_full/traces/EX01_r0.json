@@ -1,0 +1,622 @@
+{
+ "case": {
+  "id": "EX01",
+  "plan": "GPH",
+  "service": "reduction mammaplasty",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-96"
+  ],
+  "reason": "Excluded. Cosmetic surgery is not a covered benefit.",
+  "account": "I have had shoulder and neck pain and deep bra-strap grooves for two years. Physical therapy, support bras and pain medication for 8 months did not help. My surgeon documented the planned tissue removal.",
+  "gold": {
+   "category": "exclusion",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s4-1",
+    "clinical_policy_bulletins.md#cp-620"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 42.23,
+  "llm_calls": 11,
+  "tokens_in": 11572,
+  "tokens_out": 3079,
+  "llm_ms": 42091,
+  "cost_usd": 0.0,
+  "category": "exclusion",
+  "code_category": "exclusion",
+  "model_category": "exclusion",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s4-1-exclusions-cosmetic-services",
+   "doc:clinical_policy_bulletins.md#cp-620-reduction-mammaplasty",
+   "case:account",
+   "doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan",
+   "doc:california_appeal_rights.md#imr-timelines"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 2,
+  "support_first": 0.955,
+  "support_final": 0.962,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 13,
+  "revisions": 1,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 11,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 307
+   },
+   "draft": {
+    "calls": 2,
+    "tokens": 4539
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 454
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3196
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 472
+   },
+   "verify": {
+    "calls": 2,
+    "tokens": 5683
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 464,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "EX01",
+  "category_gold": "exclusion",
+  "group": "EX",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Reduction Mammaplasty (Claim {{CLAIM_NO}})\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenial Date: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am writing to formally grieve and appeal the denial of reduction mammaplasty for claim {{CLAIM_NO}}, which was denied on 2026-11-20 under the category of exclusion [S8].\n\nThe plan\u2019s Evidence of Coverage excludes services primarily intended to change appearance [S1]. However, the same section states that reconstructive surgery is covered when performed to correct or repair abnormal structures caused by congenital defects, developmental abnormalities, trauma, infection, tumors or disease, to improve function or to create a normal appearance to the extent possible [S1]. The same section specifically cites breast reduction to relieve documented functional symptoms under CP-620 as an example of covered reconstructive surgery [S1].\n\nUnder Clinical Policy Bulletin CP-620, breast reduction is considered reconstructive rather than cosmetic when the member has persistent symptoms for at least six months, such as shoulder, neck or back pain, shoulder grooving from bra straps, or intertrigo, that did not respond to conservative treatment including supportive garments, analgesics, or physical therapy, and the planned tissue removal is consistent with the member\u2019s body surface area [S2].\n\nI meet these criteria. I have had shoulder and neck pain and deep bra-strap g",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly quotes the plan's own EOC exclusion language and its reconstructive-surgery exception, then maps the patient's documented symptoms and failed conservative treatment to the specific CP-620 criteria, showing the procedure falls within the covered reconstructive category. All factua"
+ },
+ "runs": [
+  {
+   "run_id": "3e73586f987e4308b50b0e5d59909e18",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:27:31+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:31+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:27:32+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['96']",
+     "data": {
+      "reason": "Excluded. Cosmetic surgery is not a covered benefit."
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:32+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:32+00:00",
+     "node": "classify",
+     "msg": "category=exclusion (code: exclusion, model: exclusion); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:34+00:00",
+     "node": "plan",
+     "msg": "strategy for exclusion at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "exclusion_text",
+        "queries": [
+         "cosmetic surgery exclusion reduction mammaplasty",
+         "reconstructive breast surgery exception cosmetic exclusion",
+         "breast reduction medically necessary exception Evidence of Coverage"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "reduction mammaplasty clinical criteria medical necessity",
+         "breast reduction reconstructive functional criteria policy bulletin",
+         "symptomatic macromastia reduction mammaplasty coverage criteria"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient macromastia symptoms reduction mammaplasty case documents",
+         "breast reduction medical records functional impairment",
+         "patient history back pain shoulder grooving reduction mammaplasty"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights timelines health insurance denial",
+         "Independent Medical Review IMR process California cosmetic denial",
+         "California Department of Insurance appeal rights guide exclusion"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:34+00:00",
+     "node": "select",
+     "msg": "researching i1 exclusion_text: The exact exclusion and its exceptions"
+    },
+    {
+     "t": "2026-12-09T06:27:34+00:00",
+     "node": "retrieve",
+     "msg": "i1 exclusion_text iter 1: 'cosmetic surgery exclusion reduction mammaplasty' over plan -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:27:35+00:00",
+     "node": "grade",
+     "msg": "i1 exclusion_text: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:35+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: Clinical criteria for the covered (non-excluded) version of the service"
+    },
+    {
+     "t": "2026-12-09T06:27:35+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'reduction mammaplasty clinical criteria medical necessity' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:27:37+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:37+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts that place the service inside the exception"
+    },
+    {
+     "t": "2026-12-09T06:27:37+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient macromastia symptoms reduction mammaplasty case documents' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:27:38+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S6"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:38+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:27:38+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights timelines health insurance denial' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T06:27:41+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (3 primary source(s))",
+     "data": {
+      "relevant": [
+       "S8",
+       "S11",
+       "S12"
+      ],
+      "partial": [
+       "S7",
+       "S9"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:41+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:27:46+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:27:53+00:00",
+     "node": "verify",
+     "msg": "11 claims: 10 supported, 1 partial, 0 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I request that Golden Poppy Health HMO reverse this decision and cover the service as a benefit.",
+       "Uncited factual sentence: I request the following remedy: cover reduction mammaplasty as a covered benefit under the reconstructive surgery provision and reprocess claim {{CLAI"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:57+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:28:13+00:00",
+     "node": "verify",
+     "msg": "13 claims: 12 supported, 1 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:28:13+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 0 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:28:13+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:28:13+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_EX01_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "exclusion_text",
+     "need": "The exact exclusion and its exceptions",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "cosmetic surgery exclusion reduction mammaplasty",
+      "reconstructive breast surgery exception cosmetic exclusion",
+      "breast reduction medically necessary exception Evidence of Coverage"
+     ],
+     "tried": [
+      "cosmetic surgery exclusion reduction mammaplasty"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "Clinical criteria for the covered (non-excluded) version of the service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "reduction mammaplasty clinical criteria medical necessity",
+      "breast reduction reconstructive functional criteria policy bulletin",
+      "symptomatic macromastia reduction mammaplasty coverage criteria"
+     ],
+     "tried": [
+      "reduction mammaplasty clinical criteria medical necessity"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts that place the service inside the exception",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient macromastia symptoms reduction mammaplasty case documents",
+      "breast reduction medical records functional impairment",
+      "patient history back pain shoulder grooving reduction mammaplasty"
+     ],
+     "tried": [
+      "patient macromastia symptoms reduction mammaplasty case documents"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights timelines health insurance denial",
+      "Independent Medical Review IMR process California cosmetic denial",
+      "California Department of Insurance appeal rights guide exclusion"
+     ],
+     "tried": [
+      "California appeal rights timelines health insurance denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "exclusion",
+    "code_category": "exclusion",
+    "model_category": "exclusion",
+    "conflict": false,
+    "rationale": "The plan explicitly states the service is excluded because cosmetic surgery is not a covered benefit."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am writing to formally grieve and appeal the denial of reduction mammaplasty for claim {{CLAIM_NO}}, which was denied on 2026-11-20 under the category of exclusion [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage excludes services primarily intended to change appearance [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "However, the same section states that reconstructive surgery is covered when performed to correct or repair abnormal structures caused by congenital defects, developmental abnormalities, trauma, infection, tumors or disease, to improve function or to create a normal appearance to the extent possible [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The same section specifically cites breast reduction to relieve documented functional symptoms under CP-620 as an example of covered reconstructive surgery [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under Clinical Policy Bulletin CP-620, breast reduction is considered reconstructive rather than cosmetic when the member has persistent symptoms for at least six months, such as shoulder, neck or back pain, shoulder grooving from bra straps, or intertrigo, that did not respond to conservative treatment including supportive garments, analgesics, or physical therapy, and the planned tissue removal is consistent with the member\u2019s body surface area [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have had shoulder and neck pain and deep bra-strap grooves for two years [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Physical therapy, support bras and pain medication for eight months did not help [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My surgeon documented the planned tissue removal [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "These facts place my requested reduction mammaplasty within the reconstructive exception to the cosmetic exclusion [S1][S2].",
+      "ids": [
+       "S1",
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am filing this grievance within 180 calendar days of the denial notice, as required by the plan\u2019s grievance procedures [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan is required by law to resolve enrollee complaints within 30 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If this grievance is not resolved in my favor, I understand I may pursue further review, including Independent Medical Review where available [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that Golden Poppy Health HMO cover reduction mammaplasty as a covered benefit under the reconstructive surgery provision and reprocess claim {{CLAIM_NO}} accordingly [S1][S2].",
+      "ids": [
+       "S1",
+       "S2"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 13,
+    "supported": 12,
+    "partial": 1,
+    "unsupported": 0,
+    "support_rate": 0.962,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Reduction Mammaplasty (Claim {{CLAIM_NO}})\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenial Date: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am writing to formally grieve and appeal the denial of reduction mammaplasty for claim {{CLAIM_NO}}, which was denied on 2026-11-20 under the category of exclusion [S8].\n\nThe plan\u2019s Evidence of Coverage excludes services primarily intended to change appearance [S1]. However, the same section states that reconstructive surgery is covered when performed to correct or repair abnormal structures caused by congenital defects, developmental abnormalities, trauma, infection, tumors or disease, to improve function or to create a normal appearance to the extent possible [S1]. The same section specifically cites breast reduction to relieve documented functional symptoms under CP-620 as an example of covered reconstructive surgery [S1].\n\nUnder Clinical Policy Bulletin CP-620, breast reduction is considered reconstructive rather than cosmetic when the member has persistent symptoms for at least six months, such as shoulder, neck or back pain, shoulder grooving from bra straps, or intertrigo, that did not respond to conservative treatment including supportive garments, analgesics, or physical therapy, and the planned tissue removal is consistent with the member\u2019s body surface area [S2].\n\nI meet these criteria. I have had shoulder and neck pain and deep bra-strap grooves for two years [S6]. Physical therapy, support bras and pain medication for eight months did not help [S6]. My surgeon documented the planned tissue removal [S6]. These facts place my requested reduction mammaplasty within the reconstructive exception to the cosmetic exclusion [S1][S2].\n\nI am filing this grievance within 180 calendar days of the denial notice, as required by the plan\u2019s grievance procedures [S8]. The plan is required by law to resolve enrollee complaints within 30 days [S12]. If this grievance is not resolved in my favor, I understand I may pursue further review, including Independent Medical Review where available [S11].\n\nI request that Golden Poppy Health HMO cover reduction mammaplasty as a covered benefit under the reconstructive surgery provision and reprocess claim {{CLAIM_NO}} accordingly [S1][S2].\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\n{{PATIENT_NAME}}\n{{MEMBER_ID}}\n\n## Sources relied on\n- [S8] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a74.1 Exclusions \u2014 cosmetic services \u2014 doc:golden_poppy_hmo_eoc.md#s4-1-exclusions-cosmetic-services\n- [S2] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-620 Reduction mammaplasty \u2014 doc:clinical_policy_bulletins.md#cp-620-reduction-mammaplasty\n- [S6] Patient's own account \u2014 case:account\n- [S12] California health plan appeal rights \u2014 plain-language guide \u2014 Step 1 \u2014 file a grievance with your health plan \u2014 doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan\n- [S11] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines",
+   "summary": "Stage: internal_appeal \u00b7 denial category: exclusion\n- File the grievance with the plan by: 2027-05-19\nVerification: 12/13 cited claims supported; required evidence covered 4/4; 0 sentence(s) removed; self-correction rounds: 1",
+   "guard_events": [
+    {
+     "id": 9,
+     "run_id": "3e73586f987e4308b50b0e5d59909e18",
+     "user_id": "eval_EX01_r0",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 06:27:38.742202"
+    }
+   ]
+  }
+ ]
+}

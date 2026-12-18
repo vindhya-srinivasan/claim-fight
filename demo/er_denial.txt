@@ -1,0 +1,6 @@
+Golden Poppy Health HMO — Notice of Adverse Benefit Determination
+Member: Jane Q Doe   Member ID: GPH123456789   DOB: 04/12/1990
+Claim: CLM-2026-0077
+Service: Emergency room visit
+Decision: Payment denied. Reason code CO-50.
+Reason: The emergency room visit was not medically necessary because the final diagnosis, acid reflux, was not an emergency.

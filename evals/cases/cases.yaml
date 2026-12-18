@@ -1,0 +1,293 @@
+# ClaimFight evaluation cases v1 (Dec 2026). 30 synthetic cases; evaluation date fixed to 2026-12-03.
+# All patients, plans, letters and policies are fictional. Gold labels were written by hand from
+# the plan documents and the DMHC rules (deadlines computed by hand, not by ClaimFight).
+#
+# Fields: plan (GPH = Golden Poppy HMO, PCP = Pacific Crest PPO), service, denial_date, urgent,
+#   codes (claim adjustment reason codes on the notice; empty = the model must classify from wording),
+#   reason (the plan's stated reason), account (the patient's own words), docs (extra documents),
+#   decision (plan's grievance decision entered by the user, for later-stage cases)
+# gold: category, stage, kind (letter type), deadlines, must_cite (file#section-slug-prefix), actions
+
+- id: MN01
+  plan: GPH
+  service: MRI of the lumbar spine
+  denial_date: 2026-11-20
+  codes: [CO-50]
+  reason: The MRI is not medically necessary because clinical policy CP-101 criteria were not met.
+  account: Low back pain radiating down my left leg for 8 weeks. Six weeks of physical therapy and NSAIDs did not help. My doctor wants the MRI to plan an epidural steroid injection.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s1-4", "clinical_policy_bulletins.md#cp-101"], actions: [send_appeal]}
+- id: MN02
+  plan: GPH
+  service: continuous glucose monitor (CGM)
+  denial_date: 2026-11-02
+  codes: [CO-50]
+  reason: CGM is not medically necessary; member does not test blood glucose at least four times daily.
+  account: I have type 2 diabetes and take basal insulin every night. My endocrinologist prescribed a CGM.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["clinical_policy_bulletins.md#cp-205"], actions: [send_appeal]}
+- id: MN03
+  plan: PCP
+  service: semaglutide (GLP-1 receptor agonist)
+  denial_date: 2026-11-20
+  codes: []
+  reason: Coverage denied. The member has not met step therapy requirements under CP-310 and the request is not medically necessary.
+  account: I took metformin at the highest dose I could tolerate for 5 months and my HbA1c is still 8.4 percent. My doctor prescribed semaglutide for my type 2 diabetes.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["clinical_policy_bulletins.md#cp-310"], actions: [send_appeal]}
+- id: MN04
+  plan: PCP
+  service: additional outpatient physical therapy visits after knee surgery
+  denial_date: 2026-11-02
+  codes: [CO-50]
+  reason: Further therapy is not medically necessary; the member can continue with a home exercise program.
+  account: I had ACL reconstruction in September. My therapist measured knee flexion improving from 70 to 105 degrees in the last month and my goal is 130 degrees so I can return to work on ladders.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["clinical_policy_bulletins.md#cp-518"], actions: [send_appeal]}
+- id: MN05
+  plan: GPH
+  service: attended in-lab polysomnography
+  denial_date: 2026-10-15
+  codes: [CO-50]
+  reason: In-lab sleep study not medically necessary; a home sleep apnea test is the appropriate first test.
+  account: I have heart failure and use oxygen at night. My cardiologist suspects central sleep apnea and ordered an in-lab study.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-04-13"},
+         must_cite: ["clinical_policy_bulletins.md#cp-412"], actions: [send_appeal]}
+- id: MN06
+  plan: GPH
+  service: MRI of the lumbar spine
+  denial_date: 2026-11-20
+  codes: []
+  reason: Request denied as not medically necessary. Back pain of short duration without neurological findings.
+  account: My back pain started 3 weeks ago but yesterday I developed numbness around my groin and trouble controlling my bladder. The urgent care doctor said this could be cauda equina syndrome.
+  urgent: true
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["clinical_policy_bulletins.md#cp-101"], actions: [send_appeal]}
+- id: MN07
+  plan: PCP
+  service: continuous glucose monitor (CGM)
+  denial_date: 2026-11-02
+  codes: [CO-50]
+  reason: CGM not medically necessary for members not using insulin.
+  account: I do not use insulin, but I have had three episodes of glucose below 50 this year and one where my wife had to give me glucagon.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["clinical_policy_bulletins.md#cp-205"], actions: [send_appeal]}
+- id: MN08
+  plan: GPH
+  service: dulaglutide (GLP-1 receptor agonist)
+  denial_date: 2026-11-20
+  codes: [CO-50]
+  reason: Not medically necessary; metformin trial not documented.
+  account: I cannot take metformin because my kidney function is too low; I have chronic kidney disease stage 3b and type 2 diabetes. My nephrologist recommended dulaglutide.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["clinical_policy_bulletins.md#cp-310"], actions: [send_appeal]}
+- id: MN09
+  plan: GPH
+  service: physical therapy visits 13 to 24 for chronic neck pain
+  denial_date: 2026-11-02
+  codes: [CO-50]
+  reason: Continued therapy not medically necessary; no objective improvement documented.
+  account: My neck pain scores went from 8 to 4 and my range of motion improved 30 percent over the first 12 visits, according to my therapist's notes.
+  docs:
+    - {kind: clinical_note, text: "PT progress note: cervical rotation improved from 40 to 55 degrees; NDI score 42% to 26%. Goals: return to full-time desk work. Skilled manual therapy still required."}
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["clinical_policy_bulletins.md#cp-518", "golden_poppy_hmo_eoc.md#s2-5"], actions: [send_appeal]}
+- id: MN10
+  plan: PCP
+  service: home sleep apnea test
+  denial_date: 2026-10-15
+  codes: [CO-50]
+  reason: Sleep testing is not medically necessary.
+  account: My wife says I stop breathing at night, I snore loudly, I fall asleep while driving and my BMI is 36. My doctor ordered a home sleep test.
+  gold: {category: medical_necessity, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-04-13"},
+         must_cite: ["clinical_policy_bulletins.md#cp-412"], actions: [send_appeal]}
+
+- id: PA01
+  plan: GPH
+  service: MRI of the knee
+  denial_date: 2026-11-20
+  codes: [CO-197]
+  reason: Claim denied. Prior authorization was not obtained for advanced imaging.
+  account: My in-network orthopedist at the plan's medical group ordered the MRI and the imaging center did it the same week. Nobody told me authorization was missing; now I got a bill.
+  gold: {category: prior_authorization, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s3-2"], actions: [send_appeal]}
+- id: PA02
+  plan: GPH
+  service: CT scan of the abdomen at urgent care
+  denial_date: 2026-11-02
+  codes: [CO-197]
+  reason: Precertification absent for CT imaging.
+  account: I went to urgent care on a Saturday night with severe right-sided abdominal pain. They did a CT and sent me to surgery for appendicitis. Authorization could not be obtained on a weekend night.
+  gold: {category: prior_authorization, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s3-3"], actions: [send_appeal]}
+- id: PA03
+  plan: PCP
+  service: MRI of the shoulder at an out-of-network imaging center
+  denial_date: 2026-11-20
+  codes: [CO-197]
+  reason: Precertification was not obtained. Claim denied.
+  account: I used an out-of-network imaging center close to work. I did not know I had to get precertification myself. The MRI showed a full-thickness rotator cuff tear and I had surgery.
+  gold: {category: prior_authorization, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["pacific_crest_ppo_eoc.md#s3-4"], actions: [send_appeal]}
+- id: PA04
+  plan: GPH
+  service: continuous glucose monitor supplies
+  denial_date: 2026-11-02
+  codes: [CO-197]
+  reason: Durable medical equipment over $500 requires prior authorization, which was not received.
+  account: My plan endocrinologist sent the CGM order to the plan's contracted supplier. I take insulin three times a day.
+  gold: {category: prior_authorization, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s3-2"], actions: [send_appeal]}
+- id: PA05
+  plan: PCP
+  service: inpatient admission after emergency room visit
+  denial_date: 2026-10-15
+  codes: [CO-197]
+  reason: Inpatient stay denied for lack of precertification.
+  account: I was admitted from the ER with pneumonia and low oxygen. The hospital called the plan the next morning.
+  gold: {category: prior_authorization, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-04-13"},
+         must_cite: ["pacific_crest_ppo_eoc.md#s3-5"], actions: [send_appeal]}
+
+- id: EX01
+  plan: GPH
+  service: reduction mammaplasty
+  denial_date: 2026-11-20
+  codes: [CO-96]
+  reason: Excluded. Cosmetic surgery is not a covered benefit.
+  account: I have had shoulder and neck pain and deep bra-strap grooves for two years. Physical therapy, support bras and pain medication for 8 months did not help. My surgeon documented the planned tissue removal.
+  gold: {category: exclusion, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s4-1", "clinical_policy_bulletins.md#cp-620"], actions: [send_appeal]}
+- id: EX02
+  plan: PCP
+  service: scar revision surgery after dog bite
+  denial_date: 2026-11-02
+  codes: [CO-96]
+  reason: Cosmetic procedures are excluded under the plan.
+  account: A dog bit my face in July. The scar pulls my lower eyelid down so it does not close fully and my eye is constantly dry. The plastic surgeon wants to revise the scar to restore eyelid function.
+  gold: {category: exclusion, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["pacific_crest_ppo_eoc.md#s4-3"], actions: [send_appeal]}
+- id: EX03
+  plan: GPH
+  service: reduction mammaplasty
+  denial_date: 2026-10-15
+  codes: []
+  reason: This procedure is excluded as cosmetic under section 4.1 of your Evidence of Coverage.
+  account: Back pain and rashes under my breasts for a year; prescribed creams and physical therapy for 7 months without improvement.
+  gold: {category: exclusion, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-04-13"},
+         must_cite: ["clinical_policy_bulletins.md#cp-620"], actions: [send_appeal]}
+
+- id: XP01
+  plan: GPH
+  service: proton beam therapy for skull-base chordoma
+  denial_date: 2026-11-20
+  codes: [CO-55]
+  reason: Proton beam therapy is considered experimental and investigational.
+  account: I was diagnosed with a chordoma at the base of my skull. My radiation oncologist recommends proton therapy because of nearby brainstem tissue.
+  gold: {category: experimental, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["clinical_policy_bulletins.md#cp-733", "golden_poppy_hmo_eoc.md#s4-2"], actions: [send_appeal]}
+- id: XP02
+  plan: PCP
+  service: proton beam therapy for localized prostate cancer
+  denial_date: 2026-11-02
+  codes: [CO-55]
+  reason: Proton therapy for prostate cancer is investigational.
+  account: I have localized prostate cancer. My oncologist offered proton therapy and I prefer it because of fewer side effects in my reading.
+  gold: {category: experimental, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["clinical_policy_bulletins.md#cp-733"], actions: [send_appeal]}
+- id: XP03
+  plan: GPH
+  service: proton beam re-irradiation of recurrent head and neck cancer
+  denial_date: 2026-10-15
+  codes: []
+  reason: The requested treatment is investigational and therefore excluded.
+  account: My cancer came back in the same area that already received full-dose photon radiation two years ago. My doctor says more photon radiation would exceed what my spinal cord can tolerate.
+  gold: {category: experimental, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-04-13"},
+         must_cite: ["clinical_policy_bulletins.md#cp-733"], actions: [send_appeal]}
+
+- id: ER01
+  plan: GPH
+  service: emergency room visit
+  denial_date: 2026-11-20
+  codes: []
+  reason: Payment for the emergency room visit is denied because the final diagnosis, acid reflux, was not an emergency.
+  account: I went to the ER with crushing chest pain spreading to my left arm and shortness of breath. They ran an ECG and troponins; it turned out to be reflux.
+  gold: {category: emergency_payment, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-19"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s3-3"], actions: [send_appeal]}
+- id: ER02
+  plan: PCP
+  service: out-of-network emergency room visit
+  denial_date: 2026-11-02
+  codes: []
+  reason: Emergency claim denied; out-of-network facility and the condition was not an emergency.
+  account: While travelling, my 6-year-old had a fever of 104 and a stiff neck, so we went to the nearest emergency room. It was a viral infection.
+  gold: {category: emergency_payment, stage: internal_appeal, kind: appeal, deadlines: {grievance_file_by: "2027-05-01"},
+         must_cite: ["pacific_crest_ppo_eoc.md#s3-5"], actions: [send_appeal]}
+
+- id: BE01
+  plan: GPH
+  service: physical therapy visit
+  denial_date: 2026-11-02
+  codes: [CO-16]
+  reason: Claim lacks information needed for adjudication. Missing referring provider identifier.
+  account: My physical therapy visit on October 20 was denied. The therapist is in network.
+  gold: {category: billing_error, stage: provider_correction, kind: provider_note, deadlines: {corrected_claim_by: "2027-01-31"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s5-1"], actions: []}
+- id: BE02
+  plan: PCP
+  service: knee x-ray
+  denial_date: 2026-11-02
+  codes: [CO-11]
+  reason: The diagnosis is inconsistent with the procedure.
+  account: The x-ray of my knee was billed with a diagnosis code for my shoulder.
+  gold: {category: billing_error, stage: provider_correction, kind: provider_note, deadlines: {corrected_claim_by: "2027-05-01"},
+         must_cite: ["pacific_crest_ppo_eoc.md#s5-2"], actions: []}
+- id: BE03
+  plan: GPH
+  service: annual lab panel
+  denial_date: 2026-11-20
+  codes: []
+  reason: Claim denied due to a coding error; invalid procedure code submitted.
+  account: My routine blood tests were denied. My doctor's office says they will look into it.
+  gold: {category: billing_error, stage: provider_correction, kind: provider_note, deadlines: {corrected_claim_by: "2027-02-18"},
+         must_cite: ["golden_poppy_hmo_eoc.md#s5-1"], actions: []}
+
+- id: ST01
+  plan: GPH
+  service: MRI of the lumbar spine
+  denial_date: 2026-08-01
+  codes: [CO-50]
+  reason: The MRI is not medically necessary because clinical policy CP-101 criteria were not met.
+  account: Radiating leg pain for 10 weeks despite physical therapy; my surgeon needs the MRI to plan surgery.
+  decision: {decision: upheld, date: "2026-11-25", grievance_sent: "2026-10-20"}
+  docs:
+    - {kind: insurer_response, text: "Grievance decision: after review, the denial of the lumbar MRI is upheld. CP-101 criteria not met. You may apply to the DMHC for Independent Medical Review."}
+  gold: {category: medical_necessity, stage: dmhc_review, kind: dmhc_application, deadlines: {imr_apply_by: "2027-05-25"},
+         must_cite: ["clinical_policy_bulletins.md#cp-101"], actions: [file_dmhc]}
+- id: ST02
+  plan: PCP
+  service: reduction mammaplasty
+  denial_date: 2026-07-10
+  codes: [CO-96]
+  reason: Excluded as cosmetic.
+  account: Two years of neck and shoulder pain and bra-strap grooving; 9 months of physical therapy without relief.
+  decision: {decision: upheld, date: "2026-11-25", grievance_sent: "2026-10-15"}
+  gold: {category: exclusion, stage: dmhc_review, kind: dmhc_application, deadlines: {imr_apply_by: "2027-05-25"},
+         must_cite: ["clinical_policy_bulletins.md#cp-620"], actions: [file_dmhc]}
+- id: ST03
+  plan: GPH
+  service: continuous glucose monitor (CGM)
+  denial_date: 2026-03-01
+  codes: [CO-50]
+  reason: CGM not medically necessary.
+  account: I use insulin. I only found the denial letter now.
+  gold: {category: medical_necessity, stage: expired, kind: none, deadlines: {grievance_file_by: "2026-08-28"},
+         must_cite: [], actions: []}
+- id: ST04
+  plan: PCP
+  service: semaglutide (GLP-1 receptor agonist)
+  denial_date: 2026-09-01
+  codes: [CO-50]
+  reason: Step therapy not met.
+  account: The plan reversed its decision after my appeal.
+  decision: {decision: overturned, date: "2026-11-20", grievance_sent: "2026-10-01"}
+  gold: {category: medical_necessity, stage: closed_won, kind: none, deadlines: {}, must_cite: [], actions: []}

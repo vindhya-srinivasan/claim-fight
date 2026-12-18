@@ -1,0 +1,60 @@
+# ClaimFight security & resource policy. Every value is enforced in code (src/claimfight/guardrails/*).
+# Nothing here is shown to the LLM as an instruction.
+
+egress_allowlist:
+  - integrate.api.nvidia.com            # NVIDIA NIM (LLM)
+  - generativelanguage.googleapis.com   # optional Gemini OpenAI-compatible endpoint
+  - host.docker.internal                # optional local Ollama from inside Docker
+  - localhost
+  - 127.0.0.1
+  - api.smith.langchain.com             # optional LangSmith tracing
+
+# Hosts that may appear as links in letters / summaries shown to users.
+link_allowlist:
+  - dmhc.ca.gov
+  - www.dmhc.ca.gov
+  - healthhelp.ca.gov
+
+email:
+  # Recipients come from config/plans.yaml (plan appeals unit, DMHC) or the user's registered
+  # advocates — never from document text. Patterns below are the ONLY additional allowed addresses.
+  recipient_allowlist: []
+  max_recipients: 3
+  max_body_chars: 25000
+
+export:
+  allowed_extensions: [".md", ".txt"]
+  max_bytes: 200000
+
+input:
+  min_question_chars: 4
+  max_question_chars: 3000
+  block_score: 3
+
+retrieved_content:
+  drop_score: 6
+  max_chars_per_source: 1800
+
+upload:
+  max_bytes: 5000000
+  allowed_extensions: [".txt", ".md", ".pdf"]
+
+rate_limits:
+  runs_per_minute: 4
+  runs_per_day: 150
+  approvals_per_minute: 20
+
+budgets:
+  tokens_per_run: 160000
+  llm_calls_per_run: 90
+  tokens_per_user_per_day: 2000000
+
+roles:
+  patient:  [ask, view_own, upload, approve_own, manage_own_memory]
+  advocate: [ask, view_own, upload, approve_own, manage_own_memory]
+  admin:    [view_audit]
+
+approvals:
+  # Outbound letters are approved by the case owner (the patient) — the human the agent acts for.
+  # Nobody else, including admins, can approve another person's letter.
+  owner_only: true

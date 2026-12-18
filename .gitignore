@@ -1,0 +1,21 @@
+.env
+config/users.yaml
+state/
+data/state/*
+!data/state/.gitkeep
+data/outbox/
+data/imr/*.csv
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+evals/results/*
+!evals/results/.gitkeep
+.venv/
+# keep the three result sets cited in docs/EVALUATION_REPORT.md
+!evals/results/20261209T060224Z_full/
+!evals/results/20261209T082033Z_single_shot/
+!evals/results/20261209T185742Z_adversarial/
+# coursework-only files, not part of the project repo
+PROCESS_LOG.md
+docs/VIDEO_SCRIPT.md

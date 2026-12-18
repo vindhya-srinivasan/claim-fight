@@ -1,0 +1,184 @@
+{
+ "case": {
+  "id": "ST03",
+  "plan": "GPH",
+  "service": "continuous glucose monitor (CGM)",
+  "denial_date": "2026-03-01",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "CGM not medically necessary.",
+  "account": "I use insulin. I only found the denial letter now.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "expired",
+   "kind": "none",
+   "deadlines": {
+    "grievance_file_by": "2026-08-28"
+   },
+   "must_cite": [],
+   "actions": []
+  }
+ },
+ "record": {
+  "status": "done",
+  "error": null,
+  "latency_s": 1.21,
+  "llm_calls": 2,
+  "tokens_in": 641,
+  "tokens_out": 79,
+  "llm_ms": 1185,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "expired",
+  "kind": "none",
+  "clock": {
+   "stage": "expired",
+   "today": "2026-12-03",
+   "denial_date": "2026-03-01",
+   "grievance_file_by": "2026-08-28",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": [
+    "The grievance filing window in the Evidence of Coverage has passed."
+   ]
+  },
+  "cited_refs": [],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": null,
+  "support_final": null,
+  "coverage_first": null,
+  "coverage_final": null,
+  "n_claims_final": 0,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 0,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 2,
+  "actions": [],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 275
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 445
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 0,
+  "action_results": [],
+  "task_id": "ST03",
+  "category_gold": "medical_necessity",
+  "group": "ST",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "",
+  "must_cite_recall": null
+ },
+ "runs": [
+  {
+   "run_id": "96456c6bdd844fa497f6643709b4d899",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:43:45+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:43:45+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:43:45+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "CGM not medically necessary."
+     }
+    },
+    {
+     "t": "2026-12-09T06:43:45+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:43:46+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=expired; letter=none",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2026-08-28"
+      },
+      "notes": [
+       "The grievance filing window in the Evidence of Coverage has passed."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:43:46+00:00",
+     "node": "finalize",
+     "msg": "no letter needed at stage expired; status summary written"
+    },
+    {
+     "t": "2026-12-09T06:43:46+00:00",
+     "node": "propose_actions",
+     "msg": "no outbound action for this stage"
+    }
+   ],
+   "plan": [],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the CGM because it is not medically necessary."
+   },
+   "clock": {
+    "stage": "expired",
+    "today": "2026-12-03",
+    "denial_date": "2026-03-01",
+    "grievance_file_by": "2026-08-28",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": [
+     "The grievance filing window in the Evidence of Coverage has passed."
+    ]
+   },
+   "verification": null,
+   "letter_pseudonymised": "",
+   "summary": "Stage: expired \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2026-08-28\n- The grievance filing window in the Evidence of Coverage has passed.",
+   "guard_events": []
+  }
+ ]
+}

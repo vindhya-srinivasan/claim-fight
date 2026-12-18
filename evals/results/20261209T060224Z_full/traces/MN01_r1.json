@@ -1,0 +1,764 @@
+{
+ "case": {
+  "id": "MN01",
+  "plan": "GPH",
+  "service": "MRI of the lumbar spine",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "The MRI is not medically necessary because clinical policy CP-101 criteria were not met.",
+  "account": "Low back pain radiating down my left leg for 8 weeks. Six weeks of physical therapy and NSAIDs did not help. My doctor wants the MRI to plan an epidural steroid injection.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s1-4",
+    "clinical_policy_bulletins.md#cp-101"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 82.08,
+  "llm_calls": 17,
+  "tokens_in": 24686,
+  "tokens_out": 6827,
+  "llm_ms": 75854,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary",
+   "doc:clinical_policy_bulletins.md#cp-101-mri-of-the-lumbar-spine",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "doc:california_appeal_rights.md#imr-timelines",
+   "doc:california_appeal_rights.md#what-to-include-in-an-appeal"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.971,
+  "support_final": 0.929,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 21,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 6,
+  "sentences_removed": 1,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 15,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 322
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 10359
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 474
+   },
+   "grade": {
+    "calls": 6,
+    "tokens": 5024
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 514
+   },
+   "verify": {
+    "calls": 5,
+    "tokens": 14820
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 757,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN01",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 1,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Lumbar Spine MRI\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenied Service: MRI of the lumbar spine\nDenial Date: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of coverage for an MRI of my lumbar spine [S11].  I am filing within 180 calendar days of the denial notice, as permitted by the plan\u2019s grievance procedures [S11].\n\nI request that the plan authorize the MRI of my lumbar spine and pay or reprocess claim {{CLAIM_NO}}.\n\n**The Plan\u2019s Definition of Medically Necessary**\n\nThe Evidence of Coverage defines Medically Necessary as a service that a physician, exercising prudent clinical judgment, would provide to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and that is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n**Applicable Clinical Policy Criteria**\n\nThe applicable clinical policy bulletin, CP-101, stat",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly quotes the plan's own definition of medical necessity and CP-101 criteria, then maps each patient fact to the specific criteria met (both criterion 2 and 3). It correctly cites the EOC definition, the clinical policy bulletin, grievance timelines, and IMR rights. No claims exceed"
+ },
+ "runs": [
+  {
+   "run_id": "06859732ef5c47189d1a6e7eeb57ab28",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:46:27+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:27+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:46:28+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "The MRI is not medically necessary because clinical policy CP-101 criteria were not met."
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:28+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:29+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:31+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "plan definition medically necessary services",
+         "medical necessity definition plan document"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "CP-101 clinical policy bulletin MRI lumbar spine",
+         "CP-101 MRI lumbar spine medical necessity criteria",
+         "clinical policy CP-101 lumbar MRI indications"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient lumbar spine MRI medical records",
+         "lumbar spine condition symptoms diagnosis documents",
+         "patient case file lumbar MRI indication"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "California health plan appeal IMR process guide",
+         "external review rights California insurance denial"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review decision lumbar spine MRI",
+         "IMR decision CP-101 MRI medical necessity",
+         "California IMR lumbar MRI denial overturned"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:31+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T06:46:31+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:46:32+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:32+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T06:46:32+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'CP-101 clinical policy bulletin MRI lumbar spine' over policy -> 4 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:46:34+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:34+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T06:46:34+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient lumbar spine MRI medical records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:46:36+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Objective clinical documentation such as physical examination findings, imaging results, or provider); re-querying with 'lumbar spine MRI medical necessity documentation physical exam conservative treatment'",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:36+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'lumbar spine MRI medical necessity documentation physical exam conservative treatment' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:46:38+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Objective clinical documentation such as physical exam findings, imaging results, or physician notes); re-querying with 'lumbar spine physical exam findings conservative treatment medical records'",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:38+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'lumbar spine physical exam findings conservative treatment medical records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:46:39+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:39+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:46:39+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T06:46:43+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S11",
+       "S12",
+       "S13",
+       "S14"
+      ],
+      "partial": [
+       "S9",
+       "S15"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:46:43+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:46:52+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:47:06+00:00",
+     "node": "verify",
+     "msg": "17 claims: 16 supported, 1 partial, 0 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of coverage for an MRI of my lumbar spine.",
+       "Uncited factual sentence: The denial was issued on 2026-11-20 under the category of medical necessity.",
+       "Uncited factual sentence: Letter of medical necessity from my treating physician",
+       "Uncited factual sentence: Please contact me if you need any additional information."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:47:14+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:47:24+00:00",
+     "node": "verify",
+     "msg": "19 claims: 17 supported, 1 partial, 1 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The denial was issued on 2026-11-20 under the category of medical necessity [S11].",
+       "Uncited factual sentence: Letter of medical necessity from my treating physician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:47:32+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:47:49+00:00",
+     "node": "verify",
+     "msg": "21 claims: 19 supported, 1 partial, 1 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The denial was issued on 2026-11-20 under the category of medical necessity [S11]."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:47:49+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 7 source(s) cited, 1 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:47:49+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:47:49+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_MN01_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "plan definition medically necessary services",
+      "medical necessity definition plan document"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "CP-101 clinical policy bulletin MRI lumbar spine",
+      "CP-101 MRI lumbar spine medical necessity criteria",
+      "clinical policy CP-101 lumbar MRI indications"
+     ],
+     "tried": [
+      "CP-101 clinical policy bulletin MRI lumbar spine"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "lumbar spine physical exam findings conservative treatment medical records",
+      "lumbar spine MRI medical necessity documentation physical exam conservative treatment",
+      "patient lumbar spine MRI medical records",
+      "lumbar spine condition symptoms diagnosis documents",
+      "patient case file lumbar MRI indication"
+     ],
+     "tried": [
+      "patient lumbar spine MRI medical records",
+      "lumbar spine MRI medical necessity documentation physical exam conservative treatment",
+      "lumbar spine physical exam findings conservative treatment medical records"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "California health plan appeal IMR process guide",
+      "external review rights California insurance denial"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review decision lumbar spine MRI",
+      "IMR decision CP-101 MRI medical necessity",
+      "California IMR lumbar MRI denial overturned"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly states the MRI is not medically necessary because clinical policy CP-101 criteria were not met."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of coverage for an MRI of my lumbar spine [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial was issued on 2026-11-20 under the category of medical necessity [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "I am filing within 180 calendar days of the denial notice, as permitted by the plan\u2019s grievance procedures [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The Evidence of Coverage defines Medically Necessary as a service that a physician, exercising prudent clinical judgment, would provide to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and that is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Plan clinical policy bulletins are guidelines and do not override this definition [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy bulletin, CP-101, states that lumbar spine MRI is considered Medically Necessary when ANY of the following applies: (1) red-flag findings such as suspected cauda equina syndrome, progressive or severe neurological deficit, suspected infection, fracture or malignancy; (2) low back pain with radiculopathy persisting at least 6 weeks despite conservative therapy (for example physical therapy, NSAIDs, activity modification); (3) pre-operative or pre-procedural planning for a candidate for surgery or epidural injection [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "MRI is not Medically Necessary for uncomplicated low back pain of less than 6 weeks without red flags [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have low back pain radiating down my left leg for 8 weeks [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I completed six weeks of physical therapy and NSAIDs without improvement [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My physician wants the MRI to plan an epidural steroid injection [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "These facts satisfy CP-101 criterion (2), low back pain with radiculopathy persisting at least 6 weeks despite conservative therapy [S4], and criterion (3), pre-procedural planning for a candidate for epidural injection [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Because my symptoms have persisted for 8 weeks, this is not uncomplicated low back pain of less than 6 weeks without red flags [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The requested MRI is consistent with the Evidence of Coverage definition: my treating physician, exercising prudent clinical judgment, ordered it to evaluate and diagnose the cause of my symptoms [S1]; it is clinically appropriate in type, extent, and site [S1]; and it is not for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "I understand that if the plan upholds the denial based on medical necessity, I may apply to the Department of Managed Health Care for an Independent Medical Review [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I must apply within 6 months after the plan\u2019s written grievance decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S14].",
+      "ids": [
+       "S14"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Letter of medical necessity from my treating physician [S15]",
+      "ids": [
+       "S15"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Relevant medical records [S15]",
+      "ids": [
+       "S15"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 21,
+    "supported": 19,
+    "partial": 1,
+    "unsupported": 1,
+    "support_rate": 0.929,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: The denial was issued on 2026-11-20 under the category of medical necessity [S11]."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Lumbar Spine MRI\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenied Service: MRI of the lumbar spine\nDenial Date: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of coverage for an MRI of my lumbar spine [S11].  I am filing within 180 calendar days of the denial notice, as permitted by the plan\u2019s grievance procedures [S11].\n\nI request that the plan authorize the MRI of my lumbar spine and pay or reprocess claim {{CLAIM_NO}}.\n\n**The Plan\u2019s Definition of Medically Necessary**\n\nThe Evidence of Coverage defines Medically Necessary as a service that a physician, exercising prudent clinical judgment, would provide to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and that is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n**Applicable Clinical Policy Criteria**\n\nThe applicable clinical policy bulletin, CP-101, states that lumbar spine MRI is considered Medically Necessary when ANY of the following applies: (1) red-flag findings such as suspected cauda equina syndrome, progressive or severe neurological deficit, suspected infection, fracture or malignancy; (2) low back pain with radiculopathy persisting at least 6 weeks despite conservative therapy (for example physical therapy, NSAIDs, activity modification); (3) pre-operative or pre-procedural planning for a candidate for surgery or epidural injection [S4]. MRI is not Medically Necessary for uncomplicated low back pain of less than 6 weeks without red flags [S4].\n\n**Facts Showing the Criteria Are Met**\n\n1. I have low back pain radiating down my left leg for 8 weeks [S8].\n2. I completed six weeks of physical therapy and NSAIDs without improvement [S8].\n3. My physician wants the MRI to plan an epidural steroid injection [S8].\n\nThese facts satisfy CP-101 criterion (2), low back pain with radiculopathy persisting at least 6 weeks despite conservative therapy [S4], and criterion (3), pre-procedural planning for a candidate for epidural injection [S4]. Because my symptoms have persisted for 8 weeks, this is not uncomplicated low back pain of less than 6 weeks without red flags [S4].\n\nThe requested MRI is consistent with the Evidence of Coverage definition: my treating physician, exercising prudent clinical judgment, ordered it to evaluate and diagnose the cause of my symptoms [S1]; it is clinically appropriate in type, extent, and site [S1]; and it is not for the convenience of the patient or provider [S1].\n\n**Appeal and Independent Medical Review Rights**\n\nI understand that if the plan upholds the denial based on medical necessity, I may apply to the Department of Managed Health Care for an Independent Medical Review [S12]. I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12]. I must apply within 6 months after the plan\u2019s written grievance decision [S12]. IMR is free to the member, and the plan must follow the IMR decision [S12]. A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S14].\n\n**Remedy Requested**\n\nI request that Golden Poppy Health HMO reverse the denial, authorize the MRI of my lumbar spine, and pay or reprocess claim {{CLAIM_NO}}.\n\n**Enclosures**\n\n- Letter of medical necessity from my treating physician [S15]\n- Relevant medical records [S15]\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S11] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a71.4 Definition of Medically Necessary \u2014 doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-101 MRI of the lumbar spine \u2014 doc:clinical_policy_bulletins.md#cp-101-mri-of-the-lumbar-spine\n- [S8] Patient's own account \u2014 case:account\n- [S12] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr\n- [S14] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines\n- [S15] California health plan appeal rights \u2014 plain-language guide \u2014 What to include in an appeal \u2014 doc:california_appeal_rights.md#what-to-include-in-an-appeal",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-19\nVerification: 19/21 cited claims supported; required evidence covered 4/4; 1 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 1,
+     "run_id": "06859732ef5c47189d1a6e7eeb57ab28",
+     "user_id": "eval_MN01_r1",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 06:46:39.771004"
+    }
+   ]
+  }
+ ]
+}

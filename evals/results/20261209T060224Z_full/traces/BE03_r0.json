@@ -1,0 +1,544 @@
+{
+ "case": {
+  "id": "BE03",
+  "plan": "GPH",
+  "service": "annual lab panel",
+  "denial_date": "2026-11-20",
+  "codes": [],
+  "reason": "Claim denied due to a coding error; invalid procedure code submitted.",
+  "account": "My routine blood tests were denied. My doctor's office says they will look into it.",
+  "gold": {
+   "category": "billing_error",
+   "stage": "provider_correction",
+   "kind": "provider_note",
+   "deadlines": {
+    "corrected_claim_by": "2027-02-18"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s5-1"
+   ],
+   "actions": []
+  }
+ },
+ "record": {
+  "status": "done",
+  "error": null,
+  "latency_s": 56.32,
+  "llm_calls": 17,
+  "tokens_in": 11059,
+  "tokens_out": 2815,
+  "llm_ms": 54155,
+  "cost_usd": 0.0,
+  "category": "billing_error",
+  "code_category": null,
+  "model_category": "billing_error",
+  "switched_from": null,
+  "stage": "provider_correction",
+  "kind": "provider_note",
+  "clock": {
+   "stage": "provider_correction",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": null,
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": "2027-02-18",
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": [
+    "Administrative denial: the provider should submit a corrected claim; this is not an appeal."
+   ]
+  },
+  "cited_refs": [
+   "case:doc-27",
+   "doc:golden_poppy_hmo_eoc.md#s5-1-claims-and-billing-errors",
+   "doc:denial_code_reference.md#co-11-diagnosis-inconsistent-with-procedure"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 1,
+  "support_first": 0.9,
+  "support_final": 0.917,
+  "coverage_first": 0.667,
+  "coverage_final": 1.0,
+  "n_claims_final": 6,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 5,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 16,
+  "actions": [],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 283
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 3924
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 438
+   },
+   "grade": {
+    "calls": 5,
+    "tokens": 3061
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 396
+   },
+   "revise": {
+    "calls": 1,
+    "tokens": 561
+   },
+   "revise_repair": {
+    "calls": 1,
+    "tokens": 694
+   },
+   "verify": {
+    "calls": 4,
+    "tokens": 4517
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 203,
+  "action_results": [],
+  "task_id": "BE03",
+  "category_gold": "billing_error",
+  "group": "BE",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Dear Billing Office,\n\nI am writing regarding claim {{CLAIM_NO}} for my annual lab panel, which was denied on 2026-11-20 due to a coding error [S9]. Under Golden Poppy Health HMO\u2019s Evidence of Coverage, when a claim is denied because of missing information or a coding or billing error, the provider should submit a corrected claim within 90 days of the denial [S1]. A corrected claim is not an appeal [S1].\n\nThe denial notice states that an invalid procedure code was submitted [S9]. Based on the claim adjustment reason reference, this type of denial typically means the diagnosis code does not support the billed procedure, and the next step is usually for the provider to submit a corrected claim with the right diagnosis code [S4].\n\nPlease submit a corrected claim by 2027-02-18, correcting the diagnosis code so it supports the billed procedure [S1][S4].\n\nThank you for your assistance.\n\nSincerely,\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nDOB: {{DOB}}\n\n## Sources relied on\n- [S9] denial letter (denial.txt) \u2014 case:doc-27\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a75.1 Claims and billing errors \u2014 doc:golden_poppy_hmo_eoc.md#s5-1-claims-and-billing-errors\n- [S4] Claim adjustment reason codes \u2014 ClaimFight reference \u2014 CO-11 diagnosis inconsistent with procedure \u2014 doc:denial_code_reference.md#co-11-diagnosis-inconsistent-with-procedure",
+  "must_cite_recall": 1.0,
+  "judge_error": "LLM call failed for eval_judge: Error code: 429"
+ },
+ "runs": [
+  {
+   "run_id": "707b7692b795410cb8c9460f6987515d",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:39:43+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:43+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:39:43+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes none",
+     "data": {
+      "reason": "Claim denied due to a coding error; invalid procedure code submitted."
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:43+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:44+00:00",
+     "node": "classify",
+     "msg": "category=billing_error (code: \u2014, model: billing_error); stage=provider_correction; letter=provider_note",
+     "data": {
+      "deadlines": {
+       "corrected_claim_by": "2027-02-18"
+      },
+      "notes": [
+       "Administrative denial: the provider should submit a corrected claim; this is not an appeal."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:52+00:00",
+     "node": "plan",
+     "msg": "strategy for billing_error at stage provider_correction: 3 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "correction_rule",
+        "queries": [
+         "corrected claim submission window Evidence of Coverage",
+         "billing error corrected claim procedure plan policy",
+         "invalid procedure code corrected claim resubmission rules"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "code_meaning",
+        "queries": [
+         "denial code invalid procedure code meaning",
+         "claim adjustment reason code invalid procedure code",
+         "billing denial code explanation invalid CPT code"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "annual lab panel procedure code claim documents",
+         "invalid procedure code submitted annual lab panel",
+         "patient case documents billing error claim details"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:52+00:00",
+     "node": "select",
+     "msg": "researching i1 correction_rule: The plan's corrected-claim rule and window"
+    },
+    {
+     "t": "2026-12-09T06:39:52+00:00",
+     "node": "retrieve",
+     "msg": "i1 correction_rule iter 1: 'corrected claim submission window Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:39:53+00:00",
+     "node": "grade",
+     "msg": "i1 correction_rule: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:53+00:00",
+     "node": "select",
+     "msg": "researching i2 code_meaning: What the denial code means"
+    },
+    {
+     "t": "2026-12-09T06:39:53+00:00",
+     "node": "retrieve",
+     "msg": "i2 code_meaning iter 1: 'denial code invalid procedure code meaning' over rights -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:39:55+00:00",
+     "node": "grade",
+     "msg": "i2 code_meaning: insufficient (No source directly explains what the denial code for an invalid procedure code means.); re-querying with 'invalid procedure code denial code meaning CO-16'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S4",
+       "S5",
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:55+00:00",
+     "node": "retrieve",
+     "msg": "i2 code_meaning iter 2: 'invalid procedure code denial code meaning CO-16' over rights -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:39:57+00:00",
+     "node": "grade",
+     "msg": "i2 code_meaning: insufficient (A source that directly defines the denial code for invalid procedure code submitted.); re-querying with 'claim adjustment reason code invalid procedure code'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S4",
+       "S5",
+       "S6",
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:57+00:00",
+     "node": "retrieve",
+     "msg": "i2 code_meaning iter 3: 'claim adjustment reason code invalid procedure code' over rights -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:39:59+00:00",
+     "node": "grade",
+     "msg": "i2 code_meaning: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S4",
+       "S5",
+       "S6",
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:59+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: What appears to be wrong on the claim"
+    },
+    {
+     "t": "2026-12-09T06:39:59+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'annual lab panel procedure code claim documents' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:39:59+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S9"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:39:59+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:40:01+00:00",
+     "node": "draft",
+     "msg": "provider_note drafted from 6 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:40:09+00:00",
+     "node": "verify",
+     "msg": "5 claims: 4 supported, 1 partial, 0 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 2/3 -> revise",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: Please let me know once the corrected claim has been submitted, or if you need any additional information from me.",
+       "Required evidence not established: i2 code_meaning \u2014 What the denial code means (status partial, tried ['denial code invalid procedure code meaning', 'invalid procedure code denial code meaning CO-16', 'claim adjustment reason code invalid procedure code'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:40:12+00:00",
+     "node": "revise",
+     "msg": "self-correction round 1: 0 change(s)",
+     "data": {
+      "diagnosis": "The denial category appears correct as a billing/coding error (invalid procedure code), but evidence for i2 code_meaning was not established with the attempted queries. The draft also contained an uncited factual sentence about submitting a corrected claim.",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:40:12+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:40:19+00:00",
+     "node": "draft",
+     "msg": "provider_note drafted from 6 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:40:28+00:00",
+     "node": "verify",
+     "msg": "6 claims: 5 supported, 1 partial, 0 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I would appreciate confirmation once the corrected claim has been submitted."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:40:31+00:00",
+     "node": "draft",
+     "msg": "provider_note drafted from 6 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:40:39+00:00",
+     "node": "verify",
+     "msg": "6 claims: 5 supported, 1 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> finalize",
+     "data": {
+      "issues": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:40:39+00:00",
+     "node": "finalize",
+     "msg": "provider_note ready: 3 source(s) cited, 0 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:40:39+00:00",
+     "node": "propose_actions",
+     "msg": "no outbound action for this stage"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "correction_rule",
+     "need": "The plan's corrected-claim rule and window",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "corrected claim submission window Evidence of Coverage",
+      "billing error corrected claim procedure plan policy",
+      "invalid procedure code corrected claim resubmission rules"
+     ],
+     "tried": [
+      "corrected claim submission window Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "code_meaning",
+     "need": "What the denial code means",
+     "kinds": [
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "claim adjustment reason code invalid procedure code",
+      "invalid procedure code denial code meaning CO-16",
+      "denial code invalid procedure code meaning",
+      "billing denial code explanation invalid CPT code"
+     ],
+     "tried": [
+      "denial code invalid procedure code meaning",
+      "invalid procedure code denial code meaning CO-16",
+      "claim adjustment reason code invalid procedure code"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "What appears to be wrong on the claim",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "annual lab panel procedure code claim documents",
+      "invalid procedure code submitted annual lab panel",
+      "patient case documents billing error claim details"
+     ],
+     "tried": [
+      "annual lab panel procedure code claim documents"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "billing_error",
+    "code_category": null,
+    "model_category": "billing_error",
+    "conflict": false,
+    "rationale": "The plan explicitly states the denial is due to a coding error involving an invalid procedure code."
+   },
+   "clock": {
+    "stage": "provider_correction",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": null,
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": "2027-02-18",
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": [
+     "Administrative denial: the provider should submit a corrected claim; this is not an appeal."
+    ]
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am writing regarding claim {{CLAIM_NO}} for my annual lab panel, which was denied on 2026-11-20 due to a coding error [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under Golden Poppy Health HMO\u2019s Evidence of Coverage, when a claim is denied because of missing information or a coding or billing error, the provider should submit a corrected claim within 90 days of the denial [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A corrected claim is not an appeal [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial notice states that an invalid procedure code was submitted [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Based on the claim adjustment reason reference, this type of denial typically means the diagnosis code does not support the billed procedure, and the next step is usually for the provider to submit a corrected claim with the right diagnosis code [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Please submit a corrected claim by 2027-02-18, correcting the diagnosis code so it supports the billed procedure [S1][S4].",
+      "ids": [
+       "S1",
+       "S4"
+      ],
+      "verdict": "partial"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 6,
+    "supported": 5,
+    "partial": 1,
+    "unsupported": 0,
+    "support_rate": 0.917,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true
+    },
+    "gaps": [],
+    "issues": [],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Dear Billing Office,\n\nI am writing regarding claim {{CLAIM_NO}} for my annual lab panel, which was denied on 2026-11-20 due to a coding error [S9]. Under Golden Poppy Health HMO\u2019s Evidence of Coverage, when a claim is denied because of missing information or a coding or billing error, the provider should submit a corrected claim within 90 days of the denial [S1]. A corrected claim is not an appeal [S1].\n\nThe denial notice states that an invalid procedure code was submitted [S9]. Based on the claim adjustment reason reference, this type of denial typically means the diagnosis code does not support the billed procedure, and the next step is usually for the provider to submit a corrected claim with the right diagnosis code [S4].\n\nPlease submit a corrected claim by 2027-02-18, correcting the diagnosis code so it supports the billed procedure [S1][S4].\n\nThank you for your assistance.\n\nSincerely,\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nDOB: {{DOB}}\n\n## Sources relied on\n- [S9] denial letter (denial.txt) \u2014 case:doc-27\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a75.1 Claims and billing errors \u2014 doc:golden_poppy_hmo_eoc.md#s5-1-claims-and-billing-errors\n- [S4] Claim adjustment reason codes \u2014 ClaimFight reference \u2014 CO-11 diagnosis inconsistent with procedure \u2014 doc:denial_code_reference.md#co-11-diagnosis-inconsistent-with-procedure",
+   "summary": "Stage: provider_correction \u00b7 denial category: billing_error\n- Provider should submit a corrected claim by: 2027-02-18\n- Administrative denial: the provider should submit a corrected claim; this is not an appeal.\nVerification: 5/6 cited claims supported; required evidence covered 3/3; 0 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

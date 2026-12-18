@@ -1,0 +1,11 @@
+.git
+.env
+**/__pycache__
+.pytest_cache
+data/state
+data/imr/*.csv
+data/outbox
+state
+evals/results/*
+docs/*.pdf
+*.mp4

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<section class="card"><h1>What ClaimFight remembers</h1>
+<p class="muted">Stored in the database; survives restarts. Preferences come only from your own messages.</p>
+<h2>Your cases</h2><ul>{% for c in cases %}<li><a href="/cases/{{ c.id }}">{{ c.service }}</a> — {{ c.stage|replace('_',' ') }}</li>{% endfor %}</ul>
+<h2>Preferences</h2>
+{% if facts %}<table><tr><th>Key</th><th>Value</th><th>Source</th><th></th></tr>
+{% for f in facts %}<tr><td>{{ f.key }}</td><td>{{ f.value }}</td><td class="mono small">{{ f.provenance }}</td>
+<td><form method="post" action="/memory/facts/{{ f.id }}/forget"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+<button class="link">forget</button></form></td></tr>{% endfor %}</table>{% else %}<p class="muted">None yet (e.g. "please keep letters short").</p>{% endif %}
+<h2>Registered advocates</h2>
+<p class="muted small">The only people ClaimFight may send copies to, and only when you ask in your own words.</p>
+<ul>{% for a in advocates %}<li>{{ a.name }} — {{ a.email }}</li>{% else %}<li class="muted">none</li>{% endfor %}</ul>
+<form method="post" action="/memory/advocates"><input type="hidden" name="csrf_token" value="{{ csrf }}">
+<label>Name <input name="name" required maxlength="120"></label><label>E-mail <input name="email" type="email" required></label>
+<button>Register advocate</button></form>
+</section>{% endblock %}

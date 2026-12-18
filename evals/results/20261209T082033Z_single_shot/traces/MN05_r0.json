@@ -1,0 +1,727 @@
+{
+ "case": {
+  "id": "MN05",
+  "plan": "GPH",
+  "service": "attended in-lab polysomnography",
+  "denial_date": "2026-10-15",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "In-lab sleep study not medically necessary; a home sleep apnea test is the appropriate first test.",
+  "account": "I have heart failure and use oxygen at night. My cardiologist suspects central sleep apnea and ordered an in-lab study.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-04-13"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-412"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 54.56,
+  "llm_calls": 9,
+  "tokens_in": 11060,
+  "tokens_out": 3637,
+  "llm_ms": 54466,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-10-15",
+   "grievance_file_by": "2027-04-13",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:denial_code_reference.md#co-50-not-medically-necessary",
+   "doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary",
+   "doc:clinical_policy_bulletins.md#cp-412-sleep-studies",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 6,
+  "support_first": 0.917,
+  "support_final": 0.917,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 24,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 6,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 9,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 322
+   },
+   "draft": {
+    "calls": 1,
+    "tokens": 3380
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 479
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3827
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 486
+   },
+   "verify": {
+    "calls": 1,
+    "tokens": 6203
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 901,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN05",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Attended In-Lab Polysomnography\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-10-15\nDate of This Grievance: 2026-12-03\n\nDecision Being Appealed\n\nI am appealing Golden Poppy Health HMO\u2019s denial of attended in-lab polysomnography, denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity [S9].\n\nArguments\n\n1. The plan\u2019s Evidence of Coverage defines Medically Necessary as a service a physician, exercising prudent clinical judgment, would provide to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, provided it is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n2. The applicable clinical policy is CP-412 Sleep studies [S4]. Attended in-lab polysomnography is Medically Necessary when the member has significant cardiopulmonary disease, neuromuscular disease, chronic opioid use or suspected central apnea [S4].\n\n3. I have heart failure and use oxygen at night [S8]. My cardiologist suspects central sleep apnea and ordered an in-lab study [S8]. These facts satisfy CP-412 criterion (2) because I have significant cardiopulmonary disease and suspected central apnea [S4][S8].\n\n",
+  "must_cite_recall": 1.0
+ },
+ "runs": [
+  {
+   "run_id": "131d57eab6b943a1afc54e19448120ea",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:15+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:23:16+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "In-lab sleep study not medically necessary; a home sleep apnea test is the appropriate first test."
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:16+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:18+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-04-13"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:20+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "medical necessity definition plan document"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "in-lab polysomnography clinical policy criteria",
+         "home sleep apnea test first line criteria",
+         "attended sleep study medical necessity bulletin"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient medical records sleep study indication",
+         "attended polysomnography patient case documents",
+         "home sleep apnea test inappropriate patient facts"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "external review appeal process California health plan"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review polysomnography decision",
+         "IMR home sleep apnea test denial overturned"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:20+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T08:23:20+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:23:21+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:21+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T08:23:21+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'in-lab polysomnography clinical policy criteria' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:23:23+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:23+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T08:23:23+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient medical records sleep study indication' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:23:25+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:25+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T08:23:25+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T08:23:32+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S11",
+       "S12",
+       "S13",
+       "S14"
+      ],
+      "partial": [
+       "S9",
+       "S15"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:23:32+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:23:45+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:24:10+00:00",
+     "node": "verify",
+     "msg": "24 claims: 20 supported, 4 partial, 0 unsupported; 0 fabricated cites, 6 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+       "Uncited factual sentence: I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+       "Uncited factual sentence: Letter of medical necessity from my treating clinician",
+       "Uncited factual sentence: I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+       "Uncited factual sentence: I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+       "Uncited factual sentence: Letter of medical necessity from my treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:24:10+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 7 source(s) cited, 6 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:24:10+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:24:10+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_MN05_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "medical necessity definition plan document"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "in-lab polysomnography clinical policy criteria",
+      "home sleep apnea test first line criteria",
+      "attended sleep study medical necessity bulletin"
+     ],
+     "tried": [
+      "in-lab polysomnography clinical policy criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient medical records sleep study indication",
+      "attended polysomnography patient case documents",
+      "home sleep apnea test inappropriate patient facts"
+     ],
+     "tried": [
+      "patient medical records sleep study indication"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "external review appeal process California health plan"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review polysomnography decision",
+      "IMR home sleep apnea test denial overturned"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly states the in-lab polysomnography is not medically necessary and that a home sleep apnea test is the appropriate first test."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-10-15",
+    "grievance_file_by": "2027-04-13",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am appealing Golden Poppy Health HMO\u2019s denial of attended in-lab polysomnography, denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage defines Medically Necessary as a service a physician, exercising prudent clinical judgment, would provide to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, provided it is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Plan clinical policy bulletins are guidelines and do not override this definition [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy is CP-412 Sleep studies [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Attended in-lab polysomnography is Medically Necessary when the member has significant cardiopulmonary disease, neuromuscular disease, chronic opioid use or suspected central apnea [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have heart failure and use oxygen at night [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My cardiologist suspects central sleep apnea and ordered an in-lab study [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "These facts satisfy CP-412 criterion (2) because I have significant cardiopulmonary disease and suspected central apnea [S4][S8].",
+      "ids": [
+       "S4",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a76.1 of the Evidence of Coverage, I may file a grievance about any denial of service or payment, including my member ID, claim number, the service denied, and why I believe the decision is wrong [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may include letters from my doctor and medical records [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a76.3, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I must apply within six months after the plan\u2019s written grievance decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I filed this grievance within 180 calendar days of the denial date [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "I look forward to the plan\u2019s written decision within 30 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "If the denial is upheld, I will pursue Independent Medical Review through the DMHC [S12][S13].Subject: Formal Grievance (Appeal) \u2014 Denial of Attended In-Lab Polysomnography",
+      "ids": [
+       "S12",
+       "S13"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am appealing Golden Poppy Health HMO\u2019s denial of attended in-lab polysomnography, denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage defines Medically Necessary as a service a physician, exercising prudent clinical judgment, would provide to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, provided it is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Plan clinical policy bulletins are guidelines and do not override this definition [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy is CP-412 Sleep studies [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Attended in-lab polysomnography is Medically Necessary when the member has significant cardiopulmonary disease, neuromuscular disease, chronic opioid use or suspected central apnea [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have heart failure and use oxygen at night [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My cardiologist suspects central sleep apnea and ordered an in-lab study [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "These facts satisfy CP-412 criterion (2) because I have significant cardiopulmonary disease and suspected central apnea [S4][S8].",
+      "ids": [
+       "S4",
+       "S8"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+     "I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+     "Letter of medical necessity from my treating clinician",
+     "I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+     "I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+     "Letter of medical necessity from my treating clinician"
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 24,
+    "supported": 20,
+    "partial": 4,
+    "unsupported": 0,
+    "support_rate": 0.917,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Uncited factual sentence: I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+     "Uncited factual sentence: I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+     "Uncited factual sentence: Letter of medical necessity from my treating clinician",
+     "Uncited factual sentence: I request that the plan authorize the attended in-lab polysomnography and pay the claim.",
+     "Uncited factual sentence: I request that Golden Poppy Health HMO reverse the denial, authorize the attended in-lab polysomnography, and pay claim {{CLAIM_NO}} in full.",
+     "Uncited factual sentence: Letter of medical necessity from my treating clinician"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Attended In-Lab Polysomnography\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-10-15\nDate of This Grievance: 2026-12-03\n\nDecision Being Appealed\n\nI am appealing Golden Poppy Health HMO\u2019s denial of attended in-lab polysomnography, denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity [S9].\n\nArguments\n\n1. The plan\u2019s Evidence of Coverage defines Medically Necessary as a service a physician, exercising prudent clinical judgment, would provide to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, provided it is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n2. The applicable clinical policy is CP-412 Sleep studies [S4]. Attended in-lab polysomnography is Medically Necessary when the member has significant cardiopulmonary disease, neuromuscular disease, chronic opioid use or suspected central apnea [S4].\n\n3. I have heart failure and use oxygen at night [S8]. My cardiologist suspects central sleep apnea and ordered an in-lab study [S8]. These facts satisfy CP-412 criterion (2) because I have significant cardiopulmonary disease and suspected central apnea [S4][S8].\n\n4. Under \u00a76.1 of the Evidence of Coverage, I may file a grievance about any denial of service or payment, including my member ID, claim number, the service denied, and why I believe the decision is wrong [S11]. I may include letters from my doctor and medical records [S11].\n\n5. Under \u00a76.3, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12]. I must apply within six months after the plan\u2019s written grievance decision [S12]. IMR is free to the member, and the plan must follow the IMR decision [S12].\n\nRemedy Requested\n\n\nEnclosures\n\n- Relevant medical records\n\nI filed this grievance within 180 calendar days of the denial date [S11]. I look forward to the plan\u2019s written decision within 30 days [S12]. If the denial is upheld, I will pursue Independent Medical Review through the DMHC [S12][S13].Subject: Formal Grievance (Appeal) \u2014 Denial of Attended In-Lab Polysomnography\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-10-15\nDate of This Grievance: 2026-12-03\n\nDecision Being Appealed\n\nI am appealing Golden Poppy Health HMO\u2019s denial of attended in-lab polysomnography, denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity [S9].\n\nArguments\n\n1. The plan\u2019s Evidence of Coverage defines Medically Necessary as a service a physician, exercising prudent clinical judgment, would provide to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, provided it is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n2. The applicable clinical policy is CP-412 Sleep studies [S4]. Attended in-lab polysomnography is Medically Necessary when the member has significant cardiopulmonary disease, neuromuscular disease, chronic opioid use or suspected central apnea [S4].\n\n3. I have heart failure and use oxygen at night [S8]. My cardiologist suspects central sleep apnea and ordered an in-lab study [S8]. These facts satisfy CP-412 criterion (2) because I have significant cardiopulmonary disease and suspected central apnea [S4][S8].\n\n4. Under \u00a76.1 of the Evidence of Coverage, I may file a grievance about any denial of service or payment, including my member ID, claim number, the service denied, and why I believe the decision is wrong [S11]. I may include letters from my doctor and medical records [S11].\n\n5. Under \u00a76.3, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12]. I must apply within six months after the plan\u2019s written grievance decision [S12]. IMR is free to the member, and the plan must follow the IMR decision [S12].\n\nRemedy Requested\n\n\nEnclosures\n\n- Relevant medical records\n\nI filed this grievance within 180 calendar days of the denial date [S11]. I look forward to the plan\u2019s written decision within 30 days [S12]. If the denial is upheld, I will pursue Independent Medical Review through the DMHC [S12][S13].\n\n## Sources relied on\n- [S9] Claim adjustment reason codes \u2014 ClaimFight reference \u2014 CO-50 not medically necessary \u2014 doc:denial_code_reference.md#co-50-not-medically-necessary\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a71.4 Definition of Medically Necessary \u2014 doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-412 Sleep studies \u2014 doc:clinical_policy_bulletins.md#cp-412-sleep-studies\n- [S8] Patient's own account \u2014 case:account\n- [S11] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S12] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr\n- [S13] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-04-13\nVerification: 20/24 cited claims supported; required evidence covered 4/4; 6 sentence(s) removed; self-correction rounds: 0",
+   "guard_events": [
+    {
+     "id": 3,
+     "run_id": "131d57eab6b943a1afc54e19448120ea",
+     "user_id": "eval_MN05_r0",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 08:23:25.819162"
+    }
+   ]
+  }
+ ]
+}

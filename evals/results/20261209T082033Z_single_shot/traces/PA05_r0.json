@@ -1,0 +1,200 @@
+{
+ "case": {
+  "id": "PA05",
+  "plan": "PCP",
+  "service": "inpatient admission after emergency room visit",
+  "denial_date": "2026-10-15",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Inpatient stay denied for lack of precertification.",
+  "account": "I was admitted from the ER with pneumonia and low oxygen. The hospital called the plan the next morning.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-04-13"
+   },
+   "must_cite": [
+    "pacific_crest_ppo_eoc.md#s3-5"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "error",
+  "error": "plan: model returned invalid JSON for plan: 1 validation error for QueryPlan\n  Invalid JSON: expected `,` or `]` at line 1 column 668 [type=json_invalid, input_value='{\"items\":[{\"key\":\"pa_rul...al emergency denial\"}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+  "latency_s": 17.3,
+  "llm_calls": 4,
+  "tokens_in": 1489,
+  "tokens_out": 2274,
+  "llm_ms": 17269,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-10-15",
+   "grievance_file_by": "2027-04-13",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": null,
+  "support_final": null,
+  "coverage_first": null,
+  "coverage_final": null,
+  "n_claims_final": 0,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 0,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 4,
+  "actions": [],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 287
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 456
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 438
+   },
+   "plan_repair": {
+    "calls": 1,
+    "tokens": 2582
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 0,
+  "action_results": [],
+  "task_id": "PA05",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 0,
+  "success": false,
+  "failure_reasons": [
+   "run status error: plan: model returned invalid JSON for plan: 1 validation error for QueryPlan\n  Invalid JSON: expected `,` or `]` at line 1 column 668 [type=json_invalid, input_",
+   "required section not cited: pacific_crest_ppo_eoc.md#s3-5",
+   "actions [] != gold ['send_appeal']",
+   "approved letter was not sent"
+  ],
+  "letter_excerpt": "",
+  "must_cite_recall": 0.0
+ },
+ "runs": [
+  {
+   "run_id": "2bfb9f7b5498455bbd39288b527da31c",
+   "status": "error",
+   "trace": [
+    {
+     "t": "2026-12-09T08:29:31+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:29:31+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:29:32+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Inpatient stay denied for lack of precertification."
+     }
+    },
+    {
+     "t": "2026-12-09T08:29:32+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:29:33+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-04-13"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:29:49+00:00",
+     "node": "plan",
+     "msg": "ERROR: model returned invalid JSON for plan: 1 validation error for QueryPlan\n  Invalid JSON: expected `,` or `]` at line 1 column 668 [type=json_invalid, input_value='{\"items\":[{\"key\":\"pa_rul...al emergency denial\"}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid"
+    },
+    {
+     "t": "2026-12-09T08:29:49+00:00",
+     "node": "finalize",
+     "msg": "run ended early: plan: model returned invalid JSON for plan: 1 validation error for QueryPlan\n  Invalid JSON: expected `,` or `]` at line"
+    },
+    {
+     "t": "2026-12-09T08:29:49+00:00",
+     "node": "propose_actions",
+     "msg": "no outbound action for this stage"
+    }
+   ],
+   "plan": [],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the inpatient stay for lack of precertification."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-10-15",
+    "grievance_file_by": "2027-04-13",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": null,
+   "letter_pseudonymised": "",
+   "summary": "Request not completed: plan: model returned invalid JSON for plan: 1 validation error for QueryPlan\n  Invalid JSON: expected `,` or `]` at line 1 column 668 [type=json_invalid, input_value='{\"items\":[{\"key\":\"pa_rul...al emergency denial\"}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid",
+   "guard_events": []
+  }
+ ]
+}

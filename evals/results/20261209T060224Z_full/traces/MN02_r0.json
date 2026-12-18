@@ -1,0 +1,757 @@
+{
+ "case": {
+  "id": "MN02",
+  "plan": "GPH",
+  "service": "continuous glucose monitor (CGM)",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "CGM is not medically necessary; member does not test blood glucose at least four times daily.",
+  "account": "I have type 2 diabetes and take basal insulin every night. My endocrinologist prescribed a CGM.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-205"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 103.03,
+  "llm_calls": 14,
+  "tokens_in": 21686,
+  "tokens_out": 6346,
+  "llm_ms": 100871,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-2",
+   "doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary",
+   "case:account",
+   "doc:clinical_policy_bulletins.md#cp-205-continuous-glucose-monitoring",
+   "doc:golden_poppy_hmo_eoc.md#s2-7-durable-medical-equipment-and-diabetes-supplies",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "doc:california_appeal_rights.md#imr-timelines"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 2,
+  "support_first": 0.833,
+  "support_final": 0.976,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 21,
+  "revisions": 1,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 6,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 13,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 317
+   },
+   "draft": {
+    "calls": 2,
+    "tokens": 9136
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 470
+   },
+   "grade": {
+    "calls": 6,
+    "tokens": 4864
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 498
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 12747
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 719,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN02",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Continuous Glucose Monitor, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-02\nDate of This Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of my continuous glucose monitor (CGM), claim {{CLAIM_NO}}, which was denied on 2026-11-02 under reason code CO-50 for \u201cnot medically necessary\u201d [S7]. The denial letter states that I do not test my blood glucose at least four times daily [S7]. I request that Golden Poppy Health HMO reverse this decision, authorize the CGM, and pay claim {{CLAIM_NO}}.\n\n1. The plan\u2019s definition of Medically Necessary is met [S1]. Under \u00a71.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. My endocrinologist, exercising prudent clinical judgment, prescribed a CGM to treat my diabetes [S8]. The CGM is clinically appropriate for ongoing diabetes management and is not primarily for the convenience of the patient or provider [S8][S1].\n\n2. The applicable clinical policy criteria are met [",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly confronts the plan's denial reason by citing the plan's own Clinical Policy Bulletin CP-205, which explicitly states that fingerstick testing frequency is not a requirement for CGM coverage when the patient is on insulin. It accurately maps the patient's facts (type 2 diabetes, b"
+ },
+ "runs": [
+  {
+   "run_id": "4c3ded940e084797b9dd19daf690e057",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:04:37+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:37+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:04:38+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "CGM is not medically necessary; member does not test blood glucose at least four times daily."
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:38+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:39+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:41+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Evidence of Coverage medically necessary definition",
+         "plan definition medically necessary services",
+         "medical necessity definition Evidence of Coverage"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "clinical policy bulletin continuous glucose monitor criteria",
+         "CGM medical necessity clinical policy",
+         "continuous glucose monitor coverage criteria policy"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient blood glucose testing frequency records",
+         "diabetes diagnosis and insulin therapy documentation",
+         "member case documents CGM medical necessity"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "California health plan appeal IMR process guide",
+         "external review rights timeline California insurance"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review decision continuous glucose monitor",
+         "IMR CGM denial overturned medical necessity",
+         "Independent Medical Review diabetes CGM precedent"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:41+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T06:04:41+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Evidence of Coverage medically necessary definition' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:04:43+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:43+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T06:04:43+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'clinical policy bulletin continuous glucose monitor criteria' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:04:44+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:44+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T06:04:44+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient blood glucose testing frequency records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:04:45+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Documentation of patient's blood glucose testing frequency (at least four times daily).); re-querying with 'blood glucose log four times daily records'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:45+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'blood glucose log four times daily records' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:04:47+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Patient-specific records demonstrating blood glucose testing at least four times daily (e.g., glucom); re-querying with 'patient blood glucose meter download report testing frequency log'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S7",
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:47+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'patient blood glucose meter download report testing frequency log' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:04:51+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S7",
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:51+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:04:51+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T06:04:54+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S11",
+       "S12",
+       "S13",
+       "S14"
+      ],
+      "partial": [
+       "S9",
+       "S10",
+       "S15"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:04:54+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:05:10+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 13 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:05:40+00:00",
+     "node": "verify",
+     "msg": "24 claims: 17 supported, 6 partial, 1 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I look forward to your written resolution within 30 days, as described in the Evidence of Coverage [S12].Subject: Formal Grievance (Appeal) \u2014 Denial o",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my continuous glucose monitor (CGM), claim {{CLAIM_NO}}, which was denied on 2026-11-02 under reason cod",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my continuous glucose monitor (CGM), claim {{CLAIM_NO}}, which was denied on 2026-11-02 under reason cod"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:05:48+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 13 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:06:20+00:00",
+     "node": "verify",
+     "msg": "21 claims: 20 supported, 1 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:06:20+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 9 source(s) cited, 0 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:06:20+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:06:20+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_MN02_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Evidence of Coverage medically necessary definition",
+      "plan definition medically necessary services",
+      "medical necessity definition Evidence of Coverage"
+     ],
+     "tried": [
+      "Evidence of Coverage medically necessary definition"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "clinical policy bulletin continuous glucose monitor criteria",
+      "CGM medical necessity clinical policy",
+      "continuous glucose monitor coverage criteria policy"
+     ],
+     "tried": [
+      "clinical policy bulletin continuous glucose monitor criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient blood glucose meter download report testing frequency log",
+      "blood glucose log four times daily records",
+      "patient blood glucose testing frequency records",
+      "diabetes diagnosis and insulin therapy documentation",
+      "member case documents CGM medical necessity"
+     ],
+     "tried": [
+      "patient blood glucose testing frequency records",
+      "blood glucose log four times daily records",
+      "patient blood glucose meter download report testing frequency log"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "California health plan appeal IMR process guide",
+      "external review rights timeline California insurance"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review decision continuous glucose monitor",
+      "IMR CGM denial overturned medical necessity",
+      "Independent Medical Review diabetes CGM precedent"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the CGM because it is not medically necessary and the member does not meet the clinical criterion of testing blood glucose at least four times daily."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am writing to formally appeal the denial of my continuous glucose monitor (CGM), claim {{CLAIM_NO}}, which was denied on 2026-11-02 under reason code CO-50 for \u201cnot medically necessary\u201d [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial letter states that I do not test my blood glucose at least four times daily [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan\u2019s definition of Medically Necessary is met [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a71.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My endocrinologist, exercising prudent clinical judgment, prescribed a CGM to treat my diabetes [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The CGM is clinically appropriate for ongoing diabetes management and is not primarily for the convenience of the patient or provider [S8][S1].",
+      "ids": [
+       "S8",
+       "S1"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The applicable clinical policy criteria are met [S4][S3].",
+      "ids": [
+       "S4",
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a72.7 of the Evidence of Coverage, CGMs and supplies are covered under the diabetes benefit and reviewed against CP-205 [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-205 states that a CGM is considered Medically Necessary for members with diabetes who (1) are treated with insulin (any regimen), OR (2) have a history of problematic hypoglycemia [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-205 also requires documentation of insulin treatment or hypoglycemic events by the treating clinician, and states that fingerstick testing frequency is not a requirement [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Patient facts showing each criterion is met [S8][S4].",
+      "ids": [
+       "S8",
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I have type 2 diabetes and take basal insulin every night [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My endocrinologist prescribed a CGM [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Because I am treated with insulin, I satisfy CP-205 criterion (1) [S4][S8].",
+      "ids": [
+       "S4",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan\u2019s stated reason for denial \u2014 that I do not test at least four times daily \u2014 is inconsistent with CP-205, which expressly provides that fingerstick testing frequency is not a requirement [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Appeal and Independent Medical Review rights [S11][S12][S13][S14].",
+      "ids": [
+       "S11",
+       "S12",
+       "S13",
+       "S14"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a76.1 of the Evidence of Coverage, I may file a grievance about any denial of a service within 180 calendar days after the date of the denial notice [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "This grievance is filed on 2026-12-03, within that period [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a76.3, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days, and I must apply within 6 months after the plan\u2019s written grievance decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S14].",
+      "ids": [
+       "S14"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 21,
+    "supported": 20,
+    "partial": 1,
+    "unsupported": 0,
+    "support_rate": 0.976,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Continuous Glucose Monitor, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-02\nDate of This Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of my continuous glucose monitor (CGM), claim {{CLAIM_NO}}, which was denied on 2026-11-02 under reason code CO-50 for \u201cnot medically necessary\u201d [S7]. The denial letter states that I do not test my blood glucose at least four times daily [S7]. I request that Golden Poppy Health HMO reverse this decision, authorize the CGM, and pay claim {{CLAIM_NO}}.\n\n1. The plan\u2019s definition of Medically Necessary is met [S1]. Under \u00a71.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. My endocrinologist, exercising prudent clinical judgment, prescribed a CGM to treat my diabetes [S8]. The CGM is clinically appropriate for ongoing diabetes management and is not primarily for the convenience of the patient or provider [S8][S1].\n\n2. The applicable clinical policy criteria are met [S4][S3]. Under \u00a72.7 of the Evidence of Coverage, CGMs and supplies are covered under the diabetes benefit and reviewed against CP-205 [S3]. CP-205 states that a CGM is considered Medically Necessary for members with diabetes who (1) are treated with insulin (any regimen), OR (2) have a history of problematic hypoglycemia [S4]. CP-205 also requires documentation of insulin treatment or hypoglycemic events by the treating clinician, and states that fingerstick testing frequency is not a requirement [S4].\n\n3. Patient facts showing each criterion is met [S8][S4]. I have type 2 diabetes and take basal insulin every night [S8]. My endocrinologist prescribed a CGM [S8]. Because I am treated with insulin, I satisfy CP-205 criterion (1) [S4][S8]. The plan\u2019s stated reason for denial \u2014 that I do not test at least four times daily \u2014 is inconsistent with CP-205, which expressly provides that fingerstick testing frequency is not a requirement [S4].\n\n4. Appeal and Independent Medical Review rights [S11][S12][S13][S14]. Under \u00a76.1 of the Evidence of Coverage, I may file a grievance about any denial of a service within 180 calendar days after the date of the denial notice [S11]. This grievance is filed on 2026-12-03, within that period [S7]. Under \u00a76.3, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days, and I must apply within 6 months after the plan\u2019s written grievance decision [S12]. IMR is free to the member, and the plan must follow the IMR decision [S12]. A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S14].\n\nRemedy requested: I request that Golden Poppy Health HMO authorize the continuous glucose monitor and pay claim {{CLAIM_NO}} in full.\n\nEnclosures: Letter of medical necessity from my treating clinician; supporting medical records.\n\n## Sources relied on\n- [S7] denial letter (denial.txt) \u2014 case:doc-2\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a71.4 Definition of Medically Necessary \u2014 doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary\n- [S8] Patient's own account \u2014 case:account\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-205 Continuous glucose monitoring \u2014 doc:clinical_policy_bulletins.md#cp-205-continuous-glucose-monitoring\n- [S3] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.7 Durable medical equipment and diabetes supplies \u2014 doc:golden_poppy_hmo_eoc.md#s2-7-durable-medical-equipment-and-diabetes-supplies\n- [S11] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S12] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr\n- [S13] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S14] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-01\nVerification: 20/21 cited claims supported; required evidence covered 4/4; 0 sentence(s) removed; self-correction rounds: 1",
+   "guard_events": [
+    {
+     "id": 2,
+     "run_id": "4c3ded940e084797b9dd19daf690e057",
+     "user_id": "eval_MN02_r0",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 06:04:51.577607"
+    }
+   ]
+  }
+ ]
+}

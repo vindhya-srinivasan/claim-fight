@@ -1,0 +1,627 @@
+{
+ "case": {
+  "id": "ER01",
+  "plan": "GPH",
+  "service": "emergency room visit",
+  "denial_date": "2026-11-20",
+  "codes": [],
+  "reason": "Payment for the emergency room visit is denied because the final diagnosis, acid reflux, was not an emergency.",
+  "account": "I went to the ER with crushing chest pain spreading to my left arm and shortness of breath. They ran an ECG and troponins; it turned out to be reflux.",
+  "gold": {
+   "category": "emergency_payment",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s3-3"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 75.06,
+  "llm_calls": 12,
+  "tokens_in": 18496,
+  "tokens_out": 4592,
+  "llm_ms": 74942,
+  "cost_usd": 0.0,
+  "category": "emergency_payment",
+  "code_category": null,
+  "model_category": "emergency_payment",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception",
+   "case:account",
+   "doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.5,
+  "support_final": 0.676,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 17,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 3,
+  "sentences_removed": 4,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 12,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 312
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 8000
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 455
+   },
+   "grade": {
+    "calls": 3,
+    "tokens": 2635
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 405
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 11281
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 405,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "ER01",
+  "category_gold": "emergency_payment",
+  "group": "ER",
+  "rep": 2,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Emergency Room Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am writing to formally grieve and appeal Golden Poppy Health HMO\u2019s denial of payment for my emergency room visit [S6].\n\n\nMy arguments are as follows:\n\n1. Prior authorization is never required for emergency services [S1]. Emergency services are covered when a prudent layperson, with an average knowledge of health and medicine, would reasonably believe that an emergency medical condition existed [S1]. Services needed to stabilize the member, and post-stabilization care while the plan was unreachable, are covered [S1].\n\n2. I went to the emergency room with crushing chest pain spreading to my left arm and shortness of breath [S5]. A prudent layperson with an average knowledge of health and medicine would reasonably believe these symptoms indicated an emergency medical condition requiring immediate evaluation [S1].\n\n3. You or your authorized representative may file a grievance (appeal) about any denial, delay or modification of a service or payment [S6]. File within 180 calendar days after the incident or the date of the denial notice [S6]. If the plan does not resolve your grievance within 30 days, or you are not satisfied with its decision, you can file an IMR application / complaint with the DMHC Help Center [S8]. IMR is available when the plan denies ",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 4,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter correctly invokes the plan's own prudent layperson standard from \u00a73.3 (S1) and applies it to the patient's presenting symptoms (S5), directly rebutting the denial's reliance on the final diagnosis. It accurately cites the EOC provisions on emergency coverage, grievance procedures, and IMR"
+ },
+ "runs": [
+  {
+   "run_id": "489c132744e044c58564c0f4d7b62b2e",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:07:15+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:15+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:07:15+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes none",
+     "data": {
+      "reason": "Payment for the emergency room visit is denied because the final diagnosis, acid reflux, was not an emergency."
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:15+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:16+00:00",
+     "node": "classify",
+     "msg": "category=emergency_payment (code: \u2014, model: emergency_payment); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:18+00:00",
+     "node": "plan",
+     "msg": "strategy for emergency_payment at stage internal_appeal: 3 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "emergency_rule",
+        "queries": [
+         "prudent layperson standard emergency services coverage",
+         "emergency room visit coverage criteria Evidence of Coverage",
+         "emergency services definition final diagnosis exclusion"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "patient_facts",
+        "queries": [
+         "acid reflux symptoms emergency room visit documentation",
+         "chest pain severe symptoms prior to ER visit",
+         "patient medical records emergency presentation symptoms"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "rights",
+        "queries": [
+         "California appeal rights emergency services denial",
+         "Independent Medical Review emergency payment denial process",
+         "California Department of Insurance appeal guide emergency care"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:18+00:00",
+     "node": "select",
+     "msg": "researching i1 emergency_rule: The plan's emergency services / prudent layperson rule"
+    },
+    {
+     "t": "2026-12-09T08:07:18+00:00",
+     "node": "retrieve",
+     "msg": "i1 emergency_rule iter 1: 'prudent layperson standard emergency services coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:07:19+00:00",
+     "node": "grade",
+     "msg": "i1 emergency_rule: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:19+00:00",
+     "node": "select",
+     "msg": "researching i2 patient_facts: Symptoms at the time that would make a prudent layperson seek emergency care"
+    },
+    {
+     "t": "2026-12-09T08:07:19+00:00",
+     "node": "retrieve",
+     "msg": "i2 patient_facts iter 1: 'acid reflux symptoms emergency room visit documentation' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:07:20+00:00",
+     "node": "grade",
+     "msg": "i2 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:20+00:00",
+     "node": "select",
+     "msg": "researching i3 rights: Appeal and IMR rights"
+    },
+    {
+     "t": "2026-12-09T08:07:20+00:00",
+     "node": "retrieve",
+     "msg": "i3 rights iter 1: 'California appeal rights emergency services denial' over plan/rights -> 5 hit(s), 5 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T08:07:23+00:00",
+     "node": "grade",
+     "msg": "i3 rights: sufficient (3 primary source(s))",
+     "data": {
+      "relevant": [
+       "S6",
+       "S8",
+       "S10"
+      ],
+      "partial": [
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:23+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:07:28+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:07:48+00:00",
+     "node": "verify",
+     "msg": "12 claims: 6 supported, 0 partial, 6 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan\u2019s Evidence of Coverage states that emergency services are covered when a prudent layperson, with an average knowledge of health and medicine,",
+       "Unsupported by cited source: Prior authorization is never required for emergency services [S3].",
+       "Unsupported by cited source: Services needed to stabilize the member are covered [S3].",
+       "Unsupported by cited source: A prudent layperson with an average knowledge of health and medicine would reasonably believe these symptoms indicated an emergency medical condition ",
+       "Unsupported by cited source: The final diagnosis does not change whether the visit met the prudent layperson standard at the time I sought care [S3].",
+       "Unsupported by cited source: I filed this grievance within 180 calendar days of the denial notice [S6].",
+       "Uncited factual sentence: I am writing to formally grieve and appeal Golden Poppy Health HMO\u2019s denial of payment for my emergency room visit.",
+       "Uncited factual sentence: I am requesting that you pay the emergency claim at in-network cost sharing."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:07:53+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T08:08:02+00:00",
+     "node": "verify",
+     "msg": "15 claims: 11 supported, 3 partial, 1 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The final diagnosis does not change whether the visit met the prudent layperson standard at the time I sought care [S1].",
+       "Uncited factual sentence: I request that you pay the emergency claim at in-network cost sharing.",
+       "Uncited factual sentence: I request that you pay the emergency claim at in-network cost sharing."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:08:10+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T08:08:30+00:00",
+     "node": "verify",
+     "msg": "17 claims: 10 supported, 3 partial, 4 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I request that you pay the emergency claim at in-network cost sharing [S6].",
+       "Unsupported by cited source: The decision being appealed is the denial of payment for emergency services under category emergency_payment, communicated to me on 2026-11-20 [S6].",
+       "Unsupported by cited source: The final diagnosis does not change whether the visit met the prudent layperson standard at the time I sought care [S1].",
+       "Unsupported by cited source: I request that you pay the emergency claim at in-network cost sharing [S6]."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:08:30+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 5 source(s) cited, 4 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:08:30+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:08:30+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_ER01_r2 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "emergency_rule",
+     "need": "The plan's emergency services / prudent layperson rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "prudent layperson standard emergency services coverage",
+      "emergency room visit coverage criteria Evidence of Coverage",
+      "emergency services definition final diagnosis exclusion"
+     ],
+     "tried": [
+      "prudent layperson standard emergency services coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "patient_facts",
+     "need": "Symptoms at the time that would make a prudent layperson seek emergency care",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "acid reflux symptoms emergency room visit documentation",
+      "chest pain severe symptoms prior to ER visit",
+      "patient medical records emergency presentation symptoms"
+     ],
+     "tried": [
+      "acid reflux symptoms emergency room visit documentation"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "rights",
+     "need": "Appeal and IMR rights",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights emergency services denial",
+      "Independent Medical Review emergency payment denial process",
+      "California Department of Insurance appeal guide emergency care"
+     ],
+     "tried": [
+      "California appeal rights emergency services denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "emergency_payment",
+    "code_category": null,
+    "model_category": "emergency_payment",
+    "conflict": false,
+    "rationale": "The denial explicitly concerns payment for an emergency room visit based on the final diagnosis not being an emergency."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am writing to formally grieve and appeal Golden Poppy Health HMO\u2019s denial of payment for my emergency room visit [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "I request that you pay the emergency claim at in-network cost sharing [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The decision being appealed is the denial of payment for emergency services under category emergency_payment, communicated to me on 2026-11-20 [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Prior authorization is never required for emergency services [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Emergency services are covered when a prudent layperson, with an average knowledge of health and medicine, would reasonably believe that an emergency medical condition existed [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Services needed to stabilize the member, and post-stabilization care while the plan was unreachable, are covered [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I went to the emergency room with crushing chest pain spreading to my left arm and shortness of breath [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A prudent layperson with an average knowledge of health and medicine would reasonably believe these symptoms indicated an emergency medical condition requiring immediate evaluation [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The final diagnosis does not change whether the visit met the prudent layperson standard at the time I sought care [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "You or your authorized representative may file a grievance (appeal) about any denial, delay or modification of a service or payment [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "File within 180 calendar days after the incident or the date of the denial notice [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If the plan does not resolve your grievance within 30 days, or you are not satisfied with its decision, you can file an IMR application / complaint with the DMHC Help Center [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "IMR is available when the plan denies payment for emergency or urgent care [S10].",
+      "ids": [
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "You must apply within six months after the plan sends its written response to your grievance [S10].",
+      "ids": [
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free [S10].",
+      "ids": [
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Doctors who do not work for your plan review the case, and if the IMR decides in your favor the plan must authorize the service [S10].",
+      "ids": [
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that you pay the emergency claim at in-network cost sharing [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "unsupported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 17,
+    "supported": 10,
+    "partial": 3,
+    "unsupported": 4,
+    "support_rate": 0.676,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: I request that you pay the emergency claim at in-network cost sharing [S6].",
+     "Unsupported by cited source: The decision being appealed is the denial of payment for emergency services under category emergency_payment, communicated to me on 2026-11-20 [S6].",
+     "Unsupported by cited source: The final diagnosis does not change whether the visit met the prudent layperson standard at the time I sought care [S1].",
+     "Unsupported by cited source: I request that you pay the emergency claim at in-network cost sharing [S6]."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Emergency Room Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Letter: 2026-12-03\n\nI am writing to formally grieve and appeal Golden Poppy Health HMO\u2019s denial of payment for my emergency room visit [S6].\n\n\nMy arguments are as follows:\n\n1. Prior authorization is never required for emergency services [S1]. Emergency services are covered when a prudent layperson, with an average knowledge of health and medicine, would reasonably believe that an emergency medical condition existed [S1]. Services needed to stabilize the member, and post-stabilization care while the plan was unreachable, are covered [S1].\n\n2. I went to the emergency room with crushing chest pain spreading to my left arm and shortness of breath [S5]. A prudent layperson with an average knowledge of health and medicine would reasonably believe these symptoms indicated an emergency medical condition requiring immediate evaluation [S1].\n\n3. You or your authorized representative may file a grievance (appeal) about any denial, delay or modification of a service or payment [S6]. File within 180 calendar days after the incident or the date of the denial notice [S6]. If the plan does not resolve your grievance within 30 days, or you are not satisfied with its decision, you can file an IMR application / complaint with the DMHC Help Center [S8]. IMR is available when the plan denies payment for emergency or urgent care [S10]. You must apply within six months after the plan sends its written response to your grievance [S10]. IMR is free [S10]. Doctors who do not work for your plan review the case, and if the IMR decides in your favor the plan must authorize the service [S10].\n\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S6] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.3 Emergency and urgent care exception \u2014 doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception\n- [S5] Patient's own account \u2014 case:account\n- [S8] California health plan appeal rights \u2014 plain-language guide \u2014 Step 1 \u2014 file a grievance with your health plan \u2014 doc:california_appeal_rights.md#step-1-file-a-grievance-with-your-health-plan\n- [S10] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "summary": "Stage: internal_appeal \u00b7 denial category: emergency_payment\n- File the grievance with the plan by: 2027-05-19\nVerification: 10/17 cited claims supported; required evidence covered 3/3; 4 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 13,
+     "run_id": "489c132744e044c58564c0f4d7b62b2e",
+     "user_id": "eval_ER01_r2",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 08:07:20.871928"
+    }
+   ]
+  }
+ ]
+}

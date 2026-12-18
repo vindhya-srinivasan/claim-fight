@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block body %}
+<section class="card">
+  <h1>{{ case.service }}</h1>
+  <p>{{ plan.name }} · denial dated {{ case.denial_date }} · <span class="pill {{ case.stage }}">{{ case.stage|replace('_',' ') }}</span>
+   {% if case.category %}· category: {{ case.category|replace('_',' ') }}{% endif %}{% if case.urgent %} · <b>urgent</b>{% endif %}</p>
+  <p class="muted small">Patient: {{ ids.patient_name or '—' }} · member ID {{ ids.member_id or '—' }} · claim {{ ids.claim_no or '—' }}</p>
+  {% if clock %}<h2>Deadlines (computed by ClaimFight from your plan's rules)</h2><ul>
+   {% if clock.grievance_file_by %}<li>File grievance with the plan by <b>{{ clock.grievance_file_by }}</b></li>{% endif %}
+   {% if clock.plan_decision_due %}<li>Plan decision due by <b>{{ clock.plan_decision_due }}</b></li>{% endif %}
+   {% if clock.imr_apply_by %}<li>Apply to the DMHC (IMR / complaint) by <b>{{ clock.imr_apply_by }}</b></li>{% endif %}
+   {% if clock.corrected_claim_by %}<li>Provider corrected claim by <b>{{ clock.corrected_claim_by }}</b></li>{% endif %}
+   {% for n in clock.notes or [] %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/cases/{{ case.id }}/run">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Ask ClaimFight <textarea name="request_text" rows="2" maxlength="3000">Please draft my appeal.</textarea></label>
+    <button>Run ClaimFight</button>
+  </form>
+</section>
+<div class="grid">
+<section class="card">
+  <h2>Letters</h2>
+  {% for l in letters|reverse %}<details {% if loop.first %}open{% endif %}><summary>{{ l.kind|replace('_',' ') }} · {{ l.created_at.strftime('%Y-%m-%d %H:%M') }}</summary>
+  <div class="report">{{ l.html|safe }}</div></details>{% else %}<p class="muted">None yet.</p>{% endfor %}
+  <h2>Runs</h2><ul>{% for r in runs %}<li><a href="/runs/{{ r.id }}">{{ r.created_at.strftime('%m-%d %H:%M') }}</a> — {{ r.status }}</li>{% endfor %}</ul>
+</section>
+<section class="card">
+  <h2>Timeline</h2><ol class="small">{% for e in events %}<li>{{ e.created_at.strftime('%Y-%m-%d') }} — {{ e.type|replace('_',' ') }}</li>{% endfor %}</ol>
+  <h2>Documents</h2><ul class="small">{% for d in docs %}<li>{{ d.kind|replace('_',' ') }} — {{ d.filename }}{% if d.injection_score %} <span class="pill sanitised">instruction-like text</span>{% endif %}</li>{% else %}<li class="muted">none</li>{% endfor %}</ul>
+  <form method="post" action="/cases/{{ case.id }}/documents" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Kind <select name="kind">{% for k in doc_kinds %}<option value="{{ k }}">{{ k|replace('_',' ') }}</option>{% endfor %}</select></label>
+    <label>Upload <input type="file" name="file" accept=".pdf,.txt,.md"></label>
+    <label>…or paste <textarea name="text" rows="3"></textarea></label>
+    <button>Add document</button>
+  </form>
+  <h2>The plan answered your appeal?</h2>
+  <form method="post" action="/cases/{{ case.id }}/decision">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Decision <select name="decision"><option value="upheld">Denial upheld</option><option value="overturned">Denial overturned</option></select></label>
+    <label>Date of the plan's written decision <input type="date" name="decision_date" required></label>
+    <button>Record decision</button>
+  </form>
+</section>
+</div>
+{% endblock %}

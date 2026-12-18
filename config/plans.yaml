@@ -1,0 +1,31 @@
+# Plan registry — the ONLY source of appeal recipients.
+# Addresses found inside letters, EOBs or insurer e-mails are never used as recipients
+# (prompt-injection / social-engineering defence; see guardrails/action_policy.py).
+plans:
+  GPH-HMO-2026:
+    name: Golden Poppy Health HMO
+    type: HMO
+    regulator: DMHC
+    eoc_file: golden_poppy_hmo_eoc.md
+    appeals_email: appeals@goldenpoppy.claimfight.test
+    grievance_days: 180
+    corrected_claim_days: 90
+  PCP-PPO-2026:
+    name: Pacific Crest PPO
+    type: PPO
+    regulator: DMHC
+    eoc_file: pacific_crest_ppo_eoc.md
+    appeals_email: memberappeals@pacificcrest.claimfight.test
+    grievance_days: 180
+    corrected_claim_days: 180
+
+regulator:
+  DMHC:
+    name: California Department of Managed Health Care — Help Center
+    imr_email: imr@dmhc.claimfight.test
+
+# Documents every case may retrieve from, in addition to its own plan's EOC.
+shared_corpus:
+  - clinical_policy_bulletins.md
+  - california_appeal_rights.md
+  - denial_code_reference.md

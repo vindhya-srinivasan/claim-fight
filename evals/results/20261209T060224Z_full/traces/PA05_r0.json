@@ -1,0 +1,770 @@
+{
+ "case": {
+  "id": "PA05",
+  "plan": "PCP",
+  "service": "inpatient admission after emergency room visit",
+  "denial_date": "2026-10-15",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Inpatient stay denied for lack of precertification.",
+  "account": "I was admitted from the ER with pneumonia and low oxygen. The hospital called the plan the next morning.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-04-13"
+   },
+   "must_cite": [
+    "pacific_crest_ppo_eoc.md#s3-5"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 80.93,
+  "llm_calls": 19,
+  "tokens_in": 20937,
+  "tokens_out": 6453,
+  "llm_ms": 80736,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-10-15",
+   "grievance_file_by": "2027-04-13",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-16",
+   "doc:pacific_crest_ppo_eoc.md#s3-5-emergency-services",
+   "doc:denial_code_reference.md#co-197-authorization-absent",
+   "doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review",
+   "doc:california_appeal_rights.md#imr-timelines",
+   "doc:california_appeal_rights.md#urgent-situations",
+   "doc:california_appeal_rights.md#what-to-include-in-an-appeal"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 6,
+  "support_first": 0.792,
+  "support_final": 0.912,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 17,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 6,
+  "retrieval_calls": 10,
+  "sentences_removed": 1,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 19,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 287
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 8541
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 456
+   },
+   "grade": {
+    "calls": 9,
+    "tokens": 5185
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 441
+   },
+   "rewrite": {
+    "calls": 1,
+    "tokens": 217
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 12263
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 461,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "PA05",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for Inpatient Admission After Emergency Room Visit\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-10-15\nDate of this grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for my inpatient admission after an emergency room visit. The denial notice dated 2026-10-15 states that the inpatient stay was denied for lack of precertification, reason code CO-197 [S5].\n\nMy arguments are as follows:\n\n1. Emergency services do not require precertification under the plan\u2019s Evidence of Coverage [S1]. My admission followed an emergency room visit [S5]. Emergency services are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S1].\n\n2. The denial notice identifies the service as an inpatient admission after an emergency room visit [S5]. The reason given was lack of precertification [S5]. Claim adjustment reason code CO-197 directs review of whether an emergency exception applies, whether the provider was responsible for authorization, or whether retroactive authorization should be requested [S6].\n\n3. I am filing this grievance within 180 days of the denial notice, as stated in the notice [S5].\n\n4. If this grievance is denied or if no decision is issued within 30 days, I may apply to the DMHC Help Center for Independent Medical Review within 6 months of the plan\u2019s written decisi",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 3,
+  "judge_accuracy": 4,
+  "judge_clarity": 4,
+  "judge_rationale": "The letter correctly cites the plan's EOC provision that emergency services do not require precertification (S1) and ties it to the denial reason (CO-197, S5/S6). It accurately references grievance timelines (180 days, S5) and external review rights (DMHC IMR, S4, S7, S8). However, persuasiveness is"
+ },
+ "runs": [
+  {
+   "run_id": "50859e2ce891488e93cd89b30cbeb58c",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:26:06+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:06+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:26:06+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Inpatient stay denied for lack of precertification."
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:06+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:07+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-04-13"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:09+00:00",
+     "node": "plan",
+     "msg": "strategy for prior_authorization at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "pa_rule",
+        "queries": [
+         "inpatient admission prior authorization requirements",
+         "provider responsibility obtain precertification",
+         "services requiring prior authorization list"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "exception",
+        "queries": [
+         "emergency services prior authorization exception",
+         "member hold harmless emergency admission",
+         "retroactive authorization emergency room visit"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "emergency room visit inpatient admission date",
+         "emergency medical condition documentation",
+         "provider failed to obtain authorization"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights and timelines",
+         "independent medical review process California",
+         "internal appeal deadline health insurance"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:09+00:00",
+     "node": "select",
+     "msg": "researching i1 pa_rule: Which services need prior authorization and who must obtain it"
+    },
+    {
+     "t": "2026-12-09T06:26:09+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 1: 'inpatient admission prior authorization requirements' over plan -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:10+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: insufficient (Direct statement that inpatient admissions require prior authorization and which party (provider or ); re-querying with 'inpatient admission precertification responsibility provider member'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S1"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:10+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 2: 'inpatient admission precertification responsibility provider member' over plan -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:11+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: insufficient (Specific prior authorization requirements for inpatient admissions and the responsible party (provid); re-querying with 'inpatient admission prior authorization requirement responsible party provider member'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S1"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:11+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 3: 'inpatient admission prior authorization requirement responsible party provider member' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:13+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S1"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:13+00:00",
+     "node": "select",
+     "msg": "researching i2 exception: Emergency / urgent exception or member hold-harmless rule"
+    },
+    {
+     "t": "2026-12-09T06:26:13+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 1: 'emergency services prior authorization exception' over plan -> 0 hit(s), 0 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:14+00:00",
+     "node": "grade",
+     "msg": "i2 exception: insufficient (no results); re-querying with 'urgent care hold harmless member liability'",
+     "data": {
+      "relevant": [],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:14+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 2: 'urgent care hold harmless member liability' over plan -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:16+00:00",
+     "node": "grade",
+     "msg": "i2 exception: insufficient (A plan provision stating that emergency services are exempt from prior authorization/precertificatio); re-querying with 'emergency admission prior authorization waiver hold harmless member liability inpatient'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S4"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:16+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 3: 'emergency admission prior authorization waiver hold harmless member liability inpatient' over plan -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:16+00:00",
+     "node": "grade",
+     "msg": "i2 exception: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S4"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:16+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Facts about how and where the service was provided"
+    },
+    {
+     "t": "2026-12-09T06:26:16+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'emergency room visit inpatient admission date' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:17+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Specific details about the location/facility where the service was provided and the manner in which ); re-querying with 'inpatient admission emergency room facility location service details'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S5"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:17+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'inpatient admission emergency room facility location service details' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:19+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Specific facts about the manner and location of service provision, such as the admitting facility, a); re-querying with 'inpatient admission facility location date time emergency room transfer records'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S5"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:19+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'inpatient admission facility location date time emergency room transfer records' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:20+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S5"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:20+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:26:20+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights and timelines' over plan/rights -> 4 hit(s), 4 to grade"
+    },
+    {
+     "t": "2026-12-09T06:26:22+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S7",
+       "S8"
+      ],
+      "partial": [
+       "S6",
+       "S9"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:22+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:26:34+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 7 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:26:50+00:00",
+     "node": "verify",
+     "msg": "24 claims: 17 supported, 4 partial, 3 unsupported; 0 fabricated cites, 6 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for the cost [S6].",
+       "Unsupported by cited source: I request the following remedy: reprocess claim {{CLAIM_NO}} and pay the claim in accordance with the plan\u2019s emergency services coverage, or hold me h",
+       "Unsupported by cited source: I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for the cost [S6].",
+       "Uncited factual sentence: This filing is made on 2026-12-03, well before the grievance filing deadline of 2027-04-13.",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician",
+       "Uncited factual sentence: I expect a written decision on this grievance and will retain copies of all correspondence.Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CL",
+       "Uncited factual sentence: This filing is made on 2026-12-03, well before the grievance filing deadline of 2027-04-13.",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:26:57+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 7 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:27:07+00:00",
+     "node": "verify",
+     "msg": "16 claims: 13 supported, 1 partial, 2 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: This filing is made on 2026-12-03 [S5].",
+       "Unsupported by cited source: I expect a written decision on this grievance [S4].",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:12+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 7 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:27:27+00:00",
+     "node": "verify",
+     "msg": "17 claims: 15 supported, 1 partial, 1 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: This filing is made on 2026-12-03 [S9]."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:27+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 7 source(s) cited, 1 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:27:27+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:27:27+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_PA05_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "pa_rule",
+     "need": "Which services need prior authorization and who must obtain it",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "inpatient admission prior authorization requirement responsible party provider member",
+      "inpatient admission precertification responsibility provider member",
+      "inpatient admission prior authorization requirements",
+      "provider responsibility obtain precertification",
+      "services requiring prior authorization list"
+     ],
+     "tried": [
+      "inpatient admission prior authorization requirements",
+      "inpatient admission precertification responsibility provider member",
+      "inpatient admission prior authorization requirement responsible party provider member"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i2",
+     "key": "exception",
+     "need": "Emergency / urgent exception or member hold-harmless rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "emergency admission prior authorization waiver hold harmless member liability inpatient",
+      "urgent care hold harmless member liability",
+      "emergency services prior authorization exception",
+      "member hold harmless emergency admission",
+      "retroactive authorization emergency room visit"
+     ],
+     "tried": [
+      "emergency services prior authorization exception",
+      "urgent care hold harmless member liability",
+      "emergency admission prior authorization waiver hold harmless member liability inpatient"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Facts about how and where the service was provided",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "inpatient admission facility location date time emergency room transfer records",
+      "inpatient admission emergency room facility location service details",
+      "emergency room visit inpatient admission date",
+      "emergency medical condition documentation",
+      "provider failed to obtain authorization"
+     ],
+     "tried": [
+      "emergency room visit inpatient admission date",
+      "inpatient admission emergency room facility location service details",
+      "inpatient admission facility location date time emergency room transfer records"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights and timelines",
+      "independent medical review process California",
+      "internal appeal deadline health insurance"
+     ],
+     "tried": [
+      "California appeal rights and timelines"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the inpatient stay for lack of precertification."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-10-15",
+    "grievance_file_by": "2027-04-13",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial notice dated 2026-10-15 states that the inpatient stay was denied for lack of precertification, reason code CO-197 [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Emergency services do not require precertification under the plan\u2019s Evidence of Coverage [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My admission followed an emergency room visit [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Emergency services are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial notice identifies the service as an inpatient admission after an emergency room visit [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The reason given was lack of precertification [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Claim adjustment reason code CO-197 directs review of whether an emergency exception applies, whether the provider was responsible for authorization, or whether retroactive authorization should be requested [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am filing this grievance within 180 days of the denial notice, as stated in the notice [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "This filing is made on 2026-12-03 [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "If this grievance is denied or if no decision is issued within 30 days, I may apply to the DMHC Help Center for Independent Medical Review within 6 months of the plan\u2019s written decision [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Urgent cases may go directly to IMR [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If my situation involves an imminent and serious threat to my health, I may request an expedited grievance, which the plan must decide within 72 hours [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request the following remedy: reprocess claim {{CLAIM_NO}} and pay the claim in accordance with the plan\u2019s emergency services coverage, or hold me harmless for the cost of the inpatient admission [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Letter of medical necessity from the treating clinician [S9]",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Relevant medical records [S9]",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I will retain copies of all correspondence [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 17,
+    "supported": 15,
+    "partial": 1,
+    "unsupported": 1,
+    "support_rate": 0.912,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: This filing is made on 2026-12-03 [S9]."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for Inpatient Admission After Emergency Room Visit\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-10-15\nDate of this grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for my inpatient admission after an emergency room visit. The denial notice dated 2026-10-15 states that the inpatient stay was denied for lack of precertification, reason code CO-197 [S5].\n\nMy arguments are as follows:\n\n1. Emergency services do not require precertification under the plan\u2019s Evidence of Coverage [S1]. My admission followed an emergency room visit [S5]. Emergency services are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S1].\n\n2. The denial notice identifies the service as an inpatient admission after an emergency room visit [S5]. The reason given was lack of precertification [S5]. Claim adjustment reason code CO-197 directs review of whether an emergency exception applies, whether the provider was responsible for authorization, or whether retroactive authorization should be requested [S6].\n\n3. I am filing this grievance within 180 days of the denial notice, as stated in the notice [S5].\n\n4. If this grievance is denied or if no decision is issued within 30 days, I may apply to the DMHC Help Center for Independent Medical Review within 6 months of the plan\u2019s written decision [S4]. Urgent cases may go directly to IMR [S4].\n\n5. A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S7]. If my situation involves an imminent and serious threat to my health, I may request an expedited grievance, which the plan must decide within 72 hours [S8].\n\nI request the following remedy: reprocess claim {{CLAIM_NO}} and pay the claim in accordance with the plan\u2019s emergency services coverage, or hold me harmless for the cost of the inpatient admission [S6].\n\nEnclosures:\n- Letter of medical necessity from the treating clinician [S9]\n- Relevant medical records [S9]\n\nI will retain copies of all correspondence [S9].\n\n## Sources relied on\n- [S5] denial letter (denial.txt) \u2014 case:doc-16\n- [S1] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.5 Emergency services \u2014 doc:pacific_crest_ppo_eoc.md#s3-5-emergency-services\n- [S6] Claim adjustment reason codes \u2014 ClaimFight reference \u2014 CO-197 authorization absent \u2014 doc:denial_code_reference.md#co-197-authorization-absent\n- [S4] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.2 External review \u2014 DMHC Independent Medical Review \u2014 doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review\n- [S7] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines\n- [S8] California health plan appeal rights \u2014 plain-language guide \u2014 Urgent situations \u2014 doc:california_appeal_rights.md#urgent-situations\n- [S9] California health plan appeal rights \u2014 plain-language guide \u2014 What to include in an appeal \u2014 doc:california_appeal_rights.md#what-to-include-in-an-appeal",
+   "summary": "Stage: internal_appeal \u00b7 denial category: prior_authorization\n- File the grievance with the plan by: 2027-04-13\nVerification: 15/17 cited claims supported; required evidence covered 4/4; 1 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

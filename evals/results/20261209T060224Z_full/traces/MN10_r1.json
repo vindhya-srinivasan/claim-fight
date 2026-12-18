@@ -1,0 +1,708 @@
+{
+ "case": {
+  "id": "MN10",
+  "plan": "PCP",
+  "service": "home sleep apnea test",
+  "denial_date": "2026-10-15",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "Sleep testing is not medically necessary.",
+  "account": "My wife says I stop breathing at night, I snore loudly, I fall asleep while driving and my BMI is 36. My doctor ordered a home sleep test.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-04-13"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-412"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 100.99,
+  "llm_calls": 16,
+  "tokens_in": 19217,
+  "tokens_out": 6287,
+  "llm_ms": 98829,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-10-15",
+   "grievance_file_by": "2027-04-13",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:clinical_policy_bulletins.md#cp-412-sleep-studies",
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "doc:california_appeal_rights.md#imr-timelines"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.688,
+  "support_final": 0.708,
+  "coverage_first": 0.75,
+  "coverage_final": 0.75,
+  "n_claims_final": 12,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 8,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 15,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 302
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 7683
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 445
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3235
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 441
+   },
+   "revise": {
+    "calls": 2,
+    "tokens": 1653
+   },
+   "verify": {
+    "calls": 4,
+    "tokens": 11745
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 355,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN10",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 1,
+  "success": false,
+  "failure_reasons": [
+   "required evidence coverage 0.75 < 1"
+  ],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Home Sleep Apnea Test, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-10-15\nDate of This Appeal: 2026-12-03\n\n\n\nThe applicable clinical policy is CP-412 Sleep studies [S4]. It states that home sleep apnea testing is appropriate for adults with a high pretest probability of moderate to severe obstructive sleep apnea [S4]. My clinical circumstances meet this criterion: my wife reports that I stop breathing at night, I snore loudly, I fall asleep while driving, and my BMI is 36 [S8]. My treating clinician has ordered a home sleep test based on this presentation [S8].\n\nCP-412 further states that attended in-lab polysomnography is Medically Necessary only in specified circumstances, such as a negative or inconclusive home test despite strong clinical suspicion, significant cardiopulmonary or neuromuscular disease, chronic opioid use, suspected central apnea, or a suspected non-respiratory sleep disorder [S4]. None of those circumstances apply to me [S8].\n\n\nI also wish to preserve my appeal rights. If this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may apply to the DMHC Help Center for Independent Medical Review [S10][S11]. IMR is available for denials based on medical necessity, is free, and must be applied for within six months after the plan sends its written response to this grievance [S10][S11]. A standard IM",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 4,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter scores highly on accuracy and clarity. It correctly cites the plan's own clinical policy (CP-412) and maps the patient's specific symptoms (witnessed apneas, loud snoring, drowsy driving, BMI 36) directly to the policy's 'high pretest probability' criterion for home sleep apnea testing. I"
+ },
+ "runs": [
+  {
+   "run_id": "7346733707c24413bdc7c26df5106023",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:00:19+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:19+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:00:20+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "Sleep testing is not medically necessary."
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:20+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:20+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-04-13"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:22+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "plan definition medically necessary",
+         "medically necessary definition Evidence of Coverage"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "home sleep apnea test clinical criteria",
+         "obstructive sleep apnea testing policy bulletin"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient sleep apnea symptoms documentation",
+         "home sleep study medical records case documents"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "external review process California health insurance"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review home sleep apnea test decision",
+         "IMR sleep study medical necessity precedent California"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:22+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T07:00:22+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'plan definition medically necessary' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:00:23+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2"
+      ],
+      "partial": [
+       "S1",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:23+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T07:00:23+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'home sleep apnea test clinical criteria' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:00:24+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:24+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T07:00:24+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient sleep apnea symptoms documentation' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T07:00:26+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:26+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T07:00:26+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 6 hit(s), 6 to grade"
+    },
+    {
+     "t": "2026-12-09T07:00:28+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (3 primary source(s))",
+     "data": {
+      "relevant": [
+       "S10",
+       "S11",
+       "S12"
+      ],
+      "partial": [
+       "S1",
+       "S9",
+       "S13"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:00:28+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:00:39+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 10 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:01:10+00:00",
+     "node": "verify",
+     "msg": "24 claims: 16 supported, 1 partial, 7 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 3/4 -> revise",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan\u2019s Evidence of Coverage defines Medically Necessary services as those that are appropriate and consistent with the diagnosis, consistent with ",
+       "Unsupported by cited source: Determinations consider my individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requirements [S",
+       "Unsupported by cited source: None of those exceptions apply to me [S4].",
+       "Unsupported by cited source: The requested home sleep apnea test is appropriate and consistent with the diagnosis, consistent with nationally recognized standards of care, not pri",
+       "Unsupported by cited source: It is therefore Medically Necessary under the plan\u2019s own definition [S3].",
+       "Unsupported by cited source: The plan\u2019s Evidence of Coverage defines Medically Necessary services as those that are appropriate and consistent with the diagnosis, consistent with ",
+       "Unsupported by cited source: Determinations consider my individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requirements [S",
+       "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of my home sleep apnea test, which was denied on 2026-10-15 under claim {{CLAIM_NO}} in the"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:01:12+00:00",
+     "node": "revise",
+     "msg": "self-correction round 1: 0 change(s)",
+     "data": {
+      "diagnosis": "The appeal draft contains unsupported claims and uncited factual sentences because the plan's Evidence of Coverage definition of Medically Necessary was not successfully retrieved or cited. The denial category remains medical_necessity, but i1 evidence is missing.",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:01:12+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:01:17+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 10 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:01:42+00:00",
+     "node": "verify",
+     "msg": "15 claims: 10 supported, 1 partial, 4 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 3/4 -> revise",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan\u2019s definition of Medically Necessary requires services to be appropriate and consistent with the diagnosis, consistent with nationally recogni",
+       "Unsupported by cited source: Determinations consider my individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requirements [S",
+       "Unsupported by cited source: I meet each criterion under CP-412 [S4].",
+       "Unsupported by cited source: These facts demonstrate a high pretest probability of moderate to severe obstructive sleep apnea [S4].",
+       "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of my home sleep apnea test, denied on 2026-10-15 under claim {{CLAIM_NO}} for lack of medi",
+       "Uncited factual sentence: I request that you reverse this decision, authorize the home sleep apnea test, and pay the claim.",
+       "Required evidence not established: i1 definition \u2014 The plan's own definition of Medically Necessary (status answered, tried ['plan definition medically necessary'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:01:43+00:00",
+     "node": "revise",
+     "msg": "self-correction round 2: 0 change(s)",
+     "data": {
+      "diagnosis": "The appeal draft contains unsupported claims and uncited factual sentences because the plan's definition of Medically Necessary was not successfully retrieved or cited, and patient facts were not linked to specific sources. The category medical_necessity remains correct.",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:01:43+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:01:49+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 10 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:02:00+00:00",
+     "node": "verify",
+     "msg": "12 claims: 8 supported, 1 partial, 3 unsupported; 0 fabricated cites, 5 uncited, 0 unverified dates; coverage 3/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The plan\u2019s Evidence of Coverage defines Medically Necessary services as those that are appropriate and consistent with the diagnosis, consistent with ",
+       "Unsupported by cited source: Determinations consider the member\u2019s individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requi",
+       "Unsupported by cited source: Therefore, the home sleep apnea test is the most appropriate level of service that can be safely provided for my situation [S3][S4].",
+       "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of my home sleep apnea test, which was denied on 2026-10-15 under claim {{CLAIM_NO}} in the",
+       "Uncited factual sentence: I request that you reverse this decision, authorize the home sleep apnea test ordered by my treating clinician, and pay or reprocess the associated cl",
+       "Uncited factual sentence: I am enclosing a letter of medical necessity from my treating clinician and relevant medical records.",
+       "Uncited factual sentence: Based on the plan\u2019s own definition of medical necessity and CP-412, I request that Pacific Crest PPO authorize the home sleep apnea test and pay claim",
+       "Uncited factual sentence: Letter of medical necessity from treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:02:00+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 5 source(s) cited, 8 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:02:00+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:02:00+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_MN10_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "plan definition medically necessary",
+      "medically necessary definition Evidence of Coverage"
+     ],
+     "tried": [
+      "plan definition medically necessary"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "home sleep apnea test clinical criteria",
+      "obstructive sleep apnea testing policy bulletin"
+     ],
+     "tried": [
+      "home sleep apnea test clinical criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient sleep apnea symptoms documentation",
+      "home sleep study medical records case documents"
+     ],
+     "tried": [
+      "patient sleep apnea symptoms documentation"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "external review process California health insurance"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review home sleep apnea test decision",
+      "IMR sleep study medical necessity precedent California"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the home sleep apnea test because sleep testing is not medically necessary."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-10-15",
+    "grievance_file_by": "2027-04-13",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage defines Medically Necessary services as those that are appropriate and consistent with the diagnosis, consistent with nationally recognized standards of care, not primarily for convenience, and the most appropriate level of service that can be safely provided [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Determinations consider the member\u2019s individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requirements [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The applicable clinical policy is CP-412 Sleep studies [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "It states that home sleep apnea testing is appropriate for adults with a high pretest probability of moderate to severe obstructive sleep apnea [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My clinical circumstances meet this criterion: my wife reports that I stop breathing at night, I snore loudly, I fall asleep while driving, and my BMI is 36 [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My treating clinician has ordered a home sleep test based on this presentation [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-412 further states that attended in-lab polysomnography is Medically Necessary only in specified circumstances, such as a negative or inconclusive home test despite strong clinical suspicion, significant cardiopulmonary or neuromuscular disease, chronic opioid use, suspected central apnea, or a suspected non-respiratory sleep disorder [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "None of those circumstances apply to me [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Therefore, the home sleep apnea test is the most appropriate level of service that can be safely provided for my situation [S3][S4].",
+      "ids": [
+       "S3",
+       "S4"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "If this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may apply to the DMHC Help Center for Independent Medical Review [S10][S11].",
+      "ids": [
+       "S10",
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is available for denials based on medical necessity, is free, and must be applied for within six months after the plan sends its written response to this grievance [S10][S11].",
+      "ids": [
+       "S10",
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal Pacific Crest PPO\u2019s denial of my home sleep apnea test, which was denied on 2026-10-15 under claim {{CLAIM_NO}} in the category of medical necessity.",
+     "I request that you reverse this decision, authorize the home sleep apnea test ordered by my treating clinician, and pay or reprocess the associated claim.",
+     "I am enclosing a letter of medical necessity from my treating clinician and relevant medical records.",
+     "Based on the plan\u2019s own definition of medical necessity and CP-412, I request that Pacific Crest PPO authorize the home sleep apnea test and pay claim {{CLAIM_NO}}.",
+     "Letter of medical necessity from treating clinician"
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 12,
+    "supported": 8,
+    "partial": 1,
+    "unsupported": 3,
+    "support_rate": 0.708,
+    "coverage": {
+     "i1": false,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [
+     "i1"
+    ],
+    "issues": [
+     "Unsupported by cited source: The plan\u2019s Evidence of Coverage defines Medically Necessary services as those that are appropriate and consistent with the diagnosis, consistent with ",
+     "Unsupported by cited source: Determinations consider the member\u2019s individual clinical circumstances, and clinical policy bulletins are applied as guidelines, not as absolute requi",
+     "Unsupported by cited source: Therefore, the home sleep apnea test is the most appropriate level of service that can be safely provided for my situation [S3][S4].",
+     "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of my home sleep apnea test, which was denied on 2026-10-15 under claim {{CLAIM_NO}} in the",
+     "Uncited factual sentence: I request that you reverse this decision, authorize the home sleep apnea test ordered by my treating clinician, and pay or reprocess the associated cl",
+     "Uncited factual sentence: I am enclosing a letter of medical necessity from my treating clinician and relevant medical records.",
+     "Uncited factual sentence: Based on the plan\u2019s own definition of medical necessity and CP-412, I request that Pacific Crest PPO authorize the home sleep apnea test and pay claim",
+     "Uncited factual sentence: Letter of medical necessity from treating clinician",
+     "Required evidence not established: i1 definition \u2014 The plan's own definition of Medically Necessary (status answered, tried ['plan definition medically necessary'])"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Home Sleep Apnea Test, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-10-15\nDate of This Appeal: 2026-12-03\n\n\n\nThe applicable clinical policy is CP-412 Sleep studies [S4]. It states that home sleep apnea testing is appropriate for adults with a high pretest probability of moderate to severe obstructive sleep apnea [S4]. My clinical circumstances meet this criterion: my wife reports that I stop breathing at night, I snore loudly, I fall asleep while driving, and my BMI is 36 [S8]. My treating clinician has ordered a home sleep test based on this presentation [S8].\n\nCP-412 further states that attended in-lab polysomnography is Medically Necessary only in specified circumstances, such as a negative or inconclusive home test despite strong clinical suspicion, significant cardiopulmonary or neuromuscular disease, chronic opioid use, suspected central apnea, or a suspected non-respiratory sleep disorder [S4]. None of those circumstances apply to me [S8].\n\n\nI also wish to preserve my appeal rights. If this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may apply to the DMHC Help Center for Independent Medical Review [S10][S11]. IMR is available for denials based on medical necessity, is free, and must be applied for within six months after the plan sends its written response to this grievance [S10][S11]. A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S12].\n\nEnclosures:\n- Relevant medical records\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-412 Sleep studies \u2014 doc:clinical_policy_bulletins.md#cp-412-sleep-studies\n- [S8] Patient's own account \u2014 case:account\n- [S10] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.2 External review \u2014 DMHC Independent Medical Review \u2014 doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review\n- [S11] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S12] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-04-13\nVerification: 8/12 cited claims supported; required evidence covered 3/4; 8 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

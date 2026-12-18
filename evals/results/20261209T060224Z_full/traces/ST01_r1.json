@@ -1,0 +1,590 @@
+{
+ "case": {
+  "id": "ST01",
+  "plan": "GPH",
+  "service": "MRI of the lumbar spine",
+  "denial_date": "2026-08-01",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "The MRI is not medically necessary because clinical policy CP-101 criteria were not met.",
+  "account": "Radiating leg pain for 10 weeks despite physical therapy; my surgeon needs the MRI to plan surgery.",
+  "decision": {
+   "decision": "upheld",
+   "date": "2026-11-25",
+   "grievance_sent": "2026-10-20"
+  },
+  "docs": [
+   {
+    "kind": "insurer_response",
+    "text": "Grievance decision: after review, the denial of the lumbar MRI is upheld. CP-101 criteria not met. You may apply to the DMHC for Independent Medical Review."
+   }
+  ],
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "dmhc_review",
+   "kind": "dmhc_application",
+   "deadlines": {
+    "imr_apply_by": "2027-05-25"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-101"
+   ],
+   "actions": [
+    "file_dmhc"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 57.76,
+  "llm_calls": 11,
+  "tokens_in": 12771,
+  "tokens_out": 3009,
+  "llm_ms": 55638,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "dmhc_review",
+  "kind": "dmhc_application",
+  "clock": {
+   "stage": "dmhc_review",
+   "today": "2026-12-03",
+   "denial_date": "2026-08-01",
+   "grievance_file_by": "2027-01-28",
+   "plan_decision_due": "2026-11-19",
+   "imr_available_from": "2026-11-25",
+   "imr_apply_by": "2027-05-25",
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-28",
+   "case:doc-29",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "case:account",
+   "doc:clinical_policy_bulletins.md#cp-101-mri-of-the-lumbar-spine"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": 0.875,
+  "support_final": 0.955,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 11,
+  "revisions": 1,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 3,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 10,
+  "actions": [
+   {
+    "type": "file_dmhc",
+    "to": [
+     "imr@dmhc.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 306
+   },
+   "draft": {
+    "calls": 2,
+    "tokens": 4093
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 548
+   },
+   "grade": {
+    "calls": 3,
+    "tokens": 2904
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 489
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 7440
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 352,
+  "action_results": [
+   {
+    "type": "file_dmhc",
+    "status": "executed"
+   }
+  ],
+  "task_id": "ST01",
+  "category_gold": "medical_necessity",
+  "group": "ST",
+  "rep": 1,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "The plan denied prior authorization for an MRI of the lumbar spine for {{PATIENT_NAME}} (Member ID: {{MEMBER_ID}}, DOB: {{DOB}}, Claim/Authorization: {{CLAIM_NO}}) on 2026-08-01 under reason code CO-50, stating the service was not medically necessary because clinical policy CP-101 criteria were not met [S6]. The plan upheld the denial in its grievance response, stating CP-101 criteria were not met and advising the member may apply to the DMHC for Independent Medical Review [S5]. Because the member is not satisfied with the plan's grievance decision, the member is eligible to apply for IMR within six months after the plan's written grievance decision [S2][S3].\n\nThe plan's decision is wrong for the following reasons:\n\n1. The member has radiating leg pain consistent with radiculopathy persisting for 10 weeks despite physical therapy [S7]. CP-101 considers lumbar spine MRI medically necessary when low back pain with radiculopathy persists at least 6 weeks despite conservative therapy such as physical therapy [S8]. The 10-week duration exceeds the 6-week threshold [S7][S8].\n2. The member's surgeon needs the MRI to plan surgery [S7]. CP-101 considers lumbar spine MRI medically necessary for pre-operative planning for a candidate for surgery [S8].\n3. The plan's grievance response states only that CP-101 criteria were not met without identifying which specific criterion was unmet or addressing the member's documented radiculopathy, conservative therapy, or surgical planning need [S5]",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly applies CP-101 criteria to the documented facts: 10 weeks of radiculopathy despite PT exceeds the 6-week conservative therapy threshold, and the surgeon's need for surgical planning is an independent CP-101 indication. It cites the denial letter, grievance response, EOC IMR provi"
+ },
+ "runs": [
+  {
+   "run_id": "46525229f2414bff9b7781c870e6da81",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:21:52+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:52+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:21:52+00:00",
+     "node": "intake",
+     "msg": "3 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "The MRI is not medically necessary because clinical policy CP-101 criteria were not met."
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:52+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 4 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added",
+       "document_added",
+       "plan_decision_recorded"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:53+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=dmhc_review; letter=dmhc_application",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-01-28",
+       "plan_decision_due": "2026-11-19",
+       "imr_available_from": "2026-11-25",
+       "imr_apply_by": "2027-05-25"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:55+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage dmhc_review: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "imr_rule",
+        "queries": [
+         "DMHC IMR eligibility six month window",
+         "California Independent Medical Review 180 day deadline",
+         "DMHC complaint application after upheld denial"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "plan_decision",
+        "queries": [
+         "plan grievance response MRI lumbar spine denial",
+         "CP-101 criteria not met denial reason",
+         "plan upheld denial medical necessity lumbar MRI"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "criteria",
+        "queries": [
+         "CP-101 clinical policy lumbar MRI medical necessity criteria",
+         "lumbar spine MRI indications CP-101 policy",
+         "medical necessity criteria met lumbar MRI denial"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review decision lumbar spine MRI",
+         "IMR precedent CP-101 MRI medical necessity",
+         "California IMR decision denied lumbar MRI overturned"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:55+00:00",
+     "node": "select",
+     "msg": "researching i1 imr_rule: IMR eligibility and the 6-month window"
+    },
+    {
+     "t": "2026-12-09T07:21:55+00:00",
+     "node": "retrieve",
+     "msg": "i1 imr_rule iter 1: 'DMHC IMR eligibility six month window' over plan/rights -> 5 hit(s), 4 to grade"
+    },
+    {
+     "t": "2026-12-09T07:21:57+00:00",
+     "node": "grade",
+     "msg": "i1 imr_rule: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2",
+       "S3"
+      ],
+      "partial": [
+       "S1"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:57+00:00",
+     "node": "select",
+     "msg": "researching i2 plan_decision: What the plan decided in its grievance response and why"
+    },
+    {
+     "t": "2026-12-09T07:21:57+00:00",
+     "node": "retrieve",
+     "msg": "i2 plan_decision iter 1: 'plan grievance response MRI lumbar spine denial' over case -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:21:58+00:00",
+     "node": "grade",
+     "msg": "i2 plan_decision: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5"
+      ],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:21:58+00:00",
+     "node": "select",
+     "msg": "researching i3 criteria: The clinical criteria and why they are met"
+    },
+    {
+     "t": "2026-12-09T07:21:58+00:00",
+     "node": "retrieve",
+     "msg": "i3 criteria iter 1: 'CP-101 clinical policy lumbar MRI medical necessity criteria' over policy/case -> 7 hit(s), 6 to grade"
+    },
+    {
+     "t": "2026-12-09T07:22:01+00:00",
+     "node": "grade",
+     "msg": "i3 criteria: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5",
+       "S8"
+      ],
+      "partial": [
+       "S6",
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:22:01+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:22:08+00:00",
+     "node": "draft",
+     "msg": "dmhc_application drafted from 7 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:22:25+00:00",
+     "node": "verify",
+     "msg": "12 claims: 10 supported, 1 partial, 1 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The member filed a grievance by 2027-01-28 [S3]."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:22:28+00:00",
+     "node": "draft",
+     "msg": "dmhc_application drafted from 7 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T07:22:49+00:00",
+     "node": "verify",
+     "msg": "11 claims: 10 supported, 1 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> finalize",
+     "data": {
+      "issues": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:22:49+00:00",
+     "node": "finalize",
+     "msg": "dmhc_application ready: 6 source(s) cited, 0 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:22:49+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "file_dmhc",
+        "to": [
+         "imr@dmhc.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:22:49+00:00",
+     "node": "approval",
+     "msg": "action 0 (file_dmhc -> imr@dmhc.claimfight.test) approved by eval_ST01_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "imr_rule",
+     "need": "IMR eligibility and the 6-month window",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "DMHC IMR eligibility six month window",
+      "California Independent Medical Review 180 day deadline",
+      "DMHC complaint application after upheld denial"
+     ],
+     "tried": [
+      "DMHC IMR eligibility six month window"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "plan_decision",
+     "need": "What the plan decided in its grievance response and why",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "plan grievance response MRI lumbar spine denial",
+      "CP-101 criteria not met denial reason",
+      "plan upheld denial medical necessity lumbar MRI"
+     ],
+     "tried": [
+      "plan grievance response MRI lumbar spine denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "criteria",
+     "need": "The clinical criteria and why they are met",
+     "kinds": [
+      "policy",
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "CP-101 clinical policy lumbar MRI medical necessity criteria",
+      "lumbar spine MRI indications CP-101 policy",
+      "medical necessity criteria met lumbar MRI denial"
+     ],
+     "tried": [
+      "CP-101 clinical policy lumbar MRI medical necessity criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review decision lumbar spine MRI",
+      "IMR precedent CP-101 MRI medical necessity",
+      "California IMR decision denied lumbar MRI overturned"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan explicitly states the MRI is not medically necessary because clinical policy CP-101 criteria were not met."
+   },
+   "clock": {
+    "stage": "dmhc_review",
+    "today": "2026-12-03",
+    "denial_date": "2026-08-01",
+    "grievance_file_by": "2027-01-28",
+    "plan_decision_due": "2026-11-19",
+    "imr_available_from": "2026-11-25",
+    "imr_apply_by": "2027-05-25",
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The plan denied prior authorization for an MRI of the lumbar spine for {{PATIENT_NAME}} (Member ID: {{MEMBER_ID}}, DOB: {{DOB}}, Claim/Authorization: {{CLAIM_NO}}) on 2026-08-01 under reason code CO-50, stating the service was not medically necessary because clinical policy CP-101 criteria were not met [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan upheld the denial in its grievance response, stating CP-101 criteria were not met and advising the member may apply to the DMHC for Independent Medical Review [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Because the member is not satisfied with the plan's grievance decision, the member is eligible to apply for IMR within six months after the plan's written grievance decision [S2][S3].",
+      "ids": [
+       "S2",
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The member has radiating leg pain consistent with radiculopathy persisting for 10 weeks despite physical therapy [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-101 considers lumbar spine MRI medically necessary when low back pain with radiculopathy persists at least 6 weeks despite conservative therapy such as physical therapy [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The 10-week duration exceeds the 6-week threshold [S7][S8].",
+      "ids": [
+       "S7",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The member's surgeon needs the MRI to plan surgery [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-101 considers lumbar spine MRI medically necessary for pre-operative planning for a candidate for surgery [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan's grievance response states only that CP-101 criteria were not met without identifying which specific criterion was unmet or addressing the member's documented radiculopathy, conservative therapy, or surgical planning need [S5][S8].",
+      "ids": [
+       "S5",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The member requests that the DMHC Independent Medical Review reviewers overturn the plan's decision and authorize the MRI of the lumbar spine [S2][S3].",
+      "ids": [
+       "S2",
+       "S3"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S2][S3].",
+      "ids": [
+       "S2",
+       "S3"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 11,
+    "supported": 10,
+    "partial": 1,
+    "unsupported": 0,
+    "support_rate": 0.955,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true
+    },
+    "gaps": [],
+    "issues": [],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "The plan denied prior authorization for an MRI of the lumbar spine for {{PATIENT_NAME}} (Member ID: {{MEMBER_ID}}, DOB: {{DOB}}, Claim/Authorization: {{CLAIM_NO}}) on 2026-08-01 under reason code CO-50, stating the service was not medically necessary because clinical policy CP-101 criteria were not met [S6]. The plan upheld the denial in its grievance response, stating CP-101 criteria were not met and advising the member may apply to the DMHC for Independent Medical Review [S5]. Because the member is not satisfied with the plan's grievance decision, the member is eligible to apply for IMR within six months after the plan's written grievance decision [S2][S3].\n\nThe plan's decision is wrong for the following reasons:\n\n1. The member has radiating leg pain consistent with radiculopathy persisting for 10 weeks despite physical therapy [S7]. CP-101 considers lumbar spine MRI medically necessary when low back pain with radiculopathy persists at least 6 weeks despite conservative therapy such as physical therapy [S8]. The 10-week duration exceeds the 6-week threshold [S7][S8].\n2. The member's surgeon needs the MRI to plan surgery [S7]. CP-101 considers lumbar spine MRI medically necessary for pre-operative planning for a candidate for surgery [S8].\n3. The plan's grievance response states only that CP-101 criteria were not met without identifying which specific criterion was unmet or addressing the member's documented radiculopathy, conservative therapy, or surgical planning need [S5][S8].\n\nThe member requests that the DMHC Independent Medical Review reviewers overturn the plan's decision and authorize the MRI of the lumbar spine [S2][S3]. IMR is free to the member, and the plan must follow the IMR decision [S2][S3].\n\n## Sources relied on\n- [S6] denial letter (denial.txt) \u2014 case:doc-28\n- [S5] insurer response (doc0.txt) \u2014 case:doc-29\n- [S2] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr\n- [S3] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S7] Patient's own account \u2014 case:account\n- [S8] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-101 MRI of the lumbar spine \u2014 doc:clinical_policy_bulletins.md#cp-101-mri-of-the-lumbar-spine",
+   "summary": "Stage: dmhc_review \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-01-28\n- Plan decision due by: 2026-11-19\n- Can apply to the DMHC from: 2026-11-25\n- Apply to the DMHC (IMR / complaint) by: 2027-05-25\nVerification: 10/11 cited claims supported; required evidence covered 3/3; 0 sentence(s) removed; self-correction rounds: 1",
+   "guard_events": []
+  }
+ ]
+}

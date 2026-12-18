@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ClaimFight{% endblock %}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top">
+  <a class="brand" href="/">ClaimFight</a>
+  {% if user %}
+  <nav>
+    {% if can('view_own') %}<a href="/">My cases</a>{% endif %}
+    {% if can('approve_own') %}<a href="/approvals">Approvals</a>{% endif %}
+    {% if can('manage_own_memory') %}<a href="/memory">Memory</a>{% endif %}
+    {% if can('view_audit') %}<a href="/audit">Audit</a>{% endif %}
+  </nav>
+  <form method="post" action="/logout" class="who"><span>{{ user.username }} · {{ user.role }}</span>
+    <button class="link">Sign out</button></form>
+  {% endif %}
+</header>
+<main>
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+{% if notice %}<div class="flash notice">{{ notice }}</div>{% endif %}
+{% block body %}{% endblock %}
+<p class="muted small footer">ClaimFight drafts appeals for you to review; it is not legal or medical advice. Nothing is sent without your approval.</p>
+</main>
+{% block scripts %}{% endblock %}
+</body></html>

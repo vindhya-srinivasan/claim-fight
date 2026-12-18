@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block body %}
+<div class="grid">
+<section class="card">
+  <h1>My cases</h1>
+  {% if pending %}<p class="flash notice"><a href="/approvals">{{ pending }} letter(s) waiting for your approval</a></p>{% endif %}
+  {% if cases %}<table><tr><th>Denied service</th><th>Plan</th><th>Stage</th><th>Next deadline</th></tr>
+  {% for c in cases %}{% set k = c.clock or {} %}<tr><td><a href="/cases/{{ c.id }}">{{ c.service[:70] }}</a></td>
+  <td>{{ plans[c.plan_id].name }}</td><td><span class="pill {{ c.stage }}">{{ c.stage|replace('_',' ') }}</span></td>
+  <td>{{ k.imr_apply_by or k.plan_decision_due or k.grievance_file_by or k.corrected_claim_by or '—' }}</td></tr>{% endfor %}
+  </table>{% else %}<p class="muted">No cases yet. Start one with the form.</p>{% endif %}
+</section>
+<section class="card">
+  <h2>Start a new case</h2>
+  <form method="post" action="/cases" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label>Health plan <select name="plan_id">{% for pid, p in plans.items() %}<option value="{{ pid }}">{{ p.name }}</option>{% endfor %}</select></label>
+    <label>Denied service <input name="service" required maxlength="300" placeholder="e.g. MRI of the lumbar spine"></label>
+    <label>Date on the denial notice <input name="denial_date" type="date" required max="{{ today }}"></label>
+    <label class="check"><input type="checkbox" name="urgent" value="1"> Urgent (serious, imminent threat to health)</label>
+    <fieldset><legend>Identifiers (encrypted; never shown to the AI model)</legend>
+      <label>Patient name <input name="patient_name" maxlength="120"></label>
+      <label>Member ID <input name="member_id" maxlength="60"></label>
+      <label>Date of birth <input name="dob" type="date"></label>
+      <label>Claim / authorization number <input name="claim_no" maxlength="60"></label>
+    </fieldset>
+    <label>What happened, in your own words <textarea name="account" rows="5" maxlength="6000"
+      placeholder="Symptoms, treatments already tried, what your doctor said, dates…"></textarea></label>
+    <label>Denial letter — upload (.pdf/.txt) <input type="file" name="letter_file" accept=".pdf,.txt,.md"></label>
+    <label>…or paste it <textarea name="letter_text" rows="5"></textarea></label>
+    <button>Create case</button>
+  </form>
+</section>
+</div>
+{% endblock %}

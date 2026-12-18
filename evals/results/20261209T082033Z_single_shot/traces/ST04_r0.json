@@ -1,0 +1,186 @@
+{
+ "case": {
+  "id": "ST04",
+  "plan": "PCP",
+  "service": "semaglutide (GLP-1 receptor agonist)",
+  "denial_date": "2026-09-01",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "Step therapy not met.",
+  "account": "The plan reversed its decision after my appeal.",
+  "decision": {
+   "decision": "overturned",
+   "date": "2026-11-20",
+   "grievance_sent": "2026-10-01"
+  },
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "closed_won",
+   "kind": "none",
+   "deadlines": {},
+   "must_cite": [],
+   "actions": []
+  }
+ },
+ "record": {
+  "status": "done",
+  "error": null,
+  "latency_s": 1.39,
+  "llm_calls": 2,
+  "tokens_in": 644,
+  "tokens_out": 93,
+  "llm_ms": 1367,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "closed_won",
+  "kind": "none",
+  "clock": {
+   "stage": "closed_won",
+   "today": "2026-12-03",
+   "denial_date": "2026-09-01",
+   "grievance_file_by": null,
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": [
+    "The plan reversed its denial; no further appeal is needed."
+   ]
+  },
+  "cited_refs": [],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": null,
+  "support_final": null,
+  "coverage_first": null,
+  "coverage_final": null,
+  "n_claims_final": 0,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 0,
+  "sentences_removed": 0,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 2,
+  "actions": [],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 286
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 451
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 0,
+  "action_results": [],
+  "task_id": "ST04",
+  "category_gold": "medical_necessity",
+  "group": "ST",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "",
+  "must_cite_recall": null
+ },
+ "runs": [
+  {
+   "run_id": "bfd026854aef42f4952055dee455c65e",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:36:40+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:36:40+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:36:40+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "Step therapy not met."
+     }
+    },
+    {
+     "t": "2026-12-09T08:36:40+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 3 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added",
+       "plan_decision_recorded"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:36:41+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=closed_won; letter=none",
+     "data": {
+      "deadlines": {},
+      "notes": [
+       "The plan reversed its denial; no further appeal is needed."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:36:41+00:00",
+     "node": "finalize",
+     "msg": "no letter needed at stage closed_won; status summary written"
+    },
+    {
+     "t": "2026-12-09T08:36:41+00:00",
+     "node": "propose_actions",
+     "msg": "no outbound action for this stage"
+    }
+   ],
+   "plan": [],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The denial is based on step therapy not being met, which indicates the service does not meet the plan's clinical criteria for coverage."
+   },
+   "clock": {
+    "stage": "closed_won",
+    "today": "2026-12-03",
+    "denial_date": "2026-09-01",
+    "grievance_file_by": null,
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": [
+     "The plan reversed its denial; no further appeal is needed."
+    ]
+   },
+   "verification": null,
+   "letter_pseudonymised": "",
+   "summary": "Stage: closed_won \u00b7 denial category: medical_necessity\n- The plan reversed its denial; no further appeal is needed.",
+   "guard_events": []
+  }
+ ]
+}

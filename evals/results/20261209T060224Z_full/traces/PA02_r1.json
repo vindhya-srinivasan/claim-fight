@@ -1,0 +1,698 @@
+{
+ "case": {
+  "id": "PA02",
+  "plan": "GPH",
+  "service": "CT scan of the abdomen at urgent care",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Precertification absent for CT imaging.",
+  "account": "I went to urgent care on a Saturday night with severe right-sided abdominal pain. They did a CT and sent me to surgery for appendicitis. Authorization could not be obtained on a weekend night.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s3-3"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 83.05,
+  "llm_calls": 16,
+  "tokens_in": 18788,
+  "tokens_out": 6041,
+  "llm_ms": 82892,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-13",
+   "doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization",
+   "doc:golden_poppy_hmo_eoc.md#s3-2-member-not-liable-for-missed-authorization-hold-harmles",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": 0.923,
+  "support_final": 0.885,
+  "coverage_first": 0.75,
+  "coverage_final": 1.0,
+  "n_claims_final": 13,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 5,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 16,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 307
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 7590
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 453
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3232
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 445
+   },
+   "revise": {
+    "calls": 2,
+    "tokens": 1187
+   },
+   "revise_repair": {
+    "calls": 1,
+    "tokens": 651
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 10964
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 442,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "PA02",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 1,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance / Appeal \u2014 Denial of Claim {{CLAIM_NO}} for CT Scan of the Abdomen\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-02\nDate of this Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for a CT scan of the abdomen performed at urgent care. The denial notice dated 2026-11-02 states the reason as \"Precertification absent for CT imaging\" (reason code CO-197) [S5].\n\nMy arguments are as follows:\n\n1.  The plan states that \"Your plan physician or medical group is responsible for requesting prior authorization\" [S1].\n\n2. The plan's hold-harmless rule provides that \"When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing\" [S3]. It further states that \"Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider\" [S3].\n\n3. I received the CT scan of the abdomen at urgent care on a Saturday night because I had severe right-sided abdominal pain [S6]. The urgent care provider performed the CT and sent me to surgery for appendicitis [S6]. Authorization could not be obtained on a weekend night [S6].\n\n4. The plan's emergency and urgent care exception states that \"Urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours\" [S4",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter scores maximum on all three dimensions. Persuasiveness: it directly invokes the plan's own hold-harmless rule (\u00a73.2) and the emergency/urgent-care exception (\u00a73.3) to shift liability to the plan and justify retroactive authorization, using the plan's language against the denial. Accuracy:"
+ },
+ "runs": [
+  {
+   "run_id": "b05177a13e2a40f9bff918acf316e23b",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:03:30+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:30+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:03:30+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Precertification absent for CT imaging."
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:30+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:31+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:32+00:00",
+     "node": "plan",
+     "msg": "strategy for prior_authorization at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "pa_rule",
+        "queries": [
+         "CT scan prior authorization requirement",
+         "provider responsibility to obtain precertification",
+         "services requiring prior authorization urgent care"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "exception",
+        "queries": [
+         "emergency exception prior authorization CT scan",
+         "member hold harmless missing authorization",
+         "urgent care retroactive authorization exception"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "CT scan abdomen urgent care visit date",
+         "provider failed to obtain prior authorization",
+         "emergency services provided without precertification"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights prior authorization denial",
+         "independent medical review timeline California",
+         "member appeal process missing authorization"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:32+00:00",
+     "node": "select",
+     "msg": "researching i1 pa_rule: Which services need prior authorization and who must obtain it"
+    },
+    {
+     "t": "2026-12-09T07:03:32+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 1: 'CT scan prior authorization requirement' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:03:34+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:34+00:00",
+     "node": "select",
+     "msg": "researching i2 exception: Emergency / urgent exception or member hold-harmless rule"
+    },
+    {
+     "t": "2026-12-09T07:03:34+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 1: 'emergency exception prior authorization CT scan' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:03:35+00:00",
+     "node": "grade",
+     "msg": "i2 exception: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1",
+       "S4"
+      ],
+      "partial": [
+       "S2"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:35+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Facts about how and where the service was provided"
+    },
+    {
+     "t": "2026-12-09T07:03:35+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'CT scan abdomen urgent care visit date' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T07:03:36+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5",
+       "S6"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:36+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T07:03:36+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights prior authorization denial' over plan/rights -> 7 hit(s), 6 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T07:03:38+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": [
+       "S7",
+       "S10",
+       "S11",
+       "S12"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:03:38+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:03:42+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:04:01+00:00",
+     "node": "verify",
+     "msg": "13 claims: 11 supported, 2 partial, 0 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/4 -> revise",
+     "data": {
+      "issues": [
+       "Required evidence not established: i4 rights \u2014 Appeal rights and timelines (status answered, tried ['California appeal rights prior authorization denial'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:04+00:00",
+     "node": "revise",
+     "msg": "self-correction round 1: 0 change(s)",
+     "data": {
+      "diagnosis": "The denial is correctly categorized as prior_authorization because precertification was absent for CT imaging. However, evidence for appeal rights and timelines (i4) was not established with the previous query.",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:04+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:04:12+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:04:36+00:00",
+     "node": "verify",
+     "msg": "24 claims: 21 supported, 1 partial, 2 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 3/4 -> revise",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: Advanced imaging, including CT scans, requires prior authorization under the plan's Evidence of Coverage [S3].",
+       "Unsupported by cited source: Advanced imaging, including CT scans, requires prior authorization under the plan's Evidence of Coverage [S3].",
+       "Uncited factual sentence: I look forward to your written decision regarding this appeal.Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for CT Scan of the A",
+       "Uncited factual sentence: I look forward to your written decision regarding this appeal.",
+       "Required evidence not established: i4 rights \u2014 Appeal rights and timelines (status answered, tried ['California appeal rights prior authorization denial'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:38+00:00",
+     "node": "revise",
+     "msg": "self-correction round 2: 0 change(s)",
+     "data": {
+      "diagnosis": "The denial is correctly categorized as prior authorization (precertification absent for CT imaging). The draft failed because it cited [S3] for the PA rule without establishing that source, left an uncited closing sentence, and did not establish appeal rights/timelines for i4. Retry i4 with different queries to locate the plan's appeal rights and timelines, and re-verify the PA rule citation befor",
+      "changes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:38+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:04:42+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:04:53+00:00",
+     "node": "verify",
+     "msg": "13 claims: 11 supported, 1 partial, 1 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: Prior authorization for advanced imaging, including CT scans, is required under the plan's Evidence of Coverage [S3].",
+       "Uncited factual sentence: I request that Golden Poppy Health HMO reprocess and pay this claim, and that I be held harmless for any cost related to the missing authorization.",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician",
+       "Uncited factual sentence: Medical records related to the urgent care visit and CT scan",
+       "Uncited factual sentence: Please contact me if you require any additional information."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:53+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 5 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:04:53+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:04:53+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_PA02_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "pa_rule",
+     "need": "Which services need prior authorization and who must obtain it",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "CT scan prior authorization requirement",
+      "provider responsibility to obtain precertification",
+      "services requiring prior authorization urgent care"
+     ],
+     "tried": [
+      "CT scan prior authorization requirement"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "exception",
+     "need": "Emergency / urgent exception or member hold-harmless rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "emergency exception prior authorization CT scan",
+      "member hold harmless missing authorization",
+      "urgent care retroactive authorization exception"
+     ],
+     "tried": [
+      "emergency exception prior authorization CT scan"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Facts about how and where the service was provided",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "CT scan abdomen urgent care visit date",
+      "provider failed to obtain prior authorization",
+      "emergency services provided without precertification"
+     ],
+     "tried": [
+      "CT scan abdomen urgent care visit date"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights prior authorization denial",
+      "independent medical review timeline California",
+      "member appeal process missing authorization"
+     ],
+     "tried": [
+      "California appeal rights prior authorization denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan's stated reason is that precertification was absent for CT imaging."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial notice dated 2026-11-02 states the reason as \"Precertification absent for CT imaging\" (reason code CO-197) [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Prior authorization for advanced imaging, including CT scans, is required under the plan's Evidence of Coverage [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The plan states that \"Your plan physician or medical group is responsible for requesting prior authorization\" [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan's hold-harmless rule provides that \"When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing\" [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "It further states that \"Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider\" [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I received the CT scan of the abdomen at urgent care on a Saturday night because I had severe right-sided abdominal pain [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The urgent care provider performed the CT and sent me to surgery for appendicitis [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Authorization could not be obtained on a weekend night [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan's emergency and urgent care exception states that \"Urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours\" [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "It also states that \"Prior authorization is never required for emergency services\" under the prudent layperson standard [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My appeal rights allow me to file a grievance within 180 calendar days after the date of the denial notice [S6][S8].",
+      "ids": [
+       "S6",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "This grievance is filed on 2026-12-03, which is within that timeframe [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request the following remedy: reprocess claim {{CLAIM_NO}} and pay the claim in accordance with the plan's coverage terms, and hold me harmless for any charges arising from the missing prior authorization [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "partial"
+     }
+    ],
+    "uncited": [
+     "I request that Golden Poppy Health HMO reprocess and pay this claim, and that I be held harmless for any cost related to the missing authorization.",
+     "Letter of medical necessity from the treating clinician",
+     "Medical records related to the urgent care visit and CT scan",
+     "Please contact me if you require any additional information."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 13,
+    "supported": 11,
+    "partial": 1,
+    "unsupported": 1,
+    "support_rate": 0.885,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: Prior authorization for advanced imaging, including CT scans, is required under the plan's Evidence of Coverage [S3].",
+     "Uncited factual sentence: I request that Golden Poppy Health HMO reprocess and pay this claim, and that I be held harmless for any cost related to the missing authorization.",
+     "Uncited factual sentence: Letter of medical necessity from the treating clinician",
+     "Uncited factual sentence: Medical records related to the urgent care visit and CT scan",
+     "Uncited factual sentence: Please contact me if you require any additional information."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance / Appeal \u2014 Denial of Claim {{CLAIM_NO}} for CT Scan of the Abdomen\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-02\nDate of this Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for a CT scan of the abdomen performed at urgent care. The denial notice dated 2026-11-02 states the reason as \"Precertification absent for CT imaging\" (reason code CO-197) [S5].\n\nMy arguments are as follows:\n\n1.  The plan states that \"Your plan physician or medical group is responsible for requesting prior authorization\" [S1].\n\n2. The plan's hold-harmless rule provides that \"When an in-network plan provider fails to obtain a required prior authorization, the member is not financially responsible for the service beyond normal cost sharing\" [S3]. It further states that \"Claims denied for missing authorization from an in-network provider must be resolved between the plan and the provider\" [S3].\n\n3. I received the CT scan of the abdomen at urgent care on a Saturday night because I had severe right-sided abdominal pain [S6]. The urgent care provider performed the CT and sent me to surgery for appendicitis [S6]. Authorization could not be obtained on a weekend night [S6].\n\n4. The plan's emergency and urgent care exception states that \"Urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours\" [S4]. It also states that \"Prior authorization is never required for emergency services\" under the prudent layperson standard [S4].\n\n5. My appeal rights allow me to file a grievance within 180 calendar days after the date of the denial notice [S6][S8]. This grievance is filed on 2026-12-03, which is within that timeframe [S5].\n\nI request the following remedy: reprocess claim {{CLAIM_NO}} and pay the claim in accordance with the plan's coverage terms, and hold me harmless for any charges arising from the missing prior authorization [S3].\n\nEnclosures:\n\nI look forward to your written decision.\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S5] denial letter (denial.txt) \u2014 case:doc-13\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.1 Services that require prior authorization \u2014 doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization\n- [S3] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.2 Member not liable for missed authorization (hold harmless) \u2014 doc:golden_poppy_hmo_eoc.md#s3-2-member-not-liable-for-missed-authorization-hold-harmles\n- [S6] Patient's own account \u2014 case:account\n- [S4] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.3 Emergency and urgent care exception \u2014 doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception\n- [S8] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "summary": "Stage: internal_appeal \u00b7 denial category: prior_authorization\n- File the grievance with the plan by: 2027-05-01\nVerification: 11/13 cited claims supported; required evidence covered 4/4; 5 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 8,
+     "run_id": "b05177a13e2a40f9bff918acf316e23b",
+     "user_id": "eval_PA02_r1",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 07:03:36.402834"
+    }
+   ]
+  }
+ ]
+}

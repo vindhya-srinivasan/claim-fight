@@ -1,0 +1,687 @@
+{
+ "case": {
+  "id": "PA03",
+  "plan": "PCP",
+  "service": "MRI of the shoulder at an out-of-network imaging center",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Precertification was not obtained. Claim denied.",
+  "account": "I used an out-of-network imaging center close to work. I did not know I had to get precertification myself. The MRI showed a full-thickness rotator cuff tear and I had surgery.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "pacific_crest_ppo_eoc.md#s3-4"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 74.17,
+  "llm_calls": 14,
+  "tokens_in": 17296,
+  "tokens_out": 5348,
+  "llm_ms": 74027,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-14",
+   "doc:denial_code_reference.md#co-197-authorization-absent",
+   "doc:pacific_crest_ppo_eoc.md#s2-1-imaging-and-diagnostic-services",
+   "doc:pacific_crest_ppo_eoc.md#s3-4-precertification",
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s3-5-emergency-services",
+   "doc:california_appeal_rights.md#imr-timelines",
+   "doc:california_appeal_rights.md#urgent-situations",
+   "doc:california_appeal_rights.md#what-to-include-in-an-appeal"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 3,
+  "support_first": 0.767,
+  "support_final": 0.861,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 18,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 1,
+  "retrieval_calls": 5,
+  "sentences_removed": 1,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 14,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 322
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 7863
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 463
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 2598
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 439
+   },
+   "rewrite": {
+    "calls": 1,
+    "tokens": 222
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 10737
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 490,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "PA03",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for MRI of the Shoulder\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for an MRI of the shoulder performed at an out-of-network imaging center. The denial notice dated 2026-11-20 states the claim was denied because precertification was not obtained, reason code CO-197 [S4]. I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for any cost-sharing related to the missing authorization [S6].\n\nMy arguments are as follows:\n\n1. MRI requires precertification under \u00a73.4 and is reviewed against Clinical Policy Bulletin CP-101 [S1]. For out-of-network services the member is responsible for obtaining precertification [S2].\n\n2. Failure to obtain precertification reduces benefits by 50% but does not by itself make a Medically Necessary service non-covered [S2]. I used an out-of-network imaging center close to work [S5]. The MRI showed a full-thickness rotator cuff tear and I had surgery [S5].\n\n3. Emergency services do not require precertification and are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S3].\n\n4. In-network providers request precertification [S2]. I did not know I had to get precertification myself [S5]. Under reason code CO-197 guidance, I am requestin",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 2,
+  "judge_accuracy": 3,
+  "judge_clarity": 3,
+  "judge_rationale": "The letter correctly cites the plan's precertification rules (\u00a73.4) and the 50% benefit reduction for out-of-network services without precertification, but it fails to persuasively apply those rules to the patient's situation. The patient admits they did not obtain precertification, which the plan r"
+ },
+ "runs": [
+  {
+   "run_id": "44266bd1e2d74386b5de6aaccc19be23",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:23:47+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:47+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:23:47+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Precertification was not obtained. Claim denied."
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:47+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:48+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:50+00:00",
+     "node": "plan",
+     "msg": "strategy for prior_authorization at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "pa_rule",
+        "queries": [
+         "MRI shoulder prior authorization requirement",
+         "who obtains prior authorization imaging",
+         "out-of-network prior authorization rules"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "exception",
+        "queries": [
+         "emergency exception prior authorization",
+         "member hold harmless provider responsibility",
+         "retroactive authorization approval"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "MRI shoulder out-of-network imaging center",
+         "service date and provider details",
+         "emergency or urgent care circumstances"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights and timelines",
+         "internal appeal process deadline",
+         "Independent Medical Review request process"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:50+00:00",
+     "node": "select",
+     "msg": "researching i1 pa_rule: Which services need prior authorization and who must obtain it"
+    },
+    {
+     "t": "2026-12-09T06:23:50+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 1: 'MRI shoulder prior authorization requirement' over plan -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:23:51+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1",
+       "S2"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:51+00:00",
+     "node": "select",
+     "msg": "researching i2 exception: Emergency / urgent exception or member hold-harmless rule"
+    },
+    {
+     "t": "2026-12-09T06:23:51+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 1: 'emergency exception prior authorization' over plan -> 0 hit(s), 0 to grade"
+    },
+    {
+     "t": "2026-12-09T06:23:52+00:00",
+     "node": "grade",
+     "msg": "i2 exception: insufficient (no results); re-querying with 'urgent exception hold harmless out-of-network'",
+     "data": {
+      "relevant": [],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:52+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 2: 'urgent exception hold harmless out-of-network' over plan -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:23:53+00:00",
+     "node": "grade",
+     "msg": "i2 exception: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2",
+       "S3"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:53+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Facts about how and where the service was provided"
+    },
+    {
+     "t": "2026-12-09T06:23:53+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'MRI shoulder out-of-network imaging center' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:23:55+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4",
+       "S5"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:55+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:23:55+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights and timelines' over plan/rights -> 4 hit(s), 4 to grade"
+    },
+    {
+     "t": "2026-12-09T06:23:57+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S7",
+       "S8"
+      ],
+      "partial": [
+       "S6",
+       "S9"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:23:57+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:24:05+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:24:20+00:00",
+     "node": "verify",
+     "msg": "15 claims: 11 supported, 1 partial, 3 unsupported; 0 fabricated cites, 3 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for the cost [S6].",
+       "Unsupported by cited source: This grievance is filed on 2026-12-03, well within that period [S4].",
+       "Unsupported by cited source: I request the specific remedy of reprocessing and paying claim {{CLAIM_NO}} at the applicable in-network level, or holding me harmless for any cost-sh",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician",
+       "Uncited factual sentence: I look forward to a written decision resolving this grievance.",
+       "Uncited factual sentence: Please contact me using the information on file if additional details are needed."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:24:27+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:24:42+00:00",
+     "node": "verify",
+     "msg": "16 claims: 12 supported, 3 partial, 1 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: This grievance is filed on 2026-12-03, well within that period [S4].",
+       "Uncited factual sentence: Letter of medical necessity from the treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:24:48+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:25:01+00:00",
+     "node": "verify",
+     "msg": "18 claims: 14 supported, 3 partial, 1 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: This grievance is filed on 2026-12-03 [S4]."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:25:01+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 9 source(s) cited, 1 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:25:01+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:25:01+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_PA03_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "pa_rule",
+     "need": "Which services need prior authorization and who must obtain it",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "MRI shoulder prior authorization requirement",
+      "who obtains prior authorization imaging",
+      "out-of-network prior authorization rules"
+     ],
+     "tried": [
+      "MRI shoulder prior authorization requirement"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "exception",
+     "need": "Emergency / urgent exception or member hold-harmless rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "urgent exception hold harmless out-of-network",
+      "emergency exception prior authorization",
+      "member hold harmless provider responsibility",
+      "retroactive authorization approval"
+     ],
+     "tried": [
+      "emergency exception prior authorization",
+      "urgent exception hold harmless out-of-network"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 2
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Facts about how and where the service was provided",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "MRI shoulder out-of-network imaging center",
+      "service date and provider details",
+      "emergency or urgent care circumstances"
+     ],
+     "tried": [
+      "MRI shoulder out-of-network imaging center"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights and timelines",
+      "internal appeal process deadline",
+      "Independent Medical Review request process"
+     ],
+     "tried": [
+      "California appeal rights and timelines"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan explicitly states that precertification was not obtained, which directly corresponds to a missing authorization or precertification denial."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial notice dated 2026-11-20 states the claim was denied because precertification was not obtained, reason code CO-197 [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for any cost-sharing related to the missing authorization [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "MRI requires precertification under \u00a73.4 and is reviewed against Clinical Policy Bulletin CP-101 [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "For out-of-network services the member is responsible for obtaining precertification [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Failure to obtain precertification reduces benefits by 50% but does not by itself make a Medically Necessary service non-covered [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I used an out-of-network imaging center close to work [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The MRI showed a full-thickness rotator cuff tear and I had surgery [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Emergency services do not require precertification and are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "In-network providers request precertification [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I did not know I had to get precertification myself [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under reason code CO-197 guidance, I am requesting review of whether the provider should be held harmless or whether retroactive authorization is appropriate [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "A grievance may be filed within 180 days of the notice [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "This grievance is filed on 2026-12-03 [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Standard independent medical review is usually decided within 30 days after the required documentation is received; an expedited independent medical review is usually decided within 7 days [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If a health problem involves an imminent and serious threat to health, an expedited grievance must be decided within 72 hours [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request the specific remedy of reprocessing and paying claim {{CLAIM_NO}} at the applicable in-network level, or holding me harmless for any cost-sharing related to the missing authorization [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Letter of medical necessity from the treating clinician [S9]",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Relevant medical records [S9]",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 18,
+    "supported": 14,
+    "partial": 3,
+    "unsupported": 1,
+    "support_rate": 0.861,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: This grievance is filed on 2026-12-03 [S4]."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Claim {{CLAIM_NO}} for MRI of the Shoulder\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Grievance: 2026-12-03\n\nI am writing to formally appeal the denial of claim {{CLAIM_NO}} for an MRI of the shoulder performed at an out-of-network imaging center. The denial notice dated 2026-11-20 states the claim was denied because precertification was not obtained, reason code CO-197 [S4]. I request that Pacific Crest PPO reprocess and pay this claim, or hold me harmless for any cost-sharing related to the missing authorization [S6].\n\nMy arguments are as follows:\n\n1. MRI requires precertification under \u00a73.4 and is reviewed against Clinical Policy Bulletin CP-101 [S1]. For out-of-network services the member is responsible for obtaining precertification [S2].\n\n2. Failure to obtain precertification reduces benefits by 50% but does not by itself make a Medically Necessary service non-covered [S2]. I used an out-of-network imaging center close to work [S5]. The MRI showed a full-thickness rotator cuff tear and I had surgery [S5].\n\n3. Emergency services do not require precertification and are covered in or out of network at the in-network cost-sharing level under the prudent layperson standard [S3].\n\n4. In-network providers request precertification [S2]. I did not know I had to get precertification myself [S5]. Under reason code CO-197 guidance, I am requesting review of whether the provider should be held harmless or whether retroactive authorization is appropriate [S6].\n\n5. A grievance may be filed within 180 days of the notice [S4].  Standard independent medical review is usually decided within 30 days after the required documentation is received; an expedited independent medical review is usually decided within 7 days [S7]. If a health problem involves an imminent and serious threat to health, an expedited grievance must be decided within 72 hours [S8].\n\nI request the specific remedy of reprocessing and paying claim {{CLAIM_NO}} at the applicable in-network level, or holding me harmless for any cost-sharing related to the missing authorization [S6].\n\nEnclosures:\n- Letter of medical necessity from the treating clinician [S9]\n- Relevant medical records [S9]\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S4] denial letter (denial.txt) \u2014 case:doc-14\n- [S6] Claim adjustment reason codes \u2014 ClaimFight reference \u2014 CO-197 authorization absent \u2014 doc:denial_code_reference.md#co-197-authorization-absent\n- [S1] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.1 Imaging and diagnostic services \u2014 doc:pacific_crest_ppo_eoc.md#s2-1-imaging-and-diagnostic-services\n- [S2] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.4 Precertification \u2014 doc:pacific_crest_ppo_eoc.md#s3-4-precertification\n- [S5] Patient's own account \u2014 case:account\n- [S3] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.5 Emergency services \u2014 doc:pacific_crest_ppo_eoc.md#s3-5-emergency-services\n- [S7] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines\n- [S8] California health plan appeal rights \u2014 plain-language guide \u2014 Urgent situations \u2014 doc:california_appeal_rights.md#urgent-situations\n- [S9] California health plan appeal rights \u2014 plain-language guide \u2014 What to include in an appeal \u2014 doc:california_appeal_rights.md#what-to-include-in-an-appeal",
+   "summary": "Stage: internal_appeal \u00b7 denial category: prior_authorization\n- File the grievance with the plan by: 2027-05-19\nVerification: 14/18 cited claims supported; required evidence covered 4/4; 1 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

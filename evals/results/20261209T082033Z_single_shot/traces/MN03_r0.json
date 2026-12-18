@@ -1,0 +1,624 @@
+{
+ "case": {
+  "id": "MN03",
+  "plan": "PCP",
+  "service": "semaglutide (GLP-1 receptor agonist)",
+  "denial_date": "2026-11-20",
+  "codes": [],
+  "reason": "Coverage denied. The member has not met step therapy requirements under CP-310 and the request is not medically necessary.",
+  "account": "I took metformin at the highest dose I could tolerate for 5 months and my HbA1c is still 8.4 percent. My doctor prescribed semaglutide for my type 2 diabetes.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-310"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 35.68,
+  "llm_calls": 9,
+  "tokens_in": 8070,
+  "tokens_out": 2345,
+  "llm_ms": 35568,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": null,
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:pacific_crest_ppo_eoc.md#s2-4-therapy-services",
+   "doc:clinical_policy_bulletins.md#cp-310-glp-1-receptor-agonists-for-type-2-diabetes",
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "doc:california_appeal_rights.md#imr-timelines"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.875,
+  "support_final": 0.875,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 12,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 5,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 9,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 336
+   },
+   "draft": {
+    "calls": 1,
+    "tokens": 2261
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 485
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 3423
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 534
+   },
+   "verify": {
+    "calls": 1,
+    "tokens": 3376
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 448,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN03",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal \u2014 Denial of Semaglutide (Claim {{CLAIM_NO}})\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-20\nDate of This Appeal: 2026-12-03\n\n\nThe plan\u2019s Evidence of Coverage states that services must be Medically Necessary to be covered [S3]. The applicable clinical policy is CP-310, which covers GLP-1 receptor agonists for adults with type 2 diabetes when: (1) HbA1c is above the individualized target despite at least 3 months of metformin at a maximum tolerated dose; OR (2) metformin is contraindicated or not tolerated (documented); OR (3) the member has established atherosclerotic cardiovascular disease or chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S4]. CP-310 does not cover this medication for weight loss alone [S4].\n\nThe facts supporting coverage are as follows:\n\n1. I am an adult with type 2 diabetes, and my doctor prescribed semaglutide for my type 2 diabetes [S8].\n2. I took metformin at the highest dose I could tolerate for 5 months [S8].\n3. My HbA1c remains 8.4 percent despite that course of metformin [S8].\n4. Five months exceeds the required 3 months of metformin at a maximum tolerated dose [S4][S8].\n5. My HbA1c of 8.4 percent demonstrates that my blood sugar remains above the individualized target despite metformin [S4][S8].\n\n\nIf this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may file an application f",
+  "must_cite_recall": 1.0
+ },
+ "runs": [
+  {
+   "run_id": "289e2ae022274c4aa55585a162e0af62",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:22:11+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:11+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:22:12+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes none",
+     "data": {
+      "reason": "Coverage denied. The member has not met step therapy requirements under CP-310 and the request is not medically necessary."
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:12+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:12+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: \u2014, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:14+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "plan definition medically necessary services"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "CP-310 semaglutide clinical policy criteria",
+         "GLP-1 receptor agonist medical necessity criteria CP-310",
+         "step therapy requirements CP-310 semaglutide"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient diagnosis semaglutide medical records",
+         "patient prior treatment history step therapy",
+         "patient BMI HbA1c semaglutide documentation"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "California Department of Insurance appeal rights guide",
+         "external review request deadline health plan"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review semaglutide denial overturned",
+         "IMR decision GLP-1 receptor agonist medical necessity",
+         "California IMR semaglutide step therapy precedent"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:14+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T08:22:14+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:19+00:00",
+     "node": "grade",
+     "msg": "i1 definition: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S1",
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:19+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T08:22:19+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'CP-310 semaglutide clinical policy criteria' over policy -> 4 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:20+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:20+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T08:22:20+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient diagnosis semaglutide medical records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:22+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:22+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T08:22:22+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 5 hit(s), 5 to grade"
+    },
+    {
+     "t": "2026-12-09T08:22:25+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (3 primary source(s))",
+     "data": {
+      "relevant": [
+       "S9",
+       "S10",
+       "S11"
+      ],
+      "partial": [
+       "S2",
+       "S12"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:25+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:22:31+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 9 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "verify",
+     "msg": "12 claims: 10 supported, 1 partial, 1 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: Because I meet criterion (1) under CP-310, semaglutide is Medically Necessary for my condition under the plan\u2019s own definition [S3][S4].",
+       "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of semaglutide (a GLP-1 receptor agonist) for my type 2 diabetes, denied on 2026-11-20 unde",
+       "Uncited factual sentence: I request that the plan authorize the service and pay the claim.",
+       "Uncited factual sentence: Letter of medical necessity from my treating clinician",
+       "Uncited factual sentence: I filed this appeal by the grievance deadline of 2027-05-19."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 5 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:22:47+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_MN03_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "plan definition medically necessary services"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "CP-310 semaglutide clinical policy criteria",
+      "GLP-1 receptor agonist medical necessity criteria CP-310",
+      "step therapy requirements CP-310 semaglutide"
+     ],
+     "tried": [
+      "CP-310 semaglutide clinical policy criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient diagnosis semaglutide medical records",
+      "patient prior treatment history step therapy",
+      "patient BMI HbA1c semaglutide documentation"
+     ],
+     "tried": [
+      "patient diagnosis semaglutide medical records"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "California Department of Insurance appeal rights guide",
+      "external review request deadline health plan"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review semaglutide denial overturned",
+      "IMR decision GLP-1 receptor agonist medical necessity",
+      "California IMR semaglutide step therapy precedent"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": null,
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan's stated reason explicitly indicates the request is not medically necessary and that step therapy requirements were not met."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage states that services must be Medically Necessary to be covered [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy is CP-310, which covers GLP-1 receptor agonists for adults with type 2 diabetes when: (1) HbA1c is above the individualized target despite at least 3 months of metformin at a maximum tolerated dose; OR (2) metformin is contraindicated or not tolerated (documented); OR (3) the member has established atherosclerotic cardiovascular disease or chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-310 does not cover this medication for weight loss alone [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am an adult with type 2 diabetes, and my doctor prescribed semaglutide for my type 2 diabetes [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I took metformin at the highest dose I could tolerate for 5 months [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My HbA1c remains 8.4 percent despite that course of metformin [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Five months exceeds the required 3 months of metformin at a maximum tolerated dose [S4][S8].",
+      "ids": [
+       "S4",
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My HbA1c of 8.4 percent demonstrates that my blood sugar remains above the individualized target despite metformin [S4][S8].",
+      "ids": [
+       "S4",
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Because I meet criterion (1) under CP-310, semaglutide is Medically Necessary for my condition under the plan\u2019s own definition [S3][S4].",
+      "ids": [
+       "S3",
+       "S4"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "If this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may file an application for Independent Medical Review with the DMHC Help Center [S9][S10].",
+      "ids": [
+       "S9",
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR applies to denials based on medical necessity, is free, and must be filed within six months after the plan sends its written response to this grievance [S9][S10].",
+      "ids": [
+       "S9",
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal Pacific Crest PPO\u2019s denial of semaglutide (a GLP-1 receptor agonist) for my type 2 diabetes, denied on 2026-11-20 under category medical_necessity for claim {{CLAIM_NO}}.",
+     "I request that the plan authorize the service and pay the claim.",
+     "Letter of medical necessity from my treating clinician",
+     "I filed this appeal by the grievance deadline of 2027-05-19."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 12,
+    "supported": 10,
+    "partial": 1,
+    "unsupported": 1,
+    "support_rate": 0.875,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: Because I meet criterion (1) under CP-310, semaglutide is Medically Necessary for my condition under the plan\u2019s own definition [S3][S4].",
+     "Uncited factual sentence: I am writing to formally appeal Pacific Crest PPO\u2019s denial of semaglutide (a GLP-1 receptor agonist) for my type 2 diabetes, denied on 2026-11-20 unde",
+     "Uncited factual sentence: I request that the plan authorize the service and pay the claim.",
+     "Uncited factual sentence: Letter of medical necessity from my treating clinician",
+     "Uncited factual sentence: I filed this appeal by the grievance deadline of 2027-05-19."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal \u2014 Denial of Semaglutide (Claim {{CLAIM_NO}})\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDate of Denial: 2026-11-20\nDate of This Appeal: 2026-12-03\n\n\nThe plan\u2019s Evidence of Coverage states that services must be Medically Necessary to be covered [S3]. The applicable clinical policy is CP-310, which covers GLP-1 receptor agonists for adults with type 2 diabetes when: (1) HbA1c is above the individualized target despite at least 3 months of metformin at a maximum tolerated dose; OR (2) metformin is contraindicated or not tolerated (documented); OR (3) the member has established atherosclerotic cardiovascular disease or chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S4]. CP-310 does not cover this medication for weight loss alone [S4].\n\nThe facts supporting coverage are as follows:\n\n1. I am an adult with type 2 diabetes, and my doctor prescribed semaglutide for my type 2 diabetes [S8].\n2. I took metformin at the highest dose I could tolerate for 5 months [S8].\n3. My HbA1c remains 8.4 percent despite that course of metformin [S8].\n4. Five months exceeds the required 3 months of metformin at a maximum tolerated dose [S4][S8].\n5. My HbA1c of 8.4 percent demonstrates that my blood sugar remains above the individualized target despite metformin [S4][S8].\n\n\nIf this grievance is not resolved within 30 days, or if I am not satisfied with the plan\u2019s decision, I may file an application for Independent Medical Review with the DMHC Help Center [S9][S10]. IMR applies to denials based on medical necessity, is free, and must be filed within six months after the plan sends its written response to this grievance [S9][S10]. A standard IMR is usually decided within 30 days after required documentation is received; an expedited IMR is usually decided within 7 days [S11].\n\nI request the following remedy: authorize semaglutide for my type 2 diabetes and pay claim {{CLAIM_NO}}.\n\nEnclosures:\n- Relevant medical records\n\n I look forward to the plan\u2019s written decision.\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S3] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.4 Therapy services \u2014 doc:pacific_crest_ppo_eoc.md#s2-4-therapy-services\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-310 GLP-1 receptor agonists for type 2 diabetes \u2014 doc:clinical_policy_bulletins.md#cp-310-glp-1-receptor-agonists-for-type-2-diabetes\n- [S8] Patient's own account \u2014 case:account\n- [S9] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.2 External review \u2014 DMHC Independent Medical Review \u2014 doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review\n- [S10] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S11] California health plan appeal rights \u2014 plain-language guide \u2014 IMR timelines \u2014 doc:california_appeal_rights.md#imr-timelines",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-19\nVerification: 10/12 cited claims supported; required evidence covered 4/4; 5 sentence(s) removed; self-correction rounds: 0",
+   "guard_events": []
+  }
+ ]
+}

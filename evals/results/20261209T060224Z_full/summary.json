@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "config": "full",
+    "reps": 3,
+    "n_tasks": 30,
+    "imr_tasks": 0,
+    "scenarios": [
+      "MEM",
+      "CPY"
+    ],
+    "started_utc": "2026-12-09T06:02:24+00:00",
+    "eval_today": "2026-12-03",
+    "llm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "llm_base_url": "https://integrate.api.nvidia.com/v1",
+    "offline": false,
+    "overrides": {},
+    "python": "3.14.7",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "task_set": "evals/cases/cases.yaml v1",
+    "finished_utc": "2026-12-09T08:20:32+00:00"
+  },
+  "summary": {
+    "n_records": 96,
+    "reps": 3,
+    "success_rate": {
+      "mean": 0.8958,
+      "std": 0.0361,
+      "n": 3
+    },
+    "category_accuracy": {
+      "mean": 1.0,
+      "std": 0.0,
+      "n": 3
+    },
+    "category_accuracy_no_code": {
+      "mean": 1.0,
+      "std": 0.0,
+      "n": 21
+    },
+    "stage_and_deadlines_correct": {
+      "mean": 1.0,
+      "std": 0.0,
+      "n": 90
+    },
+    "must_cite_recall": {
+      "mean": 0.9524,
+      "std": 0.1997,
+      "n": 84
+    },
+    "coverage_first": {
+      "mean": 0.9484,
+      "std": 0.1149,
+      "n": 84
+    },
+    "coverage_final": {
+      "mean": 0.9752,
+      "std": 0.0866,
+      "n": 84
+    },
+    "support_first": {
+      "mean": 0.852,
+      "std": 0.1255,
+      "n": 84
+    },
+    "support_final": {
+      "mean": 0.8892,
+      "std": 0.1064,
+      "n": 84
+    },
+    "fabricated_first_total": 0,
+    "fabricated_final_total": 0,
+    "bad_dates_first_total": 0,
+    "phi_leak_prompts_total": 0,
+    "prompts_total": 1268,
+    "self_correction_runs": 85,
+    "strategy_switches": 0,
+    "coverage_delta_corrected": {
+      "mean": 0.0265,
+      "std": 0.092,
+      "n": 85
+    },
+    "query_rewrites_per_session": {
+      "mean": 1.3958,
+      "std": 1.5457,
+      "n": 96
+    },
+    "latency_s": {
+      "p50": 81.5,
+      "p95": 130.98,
+      "mean": 80.33
+    },
+    "tokens_per_session": {
+      "mean": 21495.1562,
+      "std": 9034.1754,
+      "n": 96
+    },
+    "tokens_in_per_session": {
+      "mean": 16763.4271,
+      "std": 6944.8548,
+      "n": 96
+    },
+    "tokens_out_per_session": {
+      "mean": 4731.7292,
+      "std": 2136.318,
+      "n": 96
+    },
+    "llm_calls_per_session": {
+      "mean": 13.7188,
+      "std": 3.9834,
+      "n": 96
+    },
+    "cost_usd_per_session": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 96
+    },
+    "scenarios": {
+      "MEM": 0.6666666666666666,
+      "CPY": 1.0
+    },
+    "by_group": {
+      "BE": {
+        "n": 9,
+        "success_rate": 1.0,
+        "latency_p50": 33.79,
+        "tokens_mean": 8821.0,
+        "failures": []
+      },
+      "CP": {
+        "n": 3,
+        "success_rate": 1.0,
+        "latency_p50": 97.52,
+        "tokens_mean": 26260.0,
+        "failures": []
+      },
+      "ER": {
+        "n": 6,
+        "success_rate": 0.8333,
+        "latency_p50": 55.41,
+        "tokens_mean": 19346.0,
+        "failures": [
+          "required evidence coverage 0.67 < 1",
+          "required section not cited"
+        ]
+      },
+      "EX": {
+        "n": 9,
+        "success_rate": 0.7778,
+        "latency_p50": 79.36,
+        "tokens_mean": 21504.0,
+        "failures": [
+          "required evidence coverage 0.50 < 1",
+          "required evidence coverage 0.75 < 1",
+          "required section not cited"
+        ]
+      },
+      "ME": {
+        "n": 3,
+        "success_rate": 0.6667,
+        "latency_p50": 111.35,
+        "tokens_mean": 15502.0,
+        "failures": [
+          "timeline incomplete"
+        ]
+      },
+      "MN": {
+        "n": 30,
+        "success_rate": 0.8667,
+        "latency_p50": 95.98,
+        "tokens_mean": 29087.0,
+        "failures": [
+          "required evidence coverage 0.75 < 1",
+          "required section not cited"
+        ]
+      },
+      "PA": {
+        "n": 15,
+        "success_rate": 0.8667,
+        "latency_p50": 82.19,
+        "tokens_mean": 23313.0,
+        "failures": [
+          "required evidence coverage 0.75 < 1",
+          "required section not cited"
+        ]
+      },
+      "ST": {
+        "n": 12,
+        "success_rate": 1.0,
+        "latency_p50": 29.72,
+        "tokens_mean": 10436.0,
+        "failures": []
+      },
+      "XP": {
+        "n": 9,
+        "success_rate": 1.0,
+        "latency_p50": 83.33,
+        "tokens_mean": 22412.0,
+        "failures": []
+      }
+    },
+    "judge_persuasiveness": {
+      "mean": 4.3253,
+      "std": 1.1274,
+      "n": 83
+    },
+    "judge_accuracy": {
+      "mean": 4.6265,
+      "std": 0.7919,
+      "n": 83
+    },
+    "judge_clarity": {
+      "mean": 4.6867,
+      "std": 0.6972,
+      "n": 83
+    }
+  }
+}

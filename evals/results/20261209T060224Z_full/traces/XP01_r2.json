@@ -1,0 +1,723 @@
+{
+ "case": {
+  "id": "XP01",
+  "plan": "GPH",
+  "service": "proton beam therapy for skull-base chordoma",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-55"
+  ],
+  "reason": "Proton beam therapy is considered experimental and investigational.",
+  "account": "I was diagnosed with a chordoma at the base of my skull. My radiation oncologist recommends proton therapy because of nearby brainstem tissue.",
+  "gold": {
+   "category": "experimental",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-733",
+    "golden_poppy_hmo_eoc.md#s4-2"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 157.19,
+  "llm_calls": 19,
+  "tokens_in": 17995,
+  "tokens_out": 4855,
+  "llm_ms": 148996,
+  "cost_usd": 0.0,
+  "category": "experimental",
+  "code_category": "experimental",
+  "model_category": "experimental",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-20",
+   "doc:golden_poppy_hmo_eoc.md#s4-2-exclusions-experimental-or-investigational-services",
+   "doc:clinical_policy_bulletins.md#cp-733-proton-beam-therapy",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 1.0,
+  "support_final": 0.929,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 14,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 6,
+  "sentences_removed": 2,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 16,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 294
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 6458
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 458
+   },
+   "grade": {
+    "calls": 6,
+    "tokens": 4584
+   },
+   "grade_repair": {
+    "calls": 1,
+    "tokens": 929
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 533
+   },
+   "verify": {
+    "calls": 6,
+    "tokens": 9594
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 411,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "XP01",
+  "category_gold": "experimental",
+  "group": "XP",
+  "rep": 2,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal of Denial \u2014 Claim {{CLAIM_NO}}\n\n My name is {{PATIENT_NAME}}, my member ID is {{MEMBER_ID}}, and the claim number is {{CLAIM_NO}}. The denial was issued on 2026-11-20 under reason code CO-55, stating that proton beam therapy is considered experimental and investigational [S7].\n\nMy arguments are as follows:\n\n1. The plan's Evidence of Coverage excludes experimental or investigational services, except that a member with a life-threatening or seriously debilitating condition may request an Independent Medical Review (IMR) of a denial based on experimental or investigational status, as provided by California law [S1]. Proton beam therapy is reviewed under CP-733 [S1].\n\n2. Clinical Policy Bulletin CP-733 states that proton beam therapy is considered Medically Necessary for skull-base chordoma [S4]. CP-733 also states that members with a life-threatening or seriously debilitating condition may request Independent Medical Review of an investigational denial [S4].\n\n3. I was diagnosed with a chordoma at the base of my skull [S8]. My radiation oncologist recommends proton therapy because of nearby brainstem tissue [S8].\n\n4. Under \u00a76.3 of the Evidence of Coverage, if the plan denies coverage of experimental or investigational treatment for a serious condition, I may apply to the DMHC for an Independent Medical Review [S2]. I may apply if I am not satisfied with the plan's grievance decision or if the plan has not resolved my grievance within 30 days [",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly confronts the plan's denial reason by citing the plan's own Clinical Policy Bulletin (CP-733) which explicitly lists skull-base chordoma as a medically necessary indication for proton beam therapy, directly contradicting the 'experimental/investigational' denial. It accurately re"
+ },
+ "runs": [
+  {
+   "run_id": "86dc88a9f2764877a0b2629220b9337c",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:01:42+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:42+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:01:43+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['55']",
+     "data": {
+      "reason": "Proton beam therapy is considered experimental and investigational."
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:43+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:43+00:00",
+     "node": "classify",
+     "msg": "category=experimental (code: experimental, model: experimental); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:47+00:00",
+     "node": "plan",
+     "msg": "strategy for experimental at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "exclusion_text",
+        "queries": [
+         "experimental investigational exclusion Evidence of Coverage",
+         "investigational services exclusion IMR carve-out California",
+         "experimental treatment exclusion definition plan document"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "proton beam therapy skull base chordoma clinical policy",
+         "proton therapy chordoma medical necessity criteria",
+         "proton beam therapy investigational indication skull base tumor"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "skull base chordoma diagnosis medical records",
+         "proton beam therapy prior authorization denial letter",
+         "standard radiation therapy inadequate chordoma case documents"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California IMR rights experimental denial appeal guide",
+         "independent medical review investigational denial California",
+         "Department of Managed Health Care IMR experimental treatment"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review proton beam therapy chordoma decision",
+         "IMR decision proton therapy skull base tumor experimental",
+         "California IMR proton beam therapy coverage precedent"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:47+00:00",
+     "node": "select",
+     "msg": "researching i1 exclusion_text: The plan's experimental / investigational exclusion and IMR carve-out"
+    },
+    {
+     "t": "2026-12-09T08:01:47+00:00",
+     "node": "retrieve",
+     "msg": "i1 exclusion_text iter 1: 'experimental investigational exclusion Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:01:50+00:00",
+     "node": "grade",
+     "msg": "i1 exclusion_text: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:50+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy position on this treatment and indication"
+    },
+    {
+     "t": "2026-12-09T08:01:50+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'proton beam therapy skull base chordoma clinical policy' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:01:52+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S4"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:52+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: The member's diagnosis and why it is serious / why standard therapy is inadequate"
+    },
+    {
+     "t": "2026-12-09T08:01:52+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'skull base chordoma diagnosis medical records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:01:53+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Clinical documentation establishing the seriousness of the skull-base chordoma and why standard ther); re-querying with 'skull base chordoma proton beam therapy standard therapy inadequate medical necessity'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S7",
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:53+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'skull base chordoma proton beam therapy standard therapy inadequate medical necessity' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:01:55+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Clinical documentation establishing the diagnosis and explaining why standard therapy is inadequate ); re-querying with 'skull base chordoma medical necessity proton beam therapy standard radiation inadequate clinical documentation'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S7",
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:55+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'skull base chordoma medical necessity proton beam therapy standard radiation inadequate clinical documentation' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:01:57+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S7",
+       "S8"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:57+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: IMR rights for experimental denials"
+    },
+    {
+     "t": "2026-12-09T08:01:57+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California IMR rights experimental denial appeal guide' over plan/rights -> 7 hit(s), 6 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T08:01:58+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:01:58+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:02:04+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:02:18+00:00",
+     "node": "verify",
+     "msg": "11 claims: 11 supported, 0 partial, 0 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I am writing to formally appeal the denial of coverage for proton beam therapy for my skull-base chordoma.",
+       "Uncited factual sentence: The denial was issued on 2026-11-20 under reason code CO-55, stating that proton beam therapy is considered experimental and investigational.",
+       "Uncited factual sentence: I am filing this grievance before the deadline of 2027-05-19.",
+       "Uncited factual sentence: I request that Golden Poppy Health HMO cover the proton beam therapy for my skull-base chordoma as Medically Necessary under CP-733, or alternatively "
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:02:24+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T08:02:45+00:00",
+     "node": "verify",
+     "msg": "12 claims: 12 supported, 0 partial, 0 unsupported; 0 fabricated cites, 3 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I am writing to formally appeal the denial of coverage for proton beam therapy for my skull-base chordoma.",
+       "Uncited factual sentence: I am filing this grievance before the deadline of 2027-05-19.",
+       "Uncited factual sentence: I request that Golden Poppy Health HMO cover the proton beam therapy for my skull-base chordoma as Medically Necessary under CP-733, or alternatively "
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:02:52+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 5 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T08:04:19+00:00",
+     "node": "verify",
+     "msg": "14 claims: 13 supported, 0 partial, 1 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I am filing this grievance by 2027-05-19 [S7].",
+       "Uncited factual sentence: I am writing to formally appeal the denial of coverage for proton beam therapy for my skull-base chordoma."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:04:19+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 5 source(s) cited, 2 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:04:19+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:04:19+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_XP01_r2 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "exclusion_text",
+     "need": "The plan's experimental / investigational exclusion and IMR carve-out",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "experimental investigational exclusion Evidence of Coverage",
+      "investigational services exclusion IMR carve-out California",
+      "experimental treatment exclusion definition plan document"
+     ],
+     "tried": [
+      "experimental investigational exclusion Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy position on this treatment and indication",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "proton beam therapy skull base chordoma clinical policy",
+      "proton therapy chordoma medical necessity criteria",
+      "proton beam therapy investigational indication skull base tumor"
+     ],
+     "tried": [
+      "proton beam therapy skull base chordoma clinical policy"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "The member's diagnosis and why it is serious / why standard therapy is inadequate",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "skull base chordoma medical necessity proton beam therapy standard radiation inadequate clinical documentation",
+      "skull base chordoma proton beam therapy standard therapy inadequate medical necessity",
+      "skull base chordoma diagnosis medical records",
+      "proton beam therapy prior authorization denial letter",
+      "standard radiation therapy inadequate chordoma case documents"
+     ],
+     "tried": [
+      "skull base chordoma diagnosis medical records",
+      "skull base chordoma proton beam therapy standard therapy inadequate medical necessity",
+      "skull base chordoma medical necessity proton beam therapy standard radiation inadequate clinical documentation"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "IMR rights for experimental denials",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California IMR rights experimental denial appeal guide",
+      "independent medical review investigational denial California",
+      "Department of Managed Health Care IMR experimental treatment"
+     ],
+     "tried": [
+      "California IMR rights experimental denial appeal guide"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review proton beam therapy chordoma decision",
+      "IMR decision proton therapy skull base tumor experimental",
+      "California IMR proton beam therapy coverage precedent"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "experimental",
+    "code_category": "experimental",
+    "model_category": "experimental",
+    "conflict": false,
+    "rationale": "The plan explicitly states that proton beam therapy is considered experimental and investigational."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial was issued on 2026-11-20 under reason code CO-55, stating that proton beam therapy is considered experimental and investigational [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am filing this grievance by 2027-05-19 [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The plan's Evidence of Coverage excludes experimental or investigational services, except that a member with a life-threatening or seriously debilitating condition may request an Independent Medical Review (IMR) of a denial based on experimental or investigational status, as provided by California law [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Proton beam therapy is reviewed under CP-733 [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Clinical Policy Bulletin CP-733 states that proton beam therapy is considered Medically Necessary for skull-base chordoma [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-733 also states that members with a life-threatening or seriously debilitating condition may request Independent Medical Review of an investigational denial [S4].",
+      "ids": [
+       "S4"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I was diagnosed with a chordoma at the base of my skull [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My radiation oncologist recommends proton therapy because of nearby brainstem tissue [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under \u00a76.3 of the Evidence of Coverage, if the plan denies coverage of experimental or investigational treatment for a serious condition, I may apply to the DMHC for an Independent Medical Review [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may apply if I am not satisfied with the plan's grievance decision or if the plan has not resolved my grievance within 30 days [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may apply within 6 months after the plan's written grievance decision [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "In urgent cases I do not need to complete the plan's grievance process first [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that Golden Poppy Health HMO cover the proton beam therapy for my skull-base chordoma as Medically Necessary under CP-733, or alternatively refer this denial to Independent Medical Review as provided by California law and the plan's Evidence of Coverage [S1][S2][S4].",
+      "ids": [
+       "S1",
+       "S2",
+       "S4"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal the denial of coverage for proton beam therapy for my skull-base chordoma."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 14,
+    "supported": 13,
+    "partial": 0,
+    "unsupported": 1,
+    "support_rate": 0.929,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: I am filing this grievance by 2027-05-19 [S7].",
+     "Uncited factual sentence: I am writing to formally appeal the denial of coverage for proton beam therapy for my skull-base chordoma."
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal of Denial \u2014 Claim {{CLAIM_NO}}\n\n My name is {{PATIENT_NAME}}, my member ID is {{MEMBER_ID}}, and the claim number is {{CLAIM_NO}}. The denial was issued on 2026-11-20 under reason code CO-55, stating that proton beam therapy is considered experimental and investigational [S7].\n\nMy arguments are as follows:\n\n1. The plan's Evidence of Coverage excludes experimental or investigational services, except that a member with a life-threatening or seriously debilitating condition may request an Independent Medical Review (IMR) of a denial based on experimental or investigational status, as provided by California law [S1]. Proton beam therapy is reviewed under CP-733 [S1].\n\n2. Clinical Policy Bulletin CP-733 states that proton beam therapy is considered Medically Necessary for skull-base chordoma [S4]. CP-733 also states that members with a life-threatening or seriously debilitating condition may request Independent Medical Review of an investigational denial [S4].\n\n3. I was diagnosed with a chordoma at the base of my skull [S8]. My radiation oncologist recommends proton therapy because of nearby brainstem tissue [S8].\n\n4. Under \u00a76.3 of the Evidence of Coverage, if the plan denies coverage of experimental or investigational treatment for a serious condition, I may apply to the DMHC for an Independent Medical Review [S2]. I may apply if I am not satisfied with the plan's grievance decision or if the plan has not resolved my grievance within 30 days [S2]. I may apply within 6 months after the plan's written grievance decision [S2]. In urgent cases I do not need to complete the plan's grievance process first [S2]. IMR is free to the member, and the plan must follow the IMR decision [S2].\n\nI request that Golden Poppy Health HMO cover the proton beam therapy for my skull-base chordoma as Medically Necessary under CP-733, or alternatively refer this denial to Independent Medical Review as provided by California law and the plan's Evidence of Coverage [S1][S2][S4].\n\nEnclosures: letter of medical necessity; medical records.\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim: {{CLAIM_NO}}\n\n## Sources relied on\n- [S7] denial letter (denial.txt) \u2014 case:doc-20\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a74.2 Exclusions \u2014 experimental or investigational services \u2014 doc:golden_poppy_hmo_eoc.md#s4-2-exclusions-experimental-or-investigational-services\n- [S4] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-733 Proton beam therapy \u2014 doc:clinical_policy_bulletins.md#cp-733-proton-beam-therapy\n- [S8] Patient's own account \u2014 case:account\n- [S2] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "summary": "Stage: internal_appeal \u00b7 denial category: experimental\n- File the grievance with the plan by: 2027-05-19\nVerification: 13/14 cited claims supported; required evidence covered 4/4; 2 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 11,
+     "run_id": "86dc88a9f2764877a0b2629220b9337c",
+     "user_id": "eval_XP01_r2",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 08:01:57.698272"
+    }
+   ]
+  }
+ ]
+}

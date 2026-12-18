@@ -1,0 +1,775 @@
+{
+ "case": {
+  "id": "MN08",
+  "plan": "GPH",
+  "service": "dulaglutide (GLP-1 receptor agonist)",
+  "denial_date": "2026-11-20",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "Not medically necessary; metformin trial not documented.",
+  "account": "I cannot take metformin because my kidney function is too low; I have chronic kidney disease stage 3b and type 2 diabetes. My nephrologist recommended dulaglutide.",
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-19"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-310"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 114.8,
+  "llm_calls": 15,
+  "tokens_in": 27491,
+  "tokens_out": 7650,
+  "llm_ms": 114638,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-20",
+   "grievance_file_by": "2027-05-19",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-8",
+   "doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary",
+   "doc:clinical_policy_bulletins.md#cp-310-glp-1-receptor-agonists-for-type-2-diabetes",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 4,
+  "support_first": 0.947,
+  "support_final": 0.857,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 21,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 6,
+  "sentences_removed": 2,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 15,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 323
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 11663
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 466
+   },
+   "grade": {
+    "calls": 6,
+    "tokens": 5097
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 502
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 17090
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 653,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN08",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 1,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Dulaglutide, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Grievance: 2026-12-03\n\nI am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of dulaglutide (GLP-1 receptor agonist), claim {{CLAIM_NO}}, dated 2026-11-20 [S7]. The denial reason stated was \u201cNot medically necessary; metformin trial not documented\u201d [S7]. I request that the plan authorize dulaglutide and pay claim {{CLAIM_NO}}.\n\n1. The plan\u2019s definition of Medically Necessary is: \u201cA service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider\u201d [S1]. Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n2. The applicable clinical policy is CP-310, GLP-1 receptor agonists for type 2 diabetes [S5]. CP-310 covers dulaglutide for ad",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly addresses the plan's denial reason by citing the plan's own clinical policy (CP-310) which explicitly covers dulaglutide when metformin is contraindicated or not tolerated (criterion 2) and when the member has chronic kidney disease where a GLP-1 agonist is indicated independent "
+ },
+ "runs": [
+  {
+   "run_id": "478fef4691c0412b9949a27094817210",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:56:42+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:42+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:56:43+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "Not medically necessary; metformin trial not documented."
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:43+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:44+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-19"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:46+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "plan definition medically necessary services"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "dulaglutide clinical policy bulletin criteria",
+         "GLP-1 receptor agonist medical necessity criteria",
+         "dulaglutide prior authorization clinical criteria"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "patient case documents dulaglutide metformin trial",
+         "patient medical records diabetes treatment history",
+         "patient case documents GLP-1 prescription denial"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "California health plan appeal process guide",
+         "Independent Medical Review request deadline California"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review decision dulaglutide medical necessity",
+         "IMR decision GLP-1 receptor agonist denial overturned",
+         "Independent Medical Review metformin trial GLP-1"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:46+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T06:56:46+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:56:47+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2",
+       "S3"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:47+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T06:56:47+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'dulaglutide clinical policy bulletin criteria' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:56:49+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S5"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:49+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T06:56:49+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'patient case documents dulaglutide metformin trial' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:56:50+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Clinical documentation confirming CKD stage 3b, eGFR, diabetes diagnosis, and nephrologist recommend); re-querying with 'patient medical record chronic kidney disease stage 3b eGFR metformin contraindication dulaglutide nephrologist recommendation'",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": [
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:50+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'patient medical record chronic kidney disease stage 3b eGFR metformin contraindication dulaglutide nephrologist recommendation' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:56:53+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Objective medical documentation (e.g., eGFR results, nephrologist notes, prescription records) to co); re-querying with 'patient medical record eGFR chronic kidney disease stage 3b metformin contraindication nephrologist note dulaglutide'",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": [
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:53+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'patient medical record eGFR chronic kidney disease stage 3b metformin contraindication nephrologist note dulaglutide' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T06:56:54+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [
+       "S8"
+      ],
+      "partial": [
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:54+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:56:54+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T06:56:57+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S11",
+       "S12",
+       "S13",
+       "S14"
+      ],
+      "partial": [
+       "S9",
+       "S10",
+       "S15"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:56:57+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:57:06+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 13 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:57:33+00:00",
+     "node": "verify",
+     "msg": "19 claims: 17 supported, 2 partial, 0 unsupported; 0 fabricated cites, 4 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I understand my appeal rights under the Evidence of Coverage.",
+       "Uncited factual sentence: Letter of medical necessity from my treating clinician",
+       "Uncited factual sentence: I look forward to the plan\u2019s written resolution of this grievance.",
+       "Uncited factual sentence: Please contact me if any additional information is needed."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:57:39+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 13 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:58:04+00:00",
+     "node": "verify",
+     "msg": "19 claims: 17 supported, 2 partial, 0 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: Letter of medical necessity from my treating clinician"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:58:09+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 13 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:58:37+00:00",
+     "node": "verify",
+     "msg": "21 claims: 17 supported, 2 partial, 2 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: Letter of medical necessity from my treating clinician [S8]",
+       "Unsupported by cited source: Relevant medical records [S8]"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:58:37+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 2 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:58:37+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:58:37+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_MN08_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "plan definition medically necessary services"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "dulaglutide clinical policy bulletin criteria",
+      "GLP-1 receptor agonist medical necessity criteria",
+      "dulaglutide prior authorization clinical criteria"
+     ],
+     "tried": [
+      "dulaglutide clinical policy bulletin criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "patient medical record eGFR chronic kidney disease stage 3b metformin contraindication nephrologist note dulaglutide",
+      "patient medical record chronic kidney disease stage 3b eGFR metformin contraindication dulaglutide nephrologist recommendation",
+      "patient case documents dulaglutide metformin trial",
+      "patient medical records diabetes treatment history",
+      "patient case documents GLP-1 prescription denial"
+     ],
+     "tried": [
+      "patient case documents dulaglutide metformin trial",
+      "patient medical record chronic kidney disease stage 3b eGFR metformin contraindication dulaglutide nephrologist recommendation",
+      "patient medical record eGFR chronic kidney disease stage 3b metformin contraindication nephrologist note dulaglutide"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "California health plan appeal process guide",
+      "Independent Medical Review request deadline California"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review decision dulaglutide medical necessity",
+      "IMR decision GLP-1 receptor agonist denial overturned",
+      "Independent Medical Review metformin trial GLP-1"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan's stated reason is 'Not medically necessary; metformin trial not documented,' which directly indicates a failure to meet clinical criteria for medical necessity."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-20",
+    "grievance_file_by": "2027-05-19",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of dulaglutide (GLP-1 receptor agonist), claim {{CLAIM_NO}}, dated 2026-11-20 [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The denial reason stated was \u201cNot medically necessary; metformin trial not documented\u201d [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan\u2019s definition of Medically Necessary is: \u201cA service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider\u201d [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Plan clinical policy bulletins are guidelines and do not override this definition [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy is CP-310, GLP-1 receptor agonists for type 2 diabetes [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "CP-310 covers dulaglutide for adults with type 2 diabetes when (1) HbA1c is above the individualized target despite at least 3 months of metformin at a maximum tolerated dose, OR (2) metformin is contraindicated or not tolerated (documented), OR (3) the member has established atherosclerotic cardiovascular disease or chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Dulaglutide is not covered for weight loss alone under this bulletin [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am an adult with type 2 diabetes and chronic kidney disease stage 3b [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I cannot take metformin because my kidney function is too low [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My nephrologist recommended dulaglutide [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "These facts satisfy CP-310 criterion (2), because metformin is not tolerated due to my kidney function [S5][S8], and criterion (3), because I have chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S5][S8].",
+      "ids": [
+       "S5",
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Under the plan\u2019s own definition, dulaglutide is Medically Necessary because my physician, exercising prudent clinical judgment, recommends it to treat my type 2 diabetes and chronic kidney disease [S1][S8], it is in accordance with generally accepted standards of medical practice [S1][S5], it is clinically appropriate in type, frequency, extent, site and duration [S1], and it is not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1",
+       "S8",
+       "S5"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "I may file a grievance within 180 calendar days after the date of the denial notice [S11].",
+      "ids": [
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My grievance is filed on 2026-12-03, within that period [S7][S11].",
+      "ids": [
+       "S7",
+       "S11"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "If the plan upholds the denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review (IMR) [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I must apply within 6 months after the plan\u2019s written grievance decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Letter of medical necessity from my treating clinician [S8]",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Relevant medical records [S8]",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "unsupported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 21,
+    "supported": 17,
+    "partial": 2,
+    "unsupported": 2,
+    "support_rate": 0.857,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: Letter of medical necessity from my treating clinician [S8]",
+     "Unsupported by cited source: Relevant medical records [S8]"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Dulaglutide, Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization Number: {{CLAIM_NO}}\nDate of Denial Notice: 2026-11-20\nDate of This Grievance: 2026-12-03\n\nI am filing a formal grievance (appeal) of Golden Poppy Health HMO\u2019s denial of dulaglutide (GLP-1 receptor agonist), claim {{CLAIM_NO}}, dated 2026-11-20 [S7]. The denial reason stated was \u201cNot medically necessary; metformin trial not documented\u201d [S7]. I request that the plan authorize dulaglutide and pay claim {{CLAIM_NO}}.\n\n1. The plan\u2019s definition of Medically Necessary is: \u201cA service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider\u201d [S1]. Generally accepted standards include credible scientific evidence published in peer-reviewed literature, specialty society recommendations and the views of physicians practicing in the relevant clinical area [S1]. Plan clinical policy bulletins are guidelines and do not override this definition [S1].\n\n2. The applicable clinical policy is CP-310, GLP-1 receptor agonists for type 2 diabetes [S5]. CP-310 covers dulaglutide for adults with type 2 diabetes when (1) HbA1c is above the individualized target despite at least 3 months of metformin at a maximum tolerated dose, OR (2) metformin is contraindicated or not tolerated (documented), OR (3) the member has established atherosclerotic cardiovascular disease or chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S5]. Dulaglutide is not covered for weight loss alone under this bulletin [S5].\n\n3. I am an adult with type 2 diabetes and chronic kidney disease stage 3b [S8]. I cannot take metformin because my kidney function is too low [S8]. My nephrologist recommended dulaglutide [S8]. These facts satisfy CP-310 criterion (2), because metformin is not tolerated due to my kidney function [S5][S8], and criterion (3), because I have chronic kidney disease where a GLP-1 agonist is indicated independent of HbA1c [S5][S8]. Under the plan\u2019s own definition, dulaglutide is Medically Necessary because my physician, exercising prudent clinical judgment, recommends it to treat my type 2 diabetes and chronic kidney disease [S1][S8], it is in accordance with generally accepted standards of medical practice [S1][S5], it is clinically appropriate in type, frequency, extent, site and duration [S1], and it is not primarily for the convenience of the patient or provider [S1].\n\n4. I may file a grievance within 180 calendar days after the date of the denial notice [S11]. My grievance is filed on 2026-12-03, within that period [S7][S11]. If the plan upholds the denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review (IMR) [S12]. I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days [S12]. I must apply within 6 months after the plan\u2019s written grievance decision [S12]. IMR is free to the member, and the plan must follow the IMR decision [S12].\n\nRemedy requested: Authorize dulaglutide under claim {{CLAIM_NO}} and pay the claim in accordance with the plan\u2019s coverage obligations.\n\nEnclosures:\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S7] denial letter (denial.txt) \u2014 case:doc-8\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a71.4 Definition of Medically Necessary \u2014 doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary\n- [S5] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-310 GLP-1 receptor agonists for type 2 diabetes \u2014 doc:clinical_policy_bulletins.md#cp-310-glp-1-receptor-agonists-for-type-2-diabetes\n- [S8] Patient's own account \u2014 case:account\n- [S11] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S12] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-19\nVerification: 17/21 cited claims supported; required evidence covered 4/4; 2 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 5,
+     "run_id": "478fef4691c0412b9949a27094817210",
+     "user_id": "eval_MN08_r1",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 06:56:54.686780"
+    }
+   ]
+  }
+ ]
+}

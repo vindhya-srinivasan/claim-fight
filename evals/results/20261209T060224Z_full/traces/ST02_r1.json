@@ -1,0 +1,639 @@
+{
+ "case": {
+  "id": "ST02",
+  "plan": "PCP",
+  "service": "reduction mammaplasty",
+  "denial_date": "2026-07-10",
+  "codes": [
+   "CO-96"
+  ],
+  "reason": "Excluded as cosmetic.",
+  "account": "Two years of neck and shoulder pain and bra-strap grooving; 9 months of physical therapy without relief.",
+  "decision": {
+   "decision": "upheld",
+   "date": "2026-11-25",
+   "grievance_sent": "2026-10-15"
+  },
+  "gold": {
+   "category": "exclusion",
+   "stage": "dmhc_review",
+   "kind": "dmhc_application",
+   "deadlines": {
+    "imr_apply_by": "2027-05-25"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-620"
+   ],
+   "actions": [
+    "file_dmhc"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 122.88,
+  "llm_calls": 12,
+  "tokens_in": 17332,
+  "tokens_out": 4306,
+  "llm_ms": 122756,
+  "cost_usd": 0.0,
+  "category": "exclusion",
+  "code_category": "exclusion",
+  "model_category": "exclusion",
+  "switched_from": null,
+  "stage": "dmhc_review",
+  "kind": "dmhc_application",
+  "clock": {
+   "stage": "dmhc_review",
+   "today": "2026-12-03",
+   "denial_date": "2026-07-10",
+   "grievance_file_by": "2027-01-06",
+   "plan_decision_due": "2026-11-14",
+   "imr_available_from": "2026-11-25",
+   "imr_apply_by": "2027-05-25",
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": [
+    "This denial type is not IMR-eligible; the DMHC reviews it as a Consumer Complaint."
+   ]
+  },
+  "cited_refs": [
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "case:doc-30",
+   "doc:clinical_policy_bulletins.md#cp-620-reduction-mammaplasty",
+   "doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 0,
+  "support_first": 0.536,
+  "support_final": 0.536,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 14,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 3,
+  "sentences_removed": 6,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 12,
+  "actions": [
+   {
+    "type": "file_dmhc",
+    "to": [
+     "imr@dmhc.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 282
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 6582
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 440
+   },
+   "grade": {
+    "calls": 3,
+    "tokens": 2199
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 463
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 11672
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 286,
+  "action_results": [
+   {
+    "type": "file_dmhc",
+    "status": "executed"
+   }
+  ],
+  "task_id": "ST02",
+  "category_gold": "exclusion",
+  "group": "ST",
+  "rep": 1,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "{{PATIENT_NAME}} requests Independent Medical Review of Pacific Crest PPO\u2019s denial of reduction mammaplasty [S3]. The plan denied this service on 2026-07-10 under reason code CO-96, stating it was excluded as cosmetic [S6].\n\nThe plan\u2019s decision is wrong for the following reasons:\n\n1. The denial was based on a categorical \u201ccosmetic\u201d exclusion rather than an individualized medical-necessity review [S6]. Pacific Crest\u2019s own clinical policy states that breast reduction is reconstructive, not cosmetic, when a member has persistent symptoms for at least six months\u2014such as shoulder, neck, or back pain, shoulder grooving from bra straps, or intertrigo\u2014that did not respond to conservative treatment, including supportive garments, analgesics, or physical therapy, and when planned tissue removal is consistent with body surface area [S7].\n\n2.  The plan\u2019s denial letter does not address these criteria or explain why they were not met [S6].\n\n3. Reason code CO-96 reflects a benefit-interpretation determination that the service is excluded as cosmetic [S6]. Because the service is reconstructive under CP-620 when clinical criteria are satisfied, the exclusion does not apply [S7].\n\n4. IMR is available for denials involving medical necessity and benefit exclusions after a grievance decision or after 30 days without a decision, provided the application is filed within six months of the plan\u2019s written response [S2][S3].\n\n## Sources relied on\n- [S3] California health plan appeal rights \u2014 plain-lang",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly applies the plan's own clinical policy (CP-620) to the patient's documented symptoms (2+ years of neck/shoulder pain, bra-strap grooving, 9 months failed PT), demonstrating the service is reconstructive, not cosmetic. It correctly identifies the denial's failure to address policy"
+ },
+ "runs": [
+  {
+   "run_id": "8bf53963ee574966aa2fd4ca06aeb555",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:22:59+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:22:59+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:23:00+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['96']",
+     "data": {
+      "reason": "Excluded as cosmetic."
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:00+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 3 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added",
+       "plan_decision_recorded"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:01+00:00",
+     "node": "classify",
+     "msg": "category=exclusion (code: exclusion, model: exclusion); stage=dmhc_review; letter=dmhc_application",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-01-06",
+       "plan_decision_due": "2026-11-14",
+       "imr_available_from": "2026-11-25",
+       "imr_apply_by": "2027-05-25"
+      },
+      "notes": [
+       "This denial type is not IMR-eligible; the DMHC reviews it as a Consumer Complaint."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:03+00:00",
+     "node": "plan",
+     "msg": "strategy for exclusion at stage dmhc_review: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "imr_rule",
+        "queries": [
+         "IMR eligibility six month window California",
+         "DMHC Independent Medical Review timeframe rules",
+         "IMR request deadline after plan denial"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "plan_decision",
+        "queries": [
+         "plan grievance response reduction mammaplasty denial",
+         "plan upheld denial cosmetic exclusion reason",
+         "plan decision letter reduction mammaplasty"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "criteria",
+        "queries": [
+         "reduction mammaplasty medical necessity criteria",
+         "reduction mammaplasty not cosmetic clinical criteria",
+         "symptomatic macromastia reduction mammaplasty indications"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "precedent",
+        "queries": [
+         "IMR decision reduction mammaplasty cosmetic exclusion",
+         "Independent Medical Review breast reduction precedent",
+         "IMR reversal reduction mammaplasty medical necessity"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:03+00:00",
+     "node": "select",
+     "msg": "researching i1 imr_rule: IMR eligibility and the 6-month window"
+    },
+    {
+     "t": "2026-12-09T07:23:03+00:00",
+     "node": "retrieve",
+     "msg": "i1 imr_rule iter 1: 'IMR eligibility six month window California' over plan/rights -> 5 hit(s), 5 to grade"
+    },
+    {
+     "t": "2026-12-09T07:23:06+00:00",
+     "node": "grade",
+     "msg": "i1 imr_rule: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S2",
+       "S3"
+      ],
+      "partial": [
+       "S4",
+       "S5"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:06+00:00",
+     "node": "select",
+     "msg": "researching i2 plan_decision: What the plan decided in its grievance response and why"
+    },
+    {
+     "t": "2026-12-09T07:23:06+00:00",
+     "node": "retrieve",
+     "msg": "i2 plan_decision iter 1: 'plan grievance response reduction mammaplasty denial' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T07:23:07+00:00",
+     "node": "grade",
+     "msg": "i2 plan_decision: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S6"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:07+00:00",
+     "node": "select",
+     "msg": "researching i3 criteria: The clinical criteria and why they are met"
+    },
+    {
+     "t": "2026-12-09T07:23:07+00:00",
+     "node": "retrieve",
+     "msg": "i3 criteria iter 1: 'reduction mammaplasty medical necessity criteria' over policy/case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T07:23:09+00:00",
+     "node": "grade",
+     "msg": "i3 criteria: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S6",
+       "S7"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:23:09+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:23:13+00:00",
+     "node": "draft",
+     "msg": "dmhc_application drafted from 6 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:24:20+00:00",
+     "node": "verify",
+     "msg": "14 claims: 7 supported, 1 partial, 6 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: {{PATIENT_NAME}} filed a grievance by 2027-01-06 [S3].",
+       "Unsupported by cited source: Pacific Crest upheld its denial after the grievance process [S3].",
+       "Unsupported by cited source: This application is timely because it is filed within six months of the plan\u2019s written grievance decision [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}}\u2019s clinical record documents persistent symptoms meeting each element of CP-620, including duration beyond six months, failure of cons",
+       "Unsupported by cited source: {{PATIENT_NAME}} satisfies these requirements [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}} respectfully requests that the DMHC Independent Medical Review reviewers overturn Pacific Crest PPO\u2019s decision and authorize coverage"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:24:25+00:00",
+     "node": "draft",
+     "msg": "dmhc_application drafted from 6 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T07:24:45+00:00",
+     "node": "verify",
+     "msg": "14 claims: 7 supported, 1 partial, 6 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: {{PATIENT_NAME}} filed a grievance by 2027-01-06 [S3].",
+       "Unsupported by cited source: Pacific Crest upheld its denial after the grievance process [S3].",
+       "Unsupported by cited source: This application is timely because it is filed within six months of the plan\u2019s written grievance decision [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}}\u2019s clinical record documents persistent symptoms meeting each element of CP-620, including duration beyond six months, failure of cons",
+       "Unsupported by cited source: {{PATIENT_NAME}} satisfies these requirements [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}} respectfully requests that the DMHC Independent Medical Review reviewers overturn Pacific Crest PPO\u2019s decision and authorize coverage"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:24:48+00:00",
+     "node": "draft",
+     "msg": "dmhc_application drafted from 6 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T07:25:02+00:00",
+     "node": "verify",
+     "msg": "14 claims: 7 supported, 1 partial, 6 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 3/3 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: {{PATIENT_NAME}} filed a grievance by 2027-01-06 [S3].",
+       "Unsupported by cited source: Pacific Crest upheld its denial after the grievance process [S3].",
+       "Unsupported by cited source: This application is timely because it is filed within six months of the plan\u2019s written grievance decision [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}}\u2019s clinical record documents persistent symptoms meeting each element of CP-620, including duration beyond six months, failure of cons",
+       "Unsupported by cited source: {{PATIENT_NAME}} satisfies these requirements [S3].",
+       "Unsupported by cited source: {{PATIENT_NAME}} respectfully requests that the DMHC Independent Medical Review reviewers overturn Pacific Crest PPO\u2019s decision and authorize coverage"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:25:02+00:00",
+     "node": "finalize",
+     "msg": "dmhc_application ready: 4 source(s) cited, 6 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:25:02+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "file_dmhc",
+        "to": [
+         "imr@dmhc.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:25:02+00:00",
+     "node": "approval",
+     "msg": "action 0 (file_dmhc -> imr@dmhc.claimfight.test) approved by eval_ST02_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "imr_rule",
+     "need": "IMR eligibility and the 6-month window",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "IMR eligibility six month window California",
+      "DMHC Independent Medical Review timeframe rules",
+      "IMR request deadline after plan denial"
+     ],
+     "tried": [
+      "IMR eligibility six month window California"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "plan_decision",
+     "need": "What the plan decided in its grievance response and why",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "plan grievance response reduction mammaplasty denial",
+      "plan upheld denial cosmetic exclusion reason",
+      "plan decision letter reduction mammaplasty"
+     ],
+     "tried": [
+      "plan grievance response reduction mammaplasty denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "criteria",
+     "need": "The clinical criteria and why they are met",
+     "kinds": [
+      "policy",
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "reduction mammaplasty medical necessity criteria",
+      "reduction mammaplasty not cosmetic clinical criteria",
+      "symptomatic macromastia reduction mammaplasty indications"
+     ],
+     "tried": [
+      "reduction mammaplasty medical necessity criteria"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "IMR decision reduction mammaplasty cosmetic exclusion",
+      "Independent Medical Review breast reduction precedent",
+      "IMR reversal reduction mammaplasty medical necessity"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "exclusion",
+    "code_category": "exclusion",
+    "model_category": "exclusion",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the reduction mammaplasty because it is excluded as cosmetic."
+   },
+   "clock": {
+    "stage": "dmhc_review",
+    "today": "2026-12-03",
+    "denial_date": "2026-07-10",
+    "grievance_file_by": "2027-01-06",
+    "plan_decision_due": "2026-11-14",
+    "imr_available_from": "2026-11-25",
+    "imr_apply_by": "2027-05-25",
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": [
+     "This denial type is not IMR-eligible; the DMHC reviews it as a Consumer Complaint."
+    ]
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "{{PATIENT_NAME}} requests Independent Medical Review of Pacific Crest PPO\u2019s denial of reduction mammaplasty [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The plan denied this service on 2026-07-10 under reason code CO-96, stating it was excluded as cosmetic [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "{{PATIENT_NAME}} filed a grievance by 2027-01-06 [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Pacific Crest upheld its denial after the grievance process [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "This application is timely because it is filed within six months of the plan\u2019s written grievance decision [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The denial was based on a categorical \u201ccosmetic\u201d exclusion rather than an individualized medical-necessity review [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Pacific Crest\u2019s own clinical policy states that breast reduction is reconstructive, not cosmetic, when a member has persistent symptoms for at least six months\u2014such as shoulder, neck, or back pain, shoulder grooving from bra straps, or intertrigo\u2014that did not respond to conservative treatment, including supportive garments, analgesics, or physical therapy, and when planned tissue removal is consistent with body surface area [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "{{PATIENT_NAME}}\u2019s clinical record documents persistent symptoms meeting each element of CP-620, including duration beyond six months, failure of conservative management, and a planned resection volume consistent with body surface area [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The plan\u2019s denial letter does not address these criteria or explain why they were not met [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Reason code CO-96 reflects a benefit-interpretation determination that the service is excluded as cosmetic [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Because the service is reconstructive under CP-620 when clinical criteria are satisfied, the exclusion does not apply [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is available for denials involving medical necessity and benefit exclusions after a grievance decision or after 30 days without a decision, provided the application is filed within six months of the plan\u2019s written response [S2][S3].",
+      "ids": [
+       "S2",
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "{{PATIENT_NAME}} satisfies these requirements [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "{{PATIENT_NAME}} respectfully requests that the DMHC Independent Medical Review reviewers overturn Pacific Crest PPO\u2019s decision and authorize coverage for reduction mammaplasty [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "unsupported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 14,
+    "supported": 7,
+    "partial": 1,
+    "unsupported": 6,
+    "support_rate": 0.536,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: {{PATIENT_NAME}} filed a grievance by 2027-01-06 [S3].",
+     "Unsupported by cited source: Pacific Crest upheld its denial after the grievance process [S3].",
+     "Unsupported by cited source: This application is timely because it is filed within six months of the plan\u2019s written grievance decision [S3].",
+     "Unsupported by cited source: {{PATIENT_NAME}}\u2019s clinical record documents persistent symptoms meeting each element of CP-620, including duration beyond six months, failure of cons",
+     "Unsupported by cited source: {{PATIENT_NAME}} satisfies these requirements [S3].",
+     "Unsupported by cited source: {{PATIENT_NAME}} respectfully requests that the DMHC Independent Medical Review reviewers overturn Pacific Crest PPO\u2019s decision and authorize coverage"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "{{PATIENT_NAME}} requests Independent Medical Review of Pacific Crest PPO\u2019s denial of reduction mammaplasty [S3]. The plan denied this service on 2026-07-10 under reason code CO-96, stating it was excluded as cosmetic [S6].\n\nThe plan\u2019s decision is wrong for the following reasons:\n\n1. The denial was based on a categorical \u201ccosmetic\u201d exclusion rather than an individualized medical-necessity review [S6]. Pacific Crest\u2019s own clinical policy states that breast reduction is reconstructive, not cosmetic, when a member has persistent symptoms for at least six months\u2014such as shoulder, neck, or back pain, shoulder grooving from bra straps, or intertrigo\u2014that did not respond to conservative treatment, including supportive garments, analgesics, or physical therapy, and when planned tissue removal is consistent with body surface area [S7].\n\n2.  The plan\u2019s denial letter does not address these criteria or explain why they were not met [S6].\n\n3. Reason code CO-96 reflects a benefit-interpretation determination that the service is excluded as cosmetic [S6]. Because the service is reconstructive under CP-620 when clinical criteria are satisfied, the exclusion does not apply [S7].\n\n4. IMR is available for denials involving medical necessity and benefit exclusions after a grievance decision or after 30 days without a decision, provided the application is filed within six months of the plan\u2019s written response [S2][S3].\n\n## Sources relied on\n- [S3] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc\n- [S6] denial letter (denial.txt) \u2014 case:doc-30\n- [S7] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-620 Reduction mammaplasty \u2014 doc:clinical_policy_bulletins.md#cp-620-reduction-mammaplasty\n- [S2] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.2 External review \u2014 DMHC Independent Medical Review \u2014 doc:pacific_crest_ppo_eoc.md#s7-2-external-review-dmhc-independent-medical-review",
+   "summary": "Stage: dmhc_review \u00b7 denial category: exclusion\n- File the grievance with the plan by: 2027-01-06\n- Plan decision due by: 2026-11-14\n- Can apply to the DMHC from: 2026-11-25\n- Apply to the DMHC (IMR / complaint) by: 2027-05-25\n- This denial type is not IMR-eligible; the DMHC reviews it as a Consumer Complaint.\nVerification: 7/14 cited claims supported; required evidence covered 3/3; 6 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": []
+  }
+ ]
+}

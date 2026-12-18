@@ -1,0 +1,674 @@
+{
+ "case": {
+  "id": "PA04",
+  "plan": "GPH",
+  "service": "continuous glucose monitor supplies",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-197"
+  ],
+  "reason": "Durable medical equipment over $500 requires prior authorization, which was not received.",
+  "account": "My plan endocrinologist sent the CGM order to the plan's contracted supplier. I take insulin three times a day.",
+  "gold": {
+   "category": "prior_authorization",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "golden_poppy_hmo_eoc.md#s3-2"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 110.8,
+  "llm_calls": 15,
+  "tokens_in": 20856,
+  "tokens_out": 5545,
+  "llm_ms": 110641,
+  "cost_usd": 0.0,
+  "category": "prior_authorization",
+  "code_category": "prior_authorization",
+  "model_category": "prior_authorization",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "case:doc-15",
+   "doc:golden_poppy_hmo_eoc.md#s2-7-durable-medical-equipment-and-diabetes-supplies",
+   "doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization",
+   "doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception",
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 2,
+  "support_first": 0.85,
+  "support_final": 0.682,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 11,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 2,
+  "retrieval_calls": 6,
+  "sentences_removed": 3,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 15,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 308
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 9716
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 468
+   },
+   "grade": {
+    "calls": 6,
+    "tokens": 4438
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 462
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 11009
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 358,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "PA04",
+  "category_gold": "prior_authorization",
+  "group": "PA",
+  "rep": 1,
+  "success": false,
+  "failure_reasons": [
+   "required section not cited: golden_poppy_hmo_eoc.md#s3-2"
+  ],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Claim {{CLAIM_NO}} for Continuous Glucose Monitor Supplies\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-11-02\nDate of this grievance: 2026-12-03\n\nI am filing a formal grievance and appeal of the denial of claim {{CLAIM_NO}} for continuous glucose monitor supplies. The denial notice dated 2026-11-02 states the claim was denied under reason code CO-197 because prior authorization was not received [S6].\n\nMy arguments are as follows:\n\n1. Continuous glucose monitors and supplies are covered under the diabetes benefit and are reviewed against CP-205 [S1]. DME items over $500 require prior authorization [S1].\n\n2. The plan\u2019s Evidence of Coverage states that \u201cYour plan physician or medical group is responsible for requesting prior authorization\u201d [S2].\n\n3. Under \u00a73.3, urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours [S3].\n\n4. Section 6.1 permits a member to file a grievance about any denial of service or payment and to include letters from a doctor and medical records [S8]. This grievance is filed within 180 calendar days of the denial notice dated 2026-11-02 [S6][S8].\n\n5. If the plan upholds this denial, I may apply to the Department of Managed Health Care for an Independent Medical Review, including for denial of payment for urgent care [S5].\n\n\nEnclosures:\n- Letter of medical n",
+  "must_cite_recall": 0.0,
+  "judge_persuasiveness": 2,
+  "judge_accuracy": 3,
+  "judge_clarity": 3,
+  "judge_rationale": "The letter correctly identifies the plan's prior authorization requirement and the physician's responsibility to request it, but fails to develop the core argument: that the plan endocrinologist (a plan physician) sent the order to the contracted supplier, which should satisfy the prior authorizatio"
+ },
+ "runs": [
+  {
+   "run_id": "1f255b9d18a14df7a251f5d2392efdee",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T07:06:26+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:26+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T07:06:27+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['197']",
+     "data": {
+      "reason": "Durable medical equipment over $500 requires prior authorization, which was not received."
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:27+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:27+00:00",
+     "node": "classify",
+     "msg": "category=prior_authorization (code: prior_authorization, model: prior_authorization); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:29+00:00",
+     "node": "plan",
+     "msg": "strategy for prior_authorization at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "pa_rule",
+        "queries": [
+         "prior authorization durable medical equipment over $500",
+         "provider responsibility obtain prior authorization",
+         "continuous glucose monitor supplies prior authorization requirement"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "exception",
+        "queries": [
+         "emergency urgent exception prior authorization requirement",
+         "member hold harmless missing prior authorization",
+         "retroactive authorization emergency DME supplies"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "continuous glucose monitor supplies date of service",
+         "provider submitted prior authorization request",
+         "emergency urgent need glucose monitor supplies"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights timelines prior authorization denial",
+         "independent medical review request deadline California",
+         "appeal process durable medical equipment denial California"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:29+00:00",
+     "node": "select",
+     "msg": "researching i1 pa_rule: Which services need prior authorization and who must obtain it"
+    },
+    {
+     "t": "2026-12-09T07:06:29+00:00",
+     "node": "retrieve",
+     "msg": "i1 pa_rule iter 1: 'prior authorization durable medical equipment over $500' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:06:30+00:00",
+     "node": "grade",
+     "msg": "i1 pa_rule: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1",
+       "S2"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:30+00:00",
+     "node": "select",
+     "msg": "researching i2 exception: Emergency / urgent exception or member hold-harmless rule"
+    },
+    {
+     "t": "2026-12-09T07:06:30+00:00",
+     "node": "retrieve",
+     "msg": "i2 exception iter 1: 'emergency urgent exception prior authorization requirement' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T07:06:32+00:00",
+     "node": "grade",
+     "msg": "i2 exception: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S3"
+      ],
+      "partial": [
+       "S4",
+       "S5"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:32+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Facts about how and where the service was provided"
+    },
+    {
+     "t": "2026-12-09T07:06:32+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'continuous glucose monitor supplies date of service' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T07:06:33+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Details about the manner and location of service provision (e.g., home use, provider setting, dispen); re-querying with 'continuous glucose monitor supplies place of service how provided'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:33+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 2: 'continuous glucose monitor supplies place of service how provided' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T07:06:33+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: insufficient (Details on how and where the continuous glucose monitor supplies were provided (e.g., date of servic); re-querying with 'continuous glucose monitor supplies place of service date of service how provided'",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:33+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 3: 'continuous glucose monitor supplies place of service date of service how provided' over case -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T07:06:34+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S6"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:34+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T07:06:34+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights timelines prior authorization denial' over plan/rights -> 7 hit(s), 6 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T07:06:38+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (2 primary source(s))",
+     "data": {
+      "relevant": [
+       "S8",
+       "S11"
+      ],
+      "partial": [
+       "S7",
+       "S10",
+       "S12"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:06:38+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T07:06:50+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T07:07:26+00:00",
+     "node": "verify",
+     "msg": "20 claims: 16 supported, 2 partial, 2 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I am requesting retroactive authorization for the services at issue [S3].",
+       "Unsupported by cited source: I am requesting retroactive authorization for the services at issue [S3].",
+       "Uncited factual sentence: I am requesting that the plan reprocess claim {{CLAIM_NO}}, approve payment for the continuous glucose monitor supplies, and confirm in writing that I",
+       "Uncited factual sentence: I am requesting that the plan reprocess claim {{CLAIM_NO}}, approve payment for the continuous glucose monitor supplies, and confirm in writing that I"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:07:29+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T07:08:02+00:00",
+     "node": "verify",
+     "msg": "11 claims: 8 supported, 1 partial, 2 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: I request that Golden Poppy Health HMO reprocess and pay claim {{CLAIM_NO}} and hold me harmless for any cost [S12].",
+       "Unsupported by cited source: I request that the plan reprocess claim {{CLAIM_NO}}, approve payment for the continuous glucose monitor supplies, and confirm in writing that I hold "
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:08:06+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T07:08:17+00:00",
+     "node": "verify",
+     "msg": "11 claims: 7 supported, 1 partial, 3 unsupported; 0 fabricated cites, 0 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: My in-network provider failed to obtain the required authorization [S12].",
+       "Unsupported by cited source: I request that Golden Poppy Health HMO reprocess claim {{CLAIM_NO}} and pay for the continuous glucose monitor supplies [S12].",
+       "Unsupported by cited source: I further request that the plan confirm in writing that I hold no financial responsibility for this claim because my in-network provider failed to obt"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:08:17+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 6 source(s) cited, 3 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T07:08:17+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T07:08:17+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_PA04_r1 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "pa_rule",
+     "need": "Which services need prior authorization and who must obtain it",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "prior authorization durable medical equipment over $500",
+      "provider responsibility obtain prior authorization",
+      "continuous glucose monitor supplies prior authorization requirement"
+     ],
+     "tried": [
+      "prior authorization durable medical equipment over $500"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "exception",
+     "need": "Emergency / urgent exception or member hold-harmless rule",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "emergency urgent exception prior authorization requirement",
+      "member hold harmless missing prior authorization",
+      "retroactive authorization emergency DME supplies"
+     ],
+     "tried": [
+      "emergency urgent exception prior authorization requirement"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Facts about how and where the service was provided",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "continuous glucose monitor supplies place of service date of service how provided",
+      "continuous glucose monitor supplies place of service how provided",
+      "continuous glucose monitor supplies date of service",
+      "provider submitted prior authorization request",
+      "emergency urgent need glucose monitor supplies"
+     ],
+     "tried": [
+      "continuous glucose monitor supplies date of service",
+      "continuous glucose monitor supplies place of service how provided",
+      "continuous glucose monitor supplies place of service date of service how provided"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 3
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights timelines prior authorization denial",
+      "independent medical review request deadline California",
+      "appeal process durable medical equipment denial California"
+     ],
+     "tried": [
+      "California appeal rights timelines prior authorization denial"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "prior_authorization",
+    "code_category": "prior_authorization",
+    "model_category": "prior_authorization",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the claim because prior authorization was required for durable medical equipment over $500 and was not received."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial notice dated 2026-11-02 states the claim was denied under reason code CO-197 because prior authorization was not received [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Continuous glucose monitors and supplies are covered under the diabetes benefit and are reviewed against CP-205 [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "DME items over $500 require prior authorization [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan\u2019s Evidence of Coverage states that \u201cYour plan physician or medical group is responsible for requesting prior authorization\u201d [S2].",
+      "ids": [
+       "S2"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My in-network provider failed to obtain the required authorization [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "Under \u00a73.3, urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours [S3].",
+      "ids": [
+       "S3"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Section 6.1 permits a member to file a grievance about any denial of service or payment and to include letters from a doctor and medical records [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "This grievance is filed within 180 calendar days of the denial notice dated 2026-11-02 [S6][S8].",
+      "ids": [
+       "S6",
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "If the plan upholds this denial, I may apply to the Department of Managed Health Care for an Independent Medical Review, including for denial of payment for urgent care [S5].",
+      "ids": [
+       "S5"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that Golden Poppy Health HMO reprocess claim {{CLAIM_NO}} and pay for the continuous glucose monitor supplies [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "I further request that the plan confirm in writing that I hold no financial responsibility for this claim because my in-network provider failed to obtain the required prior authorization [S12].",
+      "ids": [
+       "S12"
+      ],
+      "verdict": "unsupported"
+     }
+    ],
+    "uncited": [],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 11,
+    "supported": 7,
+    "partial": 1,
+    "unsupported": 3,
+    "support_rate": 0.682,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Unsupported by cited source: My in-network provider failed to obtain the required authorization [S12].",
+     "Unsupported by cited source: I request that Golden Poppy Health HMO reprocess claim {{CLAIM_NO}} and pay for the continuous glucose monitor supplies [S12].",
+     "Unsupported by cited source: I further request that the plan confirm in writing that I hold no financial responsibility for this claim because my in-network provider failed to obt"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Claim {{CLAIM_NO}} for Continuous Glucose Monitor Supplies\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim/Authorization: {{CLAIM_NO}}\nDate of denial notice: 2026-11-02\nDate of this grievance: 2026-12-03\n\nI am filing a formal grievance and appeal of the denial of claim {{CLAIM_NO}} for continuous glucose monitor supplies. The denial notice dated 2026-11-02 states the claim was denied under reason code CO-197 because prior authorization was not received [S6].\n\nMy arguments are as follows:\n\n1. Continuous glucose monitors and supplies are covered under the diabetes benefit and are reviewed against CP-205 [S1]. DME items over $500 require prior authorization [S1].\n\n2. The plan\u2019s Evidence of Coverage states that \u201cYour plan physician or medical group is responsible for requesting prior authorization\u201d [S2].\n\n3. Under \u00a73.3, urgent services provided when prior authorization could not reasonably be obtained may be authorized retroactively if requested within 48 hours [S3].\n\n4. Section 6.1 permits a member to file a grievance about any denial of service or payment and to include letters from a doctor and medical records [S8]. This grievance is filed within 180 calendar days of the denial notice dated 2026-11-02 [S6][S8].\n\n5. If the plan upholds this denial, I may apply to the Department of Managed Health Care for an Independent Medical Review, including for denial of payment for urgent care [S5].\n\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\n\n## Sources relied on\n- [S6] denial letter (denial.txt) \u2014 case:doc-15\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.7 Durable medical equipment and diabetes supplies \u2014 doc:golden_poppy_hmo_eoc.md#s2-7-durable-medical-equipment-and-diabetes-supplies\n- [S2] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.1 Services that require prior authorization \u2014 doc:golden_poppy_hmo_eoc.md#s3-1-services-that-require-prior-authorization\n- [S3] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a73.3 Emergency and urgent care exception \u2014 doc:golden_poppy_hmo_eoc.md#s3-3-emergency-and-urgent-care-exception\n- [S8] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S5] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "summary": "Stage: internal_appeal \u00b7 denial category: prior_authorization\n- File the grievance with the plan by: 2027-05-01\nVerification: 7/11 cited claims supported; required evidence covered 4/4; 3 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 9,
+     "run_id": "1f255b9d18a14df7a251f5d2392efdee",
+     "user_id": "eval_PA04_r1",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 07:06:34.786918"
+    }
+   ]
+  }
+ ]
+}

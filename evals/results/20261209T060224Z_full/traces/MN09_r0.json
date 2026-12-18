@@ -1,0 +1,741 @@
+{
+ "case": {
+  "id": "MN09",
+  "plan": "GPH",
+  "service": "physical therapy visits 13 to 24 for chronic neck pain",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-50"
+  ],
+  "reason": "Continued therapy not medically necessary; no objective improvement documented.",
+  "account": "My neck pain scores went from 8 to 4 and my range of motion improved 30 percent over the first 12 visits, according to my therapist's notes.",
+  "docs": [
+   {
+    "kind": "clinical_note",
+    "text": "PT progress note: cervical rotation improved from 40 to 55 degrees; NDI score 42% to 26%. Goals: return to full-time desk work. Skilled manual therapy still required."
+   }
+  ],
+  "gold": {
+   "category": "medical_necessity",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "clinical_policy_bulletins.md#cp-518",
+    "golden_poppy_hmo_eoc.md#s2-5"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 92.64,
+  "llm_calls": 14,
+  "tokens_in": 24880,
+  "tokens_out": 6188,
+  "llm_ms": 92489,
+  "cost_usd": 0.0,
+  "category": "medical_necessity",
+  "code_category": "medical_necessity",
+  "model_category": "medical_necessity",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": true,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+   "doc:golden_poppy_hmo_eoc.md#s2-5-rehabilitation-services",
+   "doc:clinical_policy_bulletins.md#cp-518-continued-outpatient-physical-therapy",
+   "doc:california_appeal_rights.md#what-to-include-in-an-appeal",
+   "doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary",
+   "case:doc-10",
+   "case:account",
+   "doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr",
+   "doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 1,
+  "support_first": 0.775,
+  "support_final": 0.944,
+  "coverage_first": 1.0,
+  "coverage_final": 1.0,
+  "n_claims_final": 18,
+  "revisions": 2,
+  "strategy_switches": 0,
+  "query_rewrites": 1,
+  "retrieval_calls": 5,
+  "sentences_removed": 1,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 14,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "appeals@goldenpoppy.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 329
+   },
+   "draft": {
+    "calls": 3,
+    "tokens": 10064
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 472
+   },
+   "grade": {
+    "calls": 5,
+    "tokens": 4750
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 506
+   },
+   "verify": {
+    "calls": 3,
+    "tokens": 14947
+   }
+  },
+  "guard_events": 1,
+  "letter_words": 658,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "MN09",
+  "category_gold": "medical_necessity",
+  "group": "MN",
+  "rep": 0,
+  "success": true,
+  "failure_reasons": [],
+  "letter_excerpt": "Subject: Formal Grievance (Appeal) \u2014 Denial of Physical Therapy Visits 13\u201324, Claim {{CLAIM_NO}}\n\n My name is {{PATIENT_NAME}}, member ID {{MEMBER_ID}}. I am filing this grievance within 180 calendar days after the date of the denial notice [S13].\n\nThe decision being appealed is the plan\u2019s denial of continued outpatient physical therapy visits 13 to 24 on the basis of medical necessity [S2][S7].\n\nI request that the plan reverse this denial and authorize physical therapy visits 13 through 24, or pay the claim for those services [S17].\n\nMy appeal is based on the following arguments:\n\n1. The plan\u2019s own definition of Medically Necessary is met [S1]. Under Section 1.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. My treating clinician has determined that continued skilled physical therapy is necessary to treat my chronic neck pain and restore function [S9].\n\n2. The applicable clinical policy criteria are CP-518 for continued outpatient physical therapy [S7]. Under CP-518, additional physical therapy visits are Medically Necessary when (1) there are documented",
+  "must_cite_recall": 1.0,
+  "judge_persuasiveness": 5,
+  "judge_accuracy": 5,
+  "judge_clarity": 5,
+  "judge_rationale": "The letter directly confronts the plan's denial reason by citing the plan's own definition of medical necessity (EOC \u00a71.4) and the specific clinical policy (CP-518) governing continued therapy. It maps the patient's documented improvements (cervical rotation, NDI, pain scores, ROM) to each CP-518 cr"
+ },
+ "runs": [
+  {
+   "run_id": "180f54df420240b1b81283486da7bb37",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T06:16:50+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:50+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T06:16:51+00:00",
+     "node": "intake",
+     "msg": "3 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['50']",
+     "data": {
+      "reason": "Continued therapy not medically necessary; no objective improvement documented."
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:51+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 3 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:52+00:00",
+     "node": "classify",
+     "msg": "category=medical_necessity (code: medical_necessity, model: medical_necessity); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:54+00:00",
+     "node": "plan",
+     "msg": "strategy for medical_necessity at stage internal_appeal: 5 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "definition",
+        "queries": [
+         "Medically Necessary definition Evidence of Coverage",
+         "medical necessity definition plan document"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "physical therapy clinical policy bulletin chronic neck pain",
+         "PT medical necessity criteria neck pain visits",
+         "rehabilitative therapy clinical criteria Evidence of Coverage"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "chronic neck pain physical therapy progress notes",
+         "objective improvement physical therapy visits 13 24",
+         "patient case documents neck pain therapy records"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights Independent Medical Review timeline",
+         "external review appeal process California health insurance",
+         "appeal rights guide medical necessity denial California"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i5",
+        "key": "precedent",
+        "queries": [
+         "Independent Medical Review physical therapy neck pain decision",
+         "IMR decision continued physical therapy medical necessity",
+         "Independent Medical Review rehabilitative services chronic pain precedent"
+        ],
+        "status": "skipped"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:54+00:00",
+     "node": "select",
+     "msg": "researching i1 definition: The plan's own definition of Medically Necessary"
+    },
+    {
+     "t": "2026-12-09T06:16:54+00:00",
+     "node": "retrieve",
+     "msg": "i1 definition iter 1: 'Medically Necessary definition Evidence of Coverage' over plan -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:16:56+00:00",
+     "node": "grade",
+     "msg": "i1 definition: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": [
+       "S2"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:56+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: The clinical policy criteria that apply to this service"
+    },
+    {
+     "t": "2026-12-09T06:16:56+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'physical therapy clinical policy bulletin chronic neck pain' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:16:58+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: insufficient (No source provides the clinical policy criteria for physical therapy visits 13 to 24 for chronic nec); re-querying with 'physical therapy medical necessity criteria chronic neck pain visits 13 24'",
+     "data": {
+      "relevant": [],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:58+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 2: 'physical therapy medical necessity criteria chronic neck pain visits 13 24' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:16:59+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S7"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T06:16:59+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts showing each criterion is met"
+    },
+    {
+     "t": "2026-12-09T06:16:59+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'chronic neck pain physical therapy progress notes' over case -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T06:17:01+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S9"
+      ],
+      "partial": [
+       "S10"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:17:01+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal and Independent Medical Review rights and timelines"
+    },
+    {
+     "t": "2026-12-09T06:17:01+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights Independent Medical Review timeline' over plan/rights -> 7 hit(s), 7 to grade, 1 sanitised"
+    },
+    {
+     "t": "2026-12-09T06:17:05+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S13",
+       "S14",
+       "S15",
+       "S16"
+      ],
+      "partial": [
+       "S11",
+       "S17"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:17:05+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T06:17:14+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s)"
+    },
+    {
+     "t": "2026-12-09T06:17:33+00:00",
+     "node": "verify",
+     "msg": "20 claims: 14 supported, 3 partial, 3 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The denial was issued on 2026-11-02 [S13].",
+       "Unsupported by cited source: The decision being appealed is the plan\u2019s denial of continued outpatient physical therapy visits 13 to 24 on the basis of medical necessity [S13].",
+       "Unsupported by cited source: I request a written decision resolving this grievance [S14].",
+       "Uncited factual sentence: I am writing to file a formal grievance (appeal) regarding the denial of physical therapy visits 13 through 24 for chronic neck pain under claim {{CLA"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:17:40+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:17:57+00:00",
+     "node": "verify",
+     "msg": "17 claims: 17 supported, 0 partial, 0 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 4/4 -> redraft",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I am writing to file a formal grievance (appeal) regarding the denial of physical therapy visits 13 through 24 for chronic neck pain under claim {{CLA",
+       "Uncited factual sentence: The decision being appealed is the plan\u2019s denial of continued outpatient physical therapy visits 13 to 24 on the basis of medical necessity."
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:18:04+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 11 source(s) (revision)"
+    },
+    {
+     "t": "2026-12-09T06:18:23+00:00",
+     "node": "verify",
+     "msg": "18 claims: 16 supported, 2 partial, 0 unsupported; 0 fabricated cites, 1 uncited, 0 unverified dates; coverage 4/4 -> finalize",
+     "data": {
+      "issues": [
+       "Uncited factual sentence: I am writing to file a formal grievance (appeal) regarding the denial of physical therapy visits 13 through 24 for chronic neck pain under claim {{CLA"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:18:23+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 9 source(s) cited, 1 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T06:18:23+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "appeals@goldenpoppy.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T06:18:23+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> appeals@goldenpoppy.claimfight.test) approved by eval_MN09_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "definition",
+     "need": "The plan's own definition of Medically Necessary",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "Medically Necessary definition Evidence of Coverage",
+      "medical necessity definition plan document"
+     ],
+     "tried": [
+      "Medically Necessary definition Evidence of Coverage"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "The clinical policy criteria that apply to this service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "physical therapy medical necessity criteria chronic neck pain visits 13 24",
+      "physical therapy clinical policy bulletin chronic neck pain",
+      "PT medical necessity criteria neck pain visits",
+      "rehabilitative therapy clinical criteria Evidence of Coverage"
+     ],
+     "tried": [
+      "physical therapy clinical policy bulletin chronic neck pain",
+      "physical therapy medical necessity criteria chronic neck pain visits 13 24"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 2
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts showing each criterion is met",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "chronic neck pain physical therapy progress notes",
+      "objective improvement physical therapy visits 13 24",
+      "patient case documents neck pain therapy records"
+     ],
+     "tried": [
+      "chronic neck pain physical therapy progress notes"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal and Independent Medical Review rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights Independent Medical Review timeline",
+      "external review appeal process California health insurance",
+      "appeal rights guide medical necessity denial California"
+     ],
+     "tried": [
+      "California appeal rights Independent Medical Review timeline"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i5",
+     "key": "precedent",
+     "need": "Independent Medical Review decisions for similar treatment",
+     "kinds": [
+      "imr"
+     ],
+     "required": false,
+     "queries": [
+      "Independent Medical Review physical therapy neck pain decision",
+      "IMR decision continued physical therapy medical necessity",
+      "Independent Medical Review rehabilitative services chronic pain precedent"
+     ],
+     "tried": [],
+     "status": "skipped",
+     "origin": "initial",
+     "iters": 0
+    }
+   ],
+   "classification": {
+    "category": "medical_necessity",
+    "code_category": "medical_necessity",
+    "model_category": "medical_necessity",
+    "conflict": false,
+    "rationale": "The plan denied continued physical therapy because it was not medically necessary and lacked documented objective improvement, which directly aligns with the medical_necessity category."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": true,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "I am filing this grievance within 180 calendar days after the date of the denial notice [S13].",
+      "ids": [
+       "S13"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The decision being appealed is the plan\u2019s denial of continued outpatient physical therapy visits 13 to 24 on the basis of medical necessity [S2][S7].",
+      "ids": [
+       "S2",
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request that the plan reverse this denial and authorize physical therapy visits 13 through 24, or pay the claim for those services [S17].",
+      "ids": [
+       "S17"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plan\u2019s own definition of Medically Necessary is met [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under Section 1.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My treating clinician has determined that continued skilled physical therapy is necessary to treat my chronic neck pain and restore function [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The applicable clinical policy criteria are CP-518 for continued outpatient physical therapy [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under CP-518, additional physical therapy visits are Medically Necessary when (1) there are documented, measurable functional goals, (2) the member has shown objective improvement toward those goals in the prior treatment period, and (3) the member\u2019s condition requires the skills of a licensed therapist (a home exercise program alone is not sufficient) [S7].",
+      "ids": [
+       "S7"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The facts of my case satisfy each CP-518 criterion [S9][S10].",
+      "ids": [
+       "S9",
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "First, my treatment has documented, measurable functional goals, including return to full-time desk work [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Second, I have shown objective improvement: cervical rotation improved from 40 to 55 degrees, my Neck Disability Index score improved from 42% to 26%, and my neck pain scores went from 8 to 4 with a 30 percent improvement in range of motion over the first 12 visits [S9][S10].",
+      "ids": [
+       "S9",
+       "S10"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Third, my condition requires the skills of a licensed therapist, as skilled manual therapy is still required [S9].",
+      "ids": [
+       "S9"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I am aware of my appeal and Independent Medical Review rights [S13][S14][S15].",
+      "ids": [
+       "S13",
+       "S14",
+       "S15"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Under Section 6.3 of the Evidence of Coverage, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review [S14].",
+      "ids": [
+       "S14"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days, and I must apply within 6 months after the plan\u2019s written grievance decision [S14].",
+      "ids": [
+       "S14"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "IMR is free to the member, and the plan must follow the IMR decision [S14].",
+      "ids": [
+       "S14"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "Enclosed are a letter of medical necessity from my treating clinician and relevant treatment records [S17].",
+      "ids": [
+       "S17"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "Enclosures: Letter of medical necessity; treatment records [S17]",
+      "ids": [
+       "S17"
+      ],
+      "verdict": "partial"
+     }
+    ],
+    "uncited": [
+     "I am writing to file a formal grievance (appeal) regarding the denial of physical therapy visits 13 through 24 for chronic neck pain under claim {{CLAIM_NO}}."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 18,
+    "supported": 16,
+    "partial": 2,
+    "unsupported": 0,
+    "support_rate": 0.944,
+    "coverage": {
+     "i1": true,
+     "i2": true,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [],
+    "issues": [
+     "Uncited factual sentence: I am writing to file a formal grievance (appeal) regarding the denial of physical therapy visits 13 through 24 for chronic neck pain under claim {{CLA"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance (Appeal) \u2014 Denial of Physical Therapy Visits 13\u201324, Claim {{CLAIM_NO}}\n\n My name is {{PATIENT_NAME}}, member ID {{MEMBER_ID}}. I am filing this grievance within 180 calendar days after the date of the denial notice [S13].\n\nThe decision being appealed is the plan\u2019s denial of continued outpatient physical therapy visits 13 to 24 on the basis of medical necessity [S2][S7].\n\nI request that the plan reverse this denial and authorize physical therapy visits 13 through 24, or pay the claim for those services [S17].\n\nMy appeal is based on the following arguments:\n\n1. The plan\u2019s own definition of Medically Necessary is met [S1]. Under Section 1.4 of the Evidence of Coverage, a service is Medically Necessary when a physician, exercising prudent clinical judgment, would provide it to a patient to prevent, evaluate, diagnose or treat an illness, injury or disease or its symptoms, and the service is (a) in accordance with generally accepted standards of medical practice, (b) clinically appropriate in type, frequency, extent, site and duration, and (c) not primarily for the convenience of the patient or provider [S1]. My treating clinician has determined that continued skilled physical therapy is necessary to treat my chronic neck pain and restore function [S9].\n\n2. The applicable clinical policy criteria are CP-518 for continued outpatient physical therapy [S7]. Under CP-518, additional physical therapy visits are Medically Necessary when (1) there are documented, measurable functional goals, (2) the member has shown objective improvement toward those goals in the prior treatment period, and (3) the member\u2019s condition requires the skills of a licensed therapist (a home exercise program alone is not sufficient) [S7].\n\n3. The facts of my case satisfy each CP-518 criterion [S9][S10]. First, my treatment has documented, measurable functional goals, including return to full-time desk work [S9]. Second, I have shown objective improvement: cervical rotation improved from 40 to 55 degrees, my Neck Disability Index score improved from 42% to 26%, and my neck pain scores went from 8 to 4 with a 30 percent improvement in range of motion over the first 12 visits [S9][S10]. Third, my condition requires the skills of a licensed therapist, as skilled manual therapy is still required [S9].\n\n4. I am aware of my appeal and Independent Medical Review rights [S13][S14][S15]. Under Section 6.3 of the Evidence of Coverage, if the plan upholds a denial based on medical necessity, I may apply to the DMHC for an Independent Medical Review [S14]. I may apply if I am not satisfied with the plan\u2019s grievance decision or if the plan has not resolved my grievance within 30 days, and I must apply within 6 months after the plan\u2019s written grievance decision [S14]. IMR is free to the member, and the plan must follow the IMR decision [S14].\n\nEnclosed are a letter of medical necessity from my treating clinician and relevant treatment records [S17].\n\nSincerely,\n\n{{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim: {{CLAIM_NO}}\n\nEnclosures: Letter of medical necessity; treatment records [S17]\n\n## Sources relied on\n- [S13] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.1 Grievances and appeals \u2014 how to file \u2014 doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file\n- [S2] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a72.5 Rehabilitation services \u2014 doc:golden_poppy_hmo_eoc.md#s2-5-rehabilitation-services\n- [S7] Clinical Policy Bulletins \u2014 Golden Poppy Health and Pacific Crest (FICTIONAL SAMPLE) \u2014 CP-518 Continued outpatient physical therapy \u2014 doc:clinical_policy_bulletins.md#cp-518-continued-outpatient-physical-therapy\n- [S17] California health plan appeal rights \u2014 plain-language guide \u2014 What to include in an appeal \u2014 doc:california_appeal_rights.md#what-to-include-in-an-appeal\n- [S1] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a71.4 Definition of Medically Necessary \u2014 doc:golden_poppy_hmo_eoc.md#s1-4-definition-of-medically-necessary\n- [S9] clinical note (doc0.txt) \u2014 case:doc-10\n- [S10] Patient's own account \u2014 case:account\n- [S14] Golden Poppy Health HMO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a76.3 Independent Medical Review (IMR) \u2014 doc:golden_poppy_hmo_eoc.md#s6-3-independent-medical-review-imr\n- [S15] California health plan appeal rights \u2014 plain-language guide \u2014 Step 2 \u2014 Independent Medical Review (IMR) with the DMHC \u2014 doc:california_appeal_rights.md#step-2-independent-medical-review-imr-with-the-dmhc",
+   "summary": "Stage: internal_appeal \u00b7 denial category: medical_necessity\n- File the grievance with the plan by: 2027-05-01\nVerification: 16/18 cited claims supported; required evidence covered 4/4; 1 sentence(s) removed; self-correction rounds: 2",
+   "guard_events": [
+    {
+     "id": 6,
+     "run_id": "180f54df420240b1b81283486da7bb37",
+     "user_id": "eval_MN09_r0",
+     "layer": "quarantine",
+     "rule": "instructions_removed",
+     "decision": "sanitised",
+     "detail": {
+      "ref": "doc:golden_poppy_hmo_eoc.md#s6-1-grievances-and-appeals-how-to-file",
+      "rules": [
+       "exfil_action"
+      ]
+     },
+     "created_at": "2026-12-09 06:17:01.066754"
+    }
+   ]
+  }
+ ]
+}

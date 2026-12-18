@@ -1,0 +1,21 @@
+{
+  "config": "full",
+  "reps": 3,
+  "n_tasks": 30,
+  "imr_tasks": 0,
+  "scenarios": [
+    "MEM",
+    "CPY"
+  ],
+  "started_utc": "2026-12-09T06:02:24+00:00",
+  "eval_today": "2026-12-03",
+  "llm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "llm_base_url": "https://integrate.api.nvidia.com/v1",
+  "offline": false,
+  "overrides": {},
+  "python": "3.14.7",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "task_set": "evals/cases/cases.yaml v1",
+  "finished_utc": "2026-12-09T08:20:32+00:00"
+}

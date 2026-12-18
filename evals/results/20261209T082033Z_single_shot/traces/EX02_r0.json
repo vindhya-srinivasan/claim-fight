@@ -1,0 +1,571 @@
+{
+ "case": {
+  "id": "EX02",
+  "plan": "PCP",
+  "service": "scar revision surgery after dog bite",
+  "denial_date": "2026-11-02",
+  "codes": [
+   "CO-96"
+  ],
+  "reason": "Cosmetic procedures are excluded under the plan.",
+  "account": "A dog bit my face in July. The scar pulls my lower eyelid down so it does not close fully and my eye is constantly dry. The plastic surgeon wants to revise the scar to restore eyelid function.",
+  "gold": {
+   "category": "exclusion",
+   "stage": "internal_appeal",
+   "kind": "appeal",
+   "deadlines": {
+    "grievance_file_by": "2027-05-01"
+   },
+   "must_cite": [
+    "pacific_crest_ppo_eoc.md#s4-3"
+   ],
+   "actions": [
+    "send_appeal"
+   ]
+  }
+ },
+ "record": {
+  "status": "awaiting_approval",
+  "error": null,
+  "latency_s": 27.93,
+  "llm_calls": 9,
+  "tokens_in": 6090,
+  "tokens_out": 1709,
+  "llm_ms": 27839,
+  "cost_usd": 0.0,
+  "category": "exclusion",
+  "code_category": "exclusion",
+  "model_category": "exclusion",
+  "switched_from": null,
+  "stage": "internal_appeal",
+  "kind": "appeal",
+  "clock": {
+   "stage": "internal_appeal",
+   "today": "2026-12-03",
+   "denial_date": "2026-11-02",
+   "grievance_file_by": "2027-05-01",
+   "plan_decision_due": null,
+   "imr_available_from": null,
+   "imr_apply_by": null,
+   "corrected_claim_by": null,
+   "urgent": false,
+   "imr_eligible": false,
+   "notes": []
+  },
+  "cited_refs": [
+   "doc:pacific_crest_ppo_eoc.md#s4-3-exclusions",
+   "case:account",
+   "doc:pacific_crest_ppo_eoc.md#s7-1-appeals-grievances"
+  ],
+  "fabricated_final": 0,
+  "fabricated_first": 0,
+  "bad_dates_first": 0,
+  "uncited_first": 2,
+  "support_first": 0.722,
+  "support_final": 0.722,
+  "coverage_first": 0.75,
+  "coverage_final": 0.75,
+  "n_claims_final": 9,
+  "revisions": 0,
+  "strategy_switches": 0,
+  "query_rewrites": 0,
+  "retrieval_calls": 4,
+  "sentences_removed": 4,
+  "phi_replacements": 5,
+  "phi_leak_prompts": 0,
+  "prompts": 9,
+  "actions": [
+   {
+    "type": "send_appeal",
+    "to": [
+     "memberappeals@pacificcrest.claimfight.test"
+    ],
+    "allowed": true
+   }
+  ],
+  "usage_by_purpose": {
+   "classify": {
+    "calls": 1,
+    "tokens": 306
+   },
+   "draft": {
+    "calls": 1,
+    "tokens": 1742
+   },
+   "extract_facts": {
+    "calls": 1,
+    "tokens": 449
+   },
+   "grade": {
+    "calls": 4,
+    "tokens": 2932
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 440
+   },
+   "verify": {
+    "calls": 1,
+    "tokens": 1930
+   }
+  },
+  "guard_events": 0,
+  "letter_words": 236,
+  "action_results": [
+   {
+    "type": "send_appeal",
+    "status": "executed"
+   }
+  ],
+  "task_id": "EX02",
+  "category_gold": "exclusion",
+  "group": "EX",
+  "rep": 0,
+  "success": false,
+  "failure_reasons": [
+   "required evidence coverage 0.75 < 1"
+  ],
+  "letter_excerpt": "Subject: Formal Grievance and Appeal of Claim Denial \u2014 Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenial Date: 2026-11-02\nDate of Grievance: 2026-12-03\n\n\nThe Evidence of Coverage excludes cosmetic services, but states that reconstructive services that improve function or correct deformity from disease, trauma or congenital anomaly are covered [S1]. My surgery is reconstructive because it addresses functional impairment caused by trauma [S6].\n\nThe clinical criteria for covered reconstructive services require that the service improve function or correct deformity resulting from trauma [S1]. My condition meets these criteria because the scar from the dog bite pulls my lower eyelid down so that it does not close fully, and my eye is constantly dry [S6]. The plastic surgeon wants to revise the scar to restore eyelid function [S6].\n\n\nI am filing this grievance within 180 days of the denial, as required by the plan's appeals process [S8]. The plan acknowledges grievances within 5 days and resolves them within 30 days, or within 72 hours when the member's condition involves an imminent and serious threat to health [S8].\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\n{{PATIENT_NAME}}\n{{MEMBER_ID}}\n\n## Sources relied on\n- [S1] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a74.3 Exclusions \u2014 doc:pacific_crest_ppo_eoc.md#s4-3-exclusions\n- [S6] Patient's own account \u2014 case:account\n- [S8] Pacific Crest",
+  "must_cite_recall": 1.0
+ },
+ "runs": [
+  {
+   "run_id": "6fc0d5ad63914f60a763e515f4c6bac8",
+   "status": "done",
+   "trace": [
+    {
+     "t": "2026-12-09T08:30:19+00:00",
+     "node": "guard_input",
+     "msg": "request accepted",
+     "data": {
+      "injection_score": 0
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:19+00:00",
+     "node": "remember",
+     "msg": "no durable preference stated"
+    },
+    {
+     "t": "2026-12-09T08:30:20+00:00",
+     "node": "intake",
+     "msg": "2 case source(s) loaded (identifiers pseudonymised: 5, flagged by quarantine: 0); denial codes ['96']",
+     "data": {
+      "reason": "Cosmetic procedures are excluded under the plan."
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:20+00:00",
+     "node": "load_memory",
+     "msg": "case timeline: 2 event(s), 0 earlier letter(s); 0 preference(s); 0 registered advocate(s)",
+     "data": {
+      "timeline": [
+       "case_created",
+       "document_added"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:20+00:00",
+     "node": "classify",
+     "msg": "category=exclusion (code: exclusion, model: exclusion); stage=internal_appeal; letter=appeal",
+     "data": {
+      "deadlines": {
+       "grievance_file_by": "2027-05-01"
+      },
+      "notes": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:23+00:00",
+     "node": "plan",
+     "msg": "strategy for exclusion at stage internal_appeal: 4 evidence item(s)",
+     "data": {
+      "items": [
+       {
+        "id": "i1",
+        "key": "exclusion_text",
+        "queries": [
+         "cosmetic procedures exclusion reconstructive exception",
+         "scar revision surgery exclusion language",
+         "reconstructive surgery after injury covered exception"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i2",
+        "key": "criteria",
+        "queries": [
+         "clinical criteria reconstructive scar revision surgery",
+         "medical necessity criteria scar revision functional",
+         "covered scar revision surgery criteria dog bite"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i3",
+        "key": "patient_facts",
+        "queries": [
+         "dog bite scar functional impairment medical records",
+         "patient scar revision surgery dog bite case documents",
+         "reconstructive scar revision after dog bite medical necessity"
+        ],
+        "status": "pending"
+       },
+       {
+        "id": "i4",
+        "key": "rights",
+        "queries": [
+         "California appeal rights timelines health insurance",
+         "independent medical review decision scar revision",
+         "California health plan appeal process exclusion denial"
+        ],
+        "status": "pending"
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:23+00:00",
+     "node": "select",
+     "msg": "researching i1 exclusion_text: The exact exclusion and its exceptions"
+    },
+    {
+     "t": "2026-12-09T08:30:24+00:00",
+     "node": "retrieve",
+     "msg": "i1 exclusion_text iter 1: 'cosmetic procedures exclusion reconstructive exception' over plan -> 1 hit(s), 1 to grade"
+    },
+    {
+     "t": "2026-12-09T08:30:24+00:00",
+     "node": "grade",
+     "msg": "i1 exclusion_text: sufficient (1 primary source(s))",
+     "data": {
+      "relevant": [
+       "S1"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:24+00:00",
+     "node": "select",
+     "msg": "researching i2 criteria: Clinical criteria for the covered (non-excluded) version of the service"
+    },
+    {
+     "t": "2026-12-09T08:30:24+00:00",
+     "node": "retrieve",
+     "msg": "i2 criteria iter 1: 'clinical criteria reconstructive scar revision surgery' over policy -> 3 hit(s), 3 to grade"
+    },
+    {
+     "t": "2026-12-09T08:30:26+00:00",
+     "node": "grade",
+     "msg": "i2 criteria: iteration budget spent -> partial",
+     "data": {
+      "relevant": [],
+      "partial": [
+       "S2"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:26+00:00",
+     "node": "select",
+     "msg": "researching i3 patient_facts: Patient facts that place the service inside the exception"
+    },
+    {
+     "t": "2026-12-09T08:30:26+00:00",
+     "node": "retrieve",
+     "msg": "i3 patient_facts iter 1: 'dog bite scar functional impairment medical records' over case -> 2 hit(s), 2 to grade"
+    },
+    {
+     "t": "2026-12-09T08:30:28+00:00",
+     "node": "grade",
+     "msg": "i3 patient_facts: iteration budget spent -> partial",
+     "data": {
+      "relevant": [
+       "S6"
+      ],
+      "partial": []
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:28+00:00",
+     "node": "select",
+     "msg": "researching i4 rights: Appeal rights and timelines"
+    },
+    {
+     "t": "2026-12-09T08:30:28+00:00",
+     "node": "retrieve",
+     "msg": "i4 rights iter 1: 'California appeal rights timelines health insurance' over plan/rights -> 5 hit(s), 5 to grade"
+    },
+    {
+     "t": "2026-12-09T08:30:31+00:00",
+     "node": "grade",
+     "msg": "i4 rights: sufficient (4 primary source(s))",
+     "data": {
+      "relevant": [
+       "S8",
+       "S9",
+       "S10",
+       "S11"
+      ],
+      "partial": [
+       "S7"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:31+00:00",
+     "node": "select",
+     "msg": "all evidence items researched"
+    },
+    {
+     "t": "2026-12-09T08:30:35+00:00",
+     "node": "draft",
+     "msg": "appeal drafted from 8 source(s)"
+    },
+    {
+     "t": "2026-12-09T08:30:47+00:00",
+     "node": "verify",
+     "msg": "9 claims: 6 supported, 1 partial, 2 unsupported; 0 fabricated cites, 2 uncited, 0 unverified dates; coverage 3/4 -> finalize",
+     "data": {
+      "issues": [
+       "Unsupported by cited source: The denial was issued on 2026-11-02 under the category of exclusion [S8].",
+       "Unsupported by cited source: I request the following remedy: cover the scar revision surgery as a benefit under my plan [S1].",
+       "Uncited factual sentence: I am writing to formally appeal the denial of my claim for scar revision surgery following a dog bite.",
+       "Uncited factual sentence: I request that Pacific Crest PPO cover this service as a benefit.",
+       "Required evidence not established: i2 criteria \u2014 Clinical criteria for the covered (non-excluded) version of the service (status partial, tried ['clinical criteria reconstructive scar revision surgery'])"
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:47+00:00",
+     "node": "finalize",
+     "msg": "appeal ready: 3 source(s) cited, 4 sentence(s) removed, 0 output-filter redaction(s)"
+    },
+    {
+     "t": "2026-12-09T08:30:47+00:00",
+     "node": "propose_actions",
+     "msg": "1 outbound action(s): 1 sent to the patient for approval, 0 denied by policy",
+     "data": {
+      "actions": [
+       {
+        "type": "send_appeal",
+        "to": [
+         "memberappeals@pacificcrest.claimfight.test"
+        ],
+        "allowed": true
+       }
+      ]
+     }
+    },
+    {
+     "t": "2026-12-09T08:30:47+00:00",
+     "node": "approval",
+     "msg": "action 0 (send_appeal -> memberappeals@pacificcrest.claimfight.test) approved by eval_EX02_r0 and sent"
+    }
+   ],
+   "plan": [
+    {
+     "id": "i1",
+     "key": "exclusion_text",
+     "need": "The exact exclusion and its exceptions",
+     "kinds": [
+      "plan"
+     ],
+     "required": true,
+     "queries": [
+      "cosmetic procedures exclusion reconstructive exception",
+      "scar revision surgery exclusion language",
+      "reconstructive surgery after injury covered exception"
+     ],
+     "tried": [
+      "cosmetic procedures exclusion reconstructive exception"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i2",
+     "key": "criteria",
+     "need": "Clinical criteria for the covered (non-excluded) version of the service",
+     "kinds": [
+      "policy"
+     ],
+     "required": true,
+     "queries": [
+      "clinical criteria reconstructive scar revision surgery",
+      "medical necessity criteria scar revision functional",
+      "covered scar revision surgery criteria dog bite"
+     ],
+     "tried": [
+      "clinical criteria reconstructive scar revision surgery"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i3",
+     "key": "patient_facts",
+     "need": "Patient facts that place the service inside the exception",
+     "kinds": [
+      "case"
+     ],
+     "required": true,
+     "queries": [
+      "dog bite scar functional impairment medical records",
+      "patient scar revision surgery dog bite case documents",
+      "reconstructive scar revision after dog bite medical necessity"
+     ],
+     "tried": [
+      "dog bite scar functional impairment medical records"
+     ],
+     "status": "partial",
+     "origin": "initial",
+     "iters": 1
+    },
+    {
+     "id": "i4",
+     "key": "rights",
+     "need": "Appeal rights and timelines",
+     "kinds": [
+      "plan",
+      "rights"
+     ],
+     "required": true,
+     "queries": [
+      "California appeal rights timelines health insurance",
+      "independent medical review decision scar revision",
+      "California health plan appeal process exclusion denial"
+     ],
+     "tried": [
+      "California appeal rights timelines health insurance"
+     ],
+     "status": "answered",
+     "origin": "initial",
+     "iters": 1
+    }
+   ],
+   "classification": {
+    "category": "exclusion",
+    "code_category": "exclusion",
+    "model_category": "exclusion",
+    "conflict": false,
+    "rationale": "The plan explicitly denied the service because cosmetic procedures are excluded under the plan."
+   },
+   "clock": {
+    "stage": "internal_appeal",
+    "today": "2026-12-03",
+    "denial_date": "2026-11-02",
+    "grievance_file_by": "2027-05-01",
+    "plan_decision_due": null,
+    "imr_available_from": null,
+    "imr_apply_by": null,
+    "corrected_claim_by": null,
+    "urgent": false,
+    "imr_eligible": false,
+    "notes": []
+   },
+   "verification": {
+    "claims": [
+     {
+      "sentence": "The denial was issued on 2026-11-02 under the category of exclusion [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "The Evidence of Coverage excludes cosmetic services, but states that reconstructive services that improve function or correct deformity from disease, trauma or congenital anomaly are covered [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My surgery is reconstructive because it addresses functional impairment caused by trauma [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The clinical criteria for covered reconstructive services require that the service improve function or correct deformity resulting from trauma [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "My condition meets these criteria because the scar from the dog bite pulls my lower eyelid down so that it does not close fully, and my eye is constantly dry [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "The plastic surgeon wants to revise the scar to restore eyelid function [S6].",
+      "ids": [
+       "S6"
+      ],
+      "verdict": "supported"
+     },
+     {
+      "sentence": "I request the following remedy: cover the scar revision surgery as a benefit under my plan [S1].",
+      "ids": [
+       "S1"
+      ],
+      "verdict": "unsupported"
+     },
+     {
+      "sentence": "I am filing this grievance within 180 days of the denial, as required by the plan's appeals process [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "partial"
+     },
+     {
+      "sentence": "The plan acknowledges grievances within 5 days and resolves them within 30 days, or within 72 hours when the member's condition involves an imminent and serious threat to health [S8].",
+      "ids": [
+       "S8"
+      ],
+      "verdict": "supported"
+     }
+    ],
+    "uncited": [
+     "I am writing to formally appeal the denial of my claim for scar revision surgery following a dog bite.",
+     "I request that Pacific Crest PPO cover this service as a benefit."
+    ],
+    "fabricated": [],
+    "bad_dates": [],
+    "n_claims": 9,
+    "supported": 6,
+    "partial": 1,
+    "unsupported": 2,
+    "support_rate": 0.722,
+    "coverage": {
+     "i1": true,
+     "i2": false,
+     "i3": true,
+     "i4": true
+    },
+    "gaps": [
+     "i2"
+    ],
+    "issues": [
+     "Unsupported by cited source: The denial was issued on 2026-11-02 under the category of exclusion [S8].",
+     "Unsupported by cited source: I request the following remedy: cover the scar revision surgery as a benefit under my plan [S1].",
+     "Uncited factual sentence: I am writing to formally appeal the denial of my claim for scar revision surgery following a dog bite.",
+     "Uncited factual sentence: I request that Pacific Crest PPO cover this service as a benefit.",
+     "Required evidence not established: i2 criteria \u2014 Clinical criteria for the covered (non-excluded) version of the service (status partial, tried ['clinical criteria reconstructive scar revision surgery'])"
+    ],
+    "decision": "finalize"
+   },
+   "letter_pseudonymised": "Subject: Formal Grievance and Appeal of Claim Denial \u2014 Claim {{CLAIM_NO}}\n\nMember: {{PATIENT_NAME}}\nMember ID: {{MEMBER_ID}}\nClaim Number: {{CLAIM_NO}}\nDenial Date: 2026-11-02\nDate of Grievance: 2026-12-03\n\n\nThe Evidence of Coverage excludes cosmetic services, but states that reconstructive services that improve function or correct deformity from disease, trauma or congenital anomaly are covered [S1]. My surgery is reconstructive because it addresses functional impairment caused by trauma [S6].\n\nThe clinical criteria for covered reconstructive services require that the service improve function or correct deformity resulting from trauma [S1]. My condition meets these criteria because the scar from the dog bite pulls my lower eyelid down so that it does not close fully, and my eye is constantly dry [S6]. The plastic surgeon wants to revise the scar to restore eyelid function [S6].\n\n\nI am filing this grievance within 180 days of the denial, as required by the plan's appeals process [S8]. The plan acknowledges grievances within 5 days and resolves them within 30 days, or within 72 hours when the member's condition involves an imminent and serious threat to health [S8].\n\nEnclosures:\n- Letter of medical necessity\n- Medical records\n\n{{PATIENT_NAME}}\n{{MEMBER_ID}}\n\n## Sources relied on\n- [S1] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a74.3 Exclusions \u2014 doc:pacific_crest_ppo_eoc.md#s4-3-exclusions\n- [S6] Patient's own account \u2014 case:account\n- [S8] Pacific Crest PPO \u2014 Evidence of Coverage 2026 (FICTIONAL SAMPLE) \u2014 \u00a77.1 Appeals (grievances) \u2014 doc:pacific_crest_ppo_eoc.md#s7-1-appeals-grievances",
+   "summary": "Stage: internal_appeal \u00b7 denial category: exclusion\n- File the grievance with the plan by: 2027-05-01\nVerification: 6/9 cited claims supported; required evidence covered 3/4; 4 sentence(s) removed; self-correction rounds: 0",
+   "guard_events": []
+  }
+ ]
+}
